@@ -1,4 +1,0 @@
-Stage 3
-- Edit code ONLY in src/. www/index.html is built from src/ (node tools/build.mjs); GitHub Actions does this automatically.
-- Keep the same appId (org.pavaratty.altarboys) so the new APK updates the old app and keeps data.
-- See MASTER_PLAN.md for the plan, the 3 duties (Prayer, Lekhanam, Dhoopam) and the stages.
