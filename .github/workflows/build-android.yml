@@ -62,10 +62,13 @@ jobs:
 
       # 4. Production Android App Bundle (.aab) for Google Play Store
       - name: Decode Release Keystore (if secrets configured)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'release-aab' && secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'release-aab' }}
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          fi
 
       - name: Build Release AAB (Google Play)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'release-aab' }}
