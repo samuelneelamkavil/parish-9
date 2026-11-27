@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Pavaratty Parish Altar Boys Attendance & Duty Manager">
+<title>✝ Pavaratty Parish — Altar Boys</title>
+<style>
+@@CSS@@
+</style>
+<script>
+/* Runs before first paint: restores the cached theme, text size and palette so the app never flashes the wrong colours. */
+try {
+  var cache = JSON.parse(localStorage.getItem('appearanceCache') || 'null');
+  if (cache) {
+    var dark = cache.theme === 'dark' || (cache.theme === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (cache.text) document.documentElement.setAttribute('data-text', cache.text);
+    if (cache.paletteCss) {
+      var style = document.createElement('style');
+      style.id = 'palette-style';
+      style.textContent = cache.paletteCss;
+      document.head.appendChild(style);
+    }
+  }
+} catch (e) { /* storage unavailable: appearance is applied once the database is open */ }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.7-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.6-3 2.9-4.6 6-4.6s5.4 1.6 6 4.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.6 14.6c2.3.2 4 1.6 4.4 4.4"/></symbol><symbol id="i-church" viewBox="0 0 24 24"><path d="M12 2.5v5M9.8 4.6h4.4"/><path d="M5 21V12.5l7-4.5 7 4.5V21"/><path d="M3 21h18"/><path d="M10 21v-4.2a2 2 0 0 1 4 0V21"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.2"/><path d="M9 3h6v3.5H9z"/><path d="M8.5 12h7M8.5 16h4.5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8 5.5-5.6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4.5M19 20v-6.5"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5V12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5.5"/><path d="M4.5 12v6.5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V12"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-leave" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m10 13.6 4 4M14 13.6l-4 4"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.7 13.6-1.2 7.4 4.5-2.5 4.5 2.5-1.2-7.4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h8l4 4v14h-12z"/><path d="M14.5 3v4h4M9.5 12.5h6M9.5 16h6"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.7-1 5.3-1 8 .8 2.7-1.8 5.3-1.8 8-.8V19c-2.7-1-5.3-1-8 .8-2.7-1.8-5.3-1.8-8-.8z"/><path d="M12 6.3v13.5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 9M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15M20 20v-5h-5"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol><symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4.5h11v15H6.5A1.5 1.5 0 0 1 5 18z"/><path d="M16 8.5h3v9a2 2 0 0 1-2 2"/><path d="M8.5 8.5H13M8.5 12H13M8.5 15.5H13"/></symbol><symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="4.5" rx="1.2"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol><symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.5 20h-19z"/><path d="M12 10v4.4M12 17.3h.01"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-10.7a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21z"/><circle cx="12" cy="10.3" r="2.3"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M7 8.5h10"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-.9.7-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-3.6-4-6-9-6z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5c-1.2-3.4-4.6-4-5.2-2.2-.5 1.5 1.5 2.2 5.2 2.2zm0 0c1.2-3.4 4.6-4 5.2-2.2.5 1.5-1.5 2.2-5.2 2.2z"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></symbol><symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9.5L5 20v-3.5H4z"/><path d="M8 10h8M8 13h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol></defs></svg>
+<div id="lockScreen" role="dialog" aria-modal="true"><div class="lk-cross">✝</div><h2 id="lockParish">Pavaratty Parish</h2><div id="lockTitle" style="font-size:var(--fs-2);margin-bottom:4px">Enter PIN</div><div id="lockMsg"></div><div id="lockDots"><i></i><i></i><i></i><i></i></div><div class="lk-pad" id="lockPad"></div><button class="lk-link" id="lockCancel" style="display:none" onclick="lockCancelSetup()">Cancel</button><button class="lk-link" id="lockForgot" onclick="lockForgot()">Forgot PIN?</button></div>
+<div id="setupWizard" role="dialog" aria-modal="true"><div class="wz-top"><div class="wz-cross">✝</div><div><div class="wz-ttl" id="wzTtl">Setup</div><div class="wz-sub" id="wzSub"></div></div><button class="wz-x" id="wzX" onclick="wzCancel()" aria-label="Close">✕</button></div><div class="wz-prog" id="wzProg"></div><div class="wz-body" id="wzBody"></div><div class="wz-err" id="wzErr"></div><div class="wz-foot"><button class="btn btn-ghost" id="wzBack" onclick="wzBack()">← Back</button><button class="btn btn-primary" id="wzNext" onclick="wzNext()">Next →</button></div></div>
+<header class="app-header">
+  <div class="hdr-brand">
+    <div class="hdr-ring"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cross"/></svg></div>
+    <div class="hdr-text">
+      <span class="hdr-name" id="hdrName">Pavaratty Parish</span>
+      <span class="hdr-sub" id="hdrSub">Altar Boys Manager</span>
+    </div>
+  </div>
+  <button class="hdr-gear" onclick="openGearMenu()" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg></button>
+</header>
+<div class="backup-banner" id="backupBanner" onclick="openDataTab('backup')">
+  <span>⚠️</span><span>Backup overdue — Tap to back up now</span>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<main class="app-main" id="appMain">
+    <section class="view active" id="view-dashboard">
+    <div class="hero-card" id="heroCard">
+      <div class="hero-banner">
+        <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+        <div class="hero-body">
+          <div class="hero-hello" id="heroHello">Welcome</div>
+          <div class="hero-parish" id="heroParish"></div>
+          <div class="hero-date" id="heroDate"></div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-tiles" id="heroTiles"></div>
+        <div class="next-up" id="nextUp"></div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="action-btn act-leave" onclick="openDataTab('leave')">
+        <span class="action-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span>
+        <span class="action-label">Mark leave</span>
+      </button>
+      <button class="action-btn act-assign" onclick="navTo('assignment')">
+        <span class="action-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span>
+        <span class="action-label">Assign</span>
+      </button>
+      <button class="action-btn act-roster" onclick="openDutyRoster()">
+        <span class="action-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span>
+        <span class="action-label">Duty roster</span>
+      </button>
+      <button class="action-btn act-blog" onclick="openDataTab('blog')">
+        <span class="action-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg></span>
+        <span class="action-label">Blog</span>
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Today's Masses</div>
+      <div id="dashTodayMasses"></div>
+    </div>
+
+    <div class="card" id="dashFollowCard" style="display:none">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></span> Needs follow-up</div>
+      <div id="dashFollow"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> Top attendees this month</div>
+      <div id="dashTopAttendees"></div>
+    </div>
+  </section>
+    <section class="view" id="view-children">
+    <div class="flex-between mb-12">
+      <div class="section-title" style="margin:0"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Children</div>
+      <div class="flex gap-6">
+        <button type="button" class="btn btn-sm btn-secondary" onclick="openConsentReport()">📋 Consents</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="openChildModal()">+ Add</button>
+      </div>
+    </div>
+    <input class="form-input mb-8" id="childSearch" type="search" placeholder="Search name, parent, school, phone…" oninput="renderChildrenTable()">
+    <div class="filter-bar mb-12">
+      <select class="form-select" id="childStatusFilter" onchange="renderChildrenTable()" aria-label="Status">
+        <option value="all">All status</option>
+        <option value="active" selected>Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="retired">Alumni</option>
+        <option value="archived">Archived</option>
+      </select>
+      <select class="form-select" id="childUnitFilter" onchange="renderChildrenTable()" aria-label="Unit"><option value="all">All units</option></select>
+      <select class="form-select" id="childClassFilter" onchange="renderChildrenTable()" aria-label="Class"><option value="all">All classes</option></select>
+      <select class="form-select" id="childSort" onchange="renderChildrenTable()" aria-label="Sort">
+        <option value="name">Sort: Name</option>
+        <option value="age">Sort: Age</option>
+        <option value="seniority">Sort: Seniority</option>
+        <option value="attendance">Sort: Attendance (low first)</option>
+      </select>
+    </div>
+    <div class="text-sm text-muted mb-8" id="childCount"></div>
+    <div id="childrenList"></div>
+  </section>
+    <section class="view" id="view-events">
+    <div class="flex-between mb-12">
+      <div class="section-title" style="margin:0"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Events</div>
+      <button class="btn btn-sm btn-primary" onclick="openEventModal()">+ Add</button>
+    </div>
+
+    <div class="segmented mb-8" id="eventsMode" role="radiogroup" aria-label="Period">
+      <button type="button" data-mode="week" onclick="setEventsMode('week')">Week</button>
+      <button type="button" data-mode="month" onclick="setEventsMode('month')">Month</button>
+      <button type="button" data-mode="year" onclick="setEventsMode('year')">Year</button>
+    </div>
+    <div class="range-bar mb-12">
+      <button class="icon-btn" aria-label="Previous" onclick="stepEvents(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="range-label" id="eventsLabel" onclick="eventsToday()" title="Back to today"></button>
+      <button class="icon-btn" aria-label="Next" onclick="stepEvents(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div id="eventsList"></div>
+
+    <button class="btn btn-secondary btn-block mb-12" onclick="openQuickAttendance()">Take attendance for a new event</button>
+
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Year plan tools</div>
+      <div class="tool-grid">
+        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()">Repeating event</button>
+        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')">Import CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())">Year plan PDF</button>
+        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Birthdays</div>
+      <div id="eventsBirthdays"></div>
+    </div>
+  </section>
+    <section class="view" id="view-assignment">
+    <div class="section-title"><span class="sec-icon sec-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Mass Assignment</div>
+    <div class="form-group">
+      <label class="form-label">Select Weekday</label>
+      <div class="selector-group" id="assignDayPills"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Select Mass Time</label>
+      <div class="selector-group" id="assignTimePills"></div>
+    </div>
+    <div id="assignmentContent"></div>
+  </section>
+    <section class="view" id="view-attendance">
+    <div class="section-title"><span class="sec-icon sec-crimson"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass Attendance</div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span> Open Register</div>
+      <div class="form-group">
+        <label class="form-label">① Select Weekday</label>
+        <div class="selector-group" id="attDayPills"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">② Select Mass Time</label>
+        <div class="selector-group" id="attTimePills"></div>
+      </div>
+      <div class="period-step-row">
+        <button type="button" class="period-step-btn" onclick="stepAttMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="form-row">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">③ Month</label>
+            <select class="form-select" id="attMonthSel" onchange="onAttPeriodChange()"></select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">④ Year</label>
+            <select class="form-select" id="attYearSel" onchange="onAttPeriodChange()"></select>
+          </div>
+        </div>
+        <button type="button" class="period-step-btn" onclick="stepAttMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <button class="btn btn-primary btn-block mt-8" id="attOpenBtn" onclick="loadMassAttendance()">📖 Open Register</button>
+    </div>
+    <div id="massAttContent" class="mt-16"></div>
+    <div class="att-undo-bar" id="attUndoBar" role="status" aria-live="polite">
+      <span class="att-undo-msg" id="attUndoMsg"></span>
+      <button type="button" class="att-undo-btn" onclick="undoAttAction()">Undo</button>
+      <button type="button" class="att-undo-close" onclick="hideAttUndoBar()" aria-label="Dismiss">✕</button>
+    </div>
+  </section>
+    <section class="view" id="view-reports">
+    <div class="section-title"><span class="sec-icon sec-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</div>
+    <div class="segmented mb-12" id="reportModeSeg" role="radiogroup" aria-label="Report type">
+      <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
+      <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
+      <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
+    </div>
+    <div class="range-bar mb-12" id="reportWeekBar" style="display:none">
+      <button type="button" class="icon-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
+      <button type="button" class="icon-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="period-step-row mb-12" id="reportPeriodRow">
+      <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="form-row">
+        <div class="form-group" id="reportMonthWrap" style="margin:0">
+          <label class="form-label">Month</label>
+          <select class="form-select" id="reportMonth" onchange="onReportPeriodChange()"></select>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Year</label>
+          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()"></select>
+        </div>
+      </div>
+      <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div id="reportWeeklyActions" style="display:none">
+      <button type="button" class="btn btn-primary btn-block mb-8" onclick="generateWeeklyReport()">📊 Generate Weekly Report</button>
+      <button type="button" class="btn btn-ghost btn-block mb-8" onclick="generateWeeklyRoster()" style="border:1.5px solid rgba(var(--p2-rgb),.3);color:var(--ink-b);font-weight:700">📄 Weekly Duty Roster PDF (A4 Landscape)</button>
+    </div>
+    <div id="reportMonthlyActions">
+      <button type="button" class="btn btn-primary btn-block mb-8" onclick="generateReport()">📊 Generate Report</button>
+      <button type="button" class="btn btn-ghost btn-block mb-8" onclick="showRosterOptions()" id="rosterBtn" style="border:1.5px solid rgba(var(--p2-rgb),.3);color:var(--ink-b);font-weight:700">📄 Duty Roster PDF</button>
+      <div id="rosterMassOptions" style="display:none;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:8px">
+        <div style="font-size:var(--fs-1);font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px">Duty Roster &mdash; month &amp; year from above</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button type="button" onclick="rosChooseMonSat()" style="padding:13px 12px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
+            Monday to Saturday
+          </button>
+          <div id="rosterMonSatMasses" style="display:none"></div>
+          <button type="button" onclick="generateSundayRoster()" style="padding:13px 12px;border-radius:10px;border:1.5px solid rgba(180,90,0,.25);background:rgba(255,200,50,.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
+            &#9728; Sunday Roster &mdash; All Masses<br><span style="font-size:var(--fs-1);font-weight:500;color:var(--t3)">One page &middot; every Sunday &middot; every Mass</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="reportContent"></div>
+  </section>
+    <section class="view" id="view-data">
+    <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg></span> Data Centre</div>
+
+    <div class="tabs" id="dataTabs">
+      <button type="button" class="tab-btn active" onclick="switchDataTab('import')">📥 Import</button>
+      <button type="button" class="tab-btn" onclick="switchDataTab('export')">📤 Export</button>
+      <button type="button" class="tab-btn" onclick="switchDataTab('blog')">📰 Blog</button>
+      <button type="button" class="tab-btn" onclick="switchDataTab('backup')">💾 Backup</button>
+    </div>
+
+    <!-- ══ TAB: IMPORT ══ -->
+    <div class="tab-content active" id="dataTab-import">
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg></span> Children &amp; Year Plan (CSV / Forms)</div>
+        <p class="data-card-sub">Preview every row, auto-match columns, assign Masses automatically, and undo the last import anytime.</p>
+        <button type="button" class="btn btn-primary btn-block mb-8" onclick="openImportHub()">Open Smart Import Centre</button>
+        <div class="data-grid-2">
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">⬇️ Children Template</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">⬇️ Year Plan Template</button>
+        </div>
+        <details class="data-guide">
+          <summary>SurveyHeart &amp; Google Forms Guide</summary>
+          <div class="data-guide-body">
+            Export responses from <b>SurveyHeart</b> or <b>Google Forms</b> as <b>CSV (UTF-8)</b> and upload in Smart Import Centre. Extra columns like <code>Timestamp</code> are safely ignored.<br>
+            <div class="data-code-strip">name · dob · phone1 · unit · class · level · height · masses</div>
+            <b>Tip:</b> For <code>masses</code>, list assignments like <code>Sun 7:00 AM, Wed 7:30 AM</code> — servers are assigned automatically on import.
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Attendance CSV Sync (Phone to Phone)</div>
+        <p class="data-card-sub">Import the exact Attendance CSV exported from another device — updates the register immediately with zero editing.</p>
+        <div class="data-grid-2">
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('fAttCSV').click()">📂 Import CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="dlAttendanceTemplate()">⬇️ Template</button>
+        </div>
+        <input type="file" id="fAttCSV" accept=".csv" style="display:none" onchange="importAttendanceCSV(event)">
+        <div id="attImportResult" class="mt-8"></div>
+      </div>
+    </div>
+
+    <!-- ══ TAB: EXPORT ══ -->
+    <div class="tab-content" id="dataTab-export">
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Attendance CSV Export</div>
+        <p class="data-card-sub">Ready for Excel, Google Sheets, or direct phone-to-phone sync in the Import tab.</p>
+        <div class="form-row mb-12">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Month</label>
+            <select class="form-select" id="expMonth"></select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Year</label>
+            <select class="form-select" id="expYear"></select>
+          </div>
+        </div>
+        <div class="form-group mb-12">
+          <label class="form-label">Include Statuses</label>
+          <div class="data-status-pills">
+            <label class="data-pill-chk p"><input type="checkbox" id="expPresent" checked> Present</label>
+            <label class="data-pill-chk a"><input type="checkbox" id="expAbsent" checked> Absent</label>
+            <label class="data-pill-chk lt"><input type="checkbox" id="expLate" checked> Late</label>
+            <label class="data-pill-chk lv"><input type="checkbox" id="expLeave" checked> Leave</label>
+          </div>
+        </div>
+        <div class="data-grid-2">
+          <button type="button" class="btn btn-green" onclick="exportAttCSV('mass')">⬇️ Mass CSV</button>
+          <button type="button" class="btn btn-purple" onclick="exportAttCSV('meeting')">⬇️ Meeting CSV</button>
+        </div>
+        <div id="expAttResult" class="mt-8"></div>
+        <details class="data-guide">
+          <summary>CSV Column Structure</summary>
+          <div class="data-guide-body">
+            <div class="data-code-strip">child_name · date · type · mass_time · status · day · month · year</div>
+            UTF-8 CSV compatible with Excel, Google Sheets, and future online database imports.
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg></span> Complete Parish Data (CSV)</div>
+        <p class="data-card-sub">Export every core dataset cleanly for spreadsheets or future online migration.</p>
+        <div class="data-grid-2">
+          <button type="button" class="btn btn-secondary" onclick="exportChildrenCSV()">👥 Children CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAssignmentsCSV()">⛪ Duties CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportEventsCSV()">📅 Year Plan CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAttendanceCSV()">✅ All Attendance</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TAB: BLOG ══ -->
+    <div class="tab-content" id="dataTab-blog">
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-news"/></svg></span> Monthly Blog Post</div>
+        <p class="data-card-sub">Full attendance register, meeting records, and monthly summary formatted for parish publishing.</p>
+        <div class="form-row mb-12">
+          <div class="form-group" style="margin:0"><label class="form-label">Month</label><select class="form-select" id="blogMonth"></select></div>
+          <div class="form-group" style="margin:0"><label class="form-label">Year</label><select class="form-select" id="blogYear"></select></div>
+        </div>
+        <div class="data-grid-2">
+          <button type="button" class="btn btn-purple" onclick="generateBlogPost('download')">⬇️ Download HTML</button>
+          <button type="button" class="btn btn-orange" onclick="generateBlogPost('blogger')">📋 Copy for Blogger</button>
+        </div>
+        <div id="blogStatus" class="mt-8"></div>
+        <div id="bloggerGuide" style="display:none" class="data-guide">
+          <div style="font-weight:700;color:var(--late-mid);margin-bottom:6px">📋 How to paste into Blogger</div>
+          <div class="text-sm" style="line-height:1.7">
+            1. Open <b>blogger.com</b> → New Post<br>
+            2. Switch editor to <b>HTML view</b><br>
+            3. Select All → Delete → <b>Paste</b><br>
+            4. Add your title → <b>Publish ✅</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ TAB: BACKUP ══ -->
+    <div class="tab-content" id="dataTab-backup">
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-archive"/></svg></span> Storage &amp; Records</div>
+        <div class="storage-bar-bg"><div class="storage-bar-fill" id="storageBar" style="width:0%"></div></div>
+        <div class="storage-text" id="storageText">Calculating…</div>
+        <div id="backupInfo"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg></span> Full Backup &amp; Device Sync (JSON)</div>
+        <p class="data-card-sub">Transfers all children, duties, attendance, events, schedules, and settings losslessly between devices.</p>
+        <button type="button" class="btn btn-primary btn-block mb-8" onclick="downloadBackup()">⬇️ Download Full Backup (JSON)</button>
+        <div class="data-grid-2">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('fRestore').click()">⬆️ Restore Backup</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('fMerge').click()">🔄 Smart Merge</button>
+        </div>
+        <input type="file" id="fRestore" accept=".json" style="display:none" onchange="handleRestore(event)">
+        <input type="file" id="fMerge" accept=".json" style="display:none" onchange="handleMerge(event)">
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg></span> Automatic Safety Copies</div>
+        <div id="snapshotList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></span> Compliance &amp; Data Retention</div>
+        <p class="data-card-sub">Track guardian consent forms for Play Store &amp; parish compliance, or prune old logs safely.</p>
+        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="openConsentReport()">📋 Guardian Consent Records Report</button>
+        <div class="form-group mb-8">
+          <label class="form-label" for="retentionPolicy">Data Retention Policy</label>
+          <select class="form-select" id="retentionPolicy">
+            <option value="keep">Keep all records (default)</option>
+            <option value="audit-365">Prune activity log older than 1 year</option>
+            <option value="audit-180">Prune activity log older than 6 months</option>
+            <option value="archive-old-att">Prune attendance records older than 3 years</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" onclick="runRetentionCleanup()">🧹 Run Retention Cleanup</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></span> Danger Zone</div>
+        <button type="button" class="btn btn-danger btn-block" onclick="clearAllData()">🗑️ Clear All Data</button>
+      </div>
+    </div>
+  </section>
+
+    <section class="view" id="view-leave">
+    <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Leave Management</div>
+    <div class="lv-steps" id="lvSteps">
+      <div class="lv-step active" id="lvStep1"><div class="lv-step-num">1</div><div class="lv-step-label">Child</div></div>
+      <div class="lv-step-line"></div>
+      <div class="lv-step" id="lvStep2"><div class="lv-step-num">2</div><div class="lv-step-label">Month</div></div>
+      <div class="lv-step-line"></div>
+      <div class="lv-step" id="lvStep3"><div class="lv-step-num">3</div><div class="lv-step-label">Masses</div></div>
+      <div class="lv-step-line"></div>
+      <div class="lv-step" id="lvStep4"><div class="lv-step-num">4</div><div class="lv-step-label">Done</div></div>
+    </div>
+    <div class="card" id="lvCardChild">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Step 1 — Select Child</div>
+      <input class="form-input mb-8" id="lvChildSearch" placeholder="Search by name…" oninput="lvFilterChildren()" autocomplete="off">
+      <div id="lvChildList" style="max-height:240px;overflow-y:auto"></div>
+    </div>
+    <div class="card" id="lvCardMonth" style="opacity:.5;pointer-events:none">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Step 2 — Month &amp; Year</div>
+      <div class="form-row mb-12">
+        <div class="form-group" style="margin:0"><label class="form-label">Month</label><select class="form-select" id="lvMonth"></select></div>
+        <div class="form-group" style="margin:0"><label class="form-label">Year</label><select class="form-select" id="lvYear"></select></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="lvBtnLoad" onclick="lvLoadMasses()">📋 Load Mass Dates</button>
+    </div>
+    <div class="card" id="lvCardSlots" style="display:none">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Step 3 — Tick Masses to Miss</div>
+      <div id="lvNoAssign" class="result-box result-warn" style="display:none">⚠️ No mass assignments found. Go to ⛪ Duties first.</div>
+      <div class="lv-summary" id="lvSummary" style="display:none">
+        <div class="lv-chip lv-chip-leave"><div class="lv-chip-val" id="lvCntLv">0</div><div class="lv-chip-lbl">Leave</div></div>
+        <div class="lv-chip lv-chip-present"><div class="lv-chip-val" id="lvCntPr">0</div><div class="lv-chip-lbl">Present</div></div>
+        <div class="lv-chip lv-chip-absent"><div class="lv-chip-val" id="lvCntAb">0</div><div class="lv-chip-lbl">Absent</div></div>
+        <div class="lv-chip lv-chip-total"><div class="lv-chip-val" id="lvCntTo">0</div><div class="lv-chip-lbl">Total</div></div>
+      </div>
+      <div class="bulk-bar" id="lvBulkBar" style="display:none">
+        <button type="button" class="bulk-btn all-leave" onclick="lvBulkLeave(true)">🏖️ All Leave</button>
+        <button type="button" class="bulk-btn clear-all" onclick="lvBulkLeave(false)">✖ Clear Leave</button>
+      </div>
+      <div id="lvSlotList"></div>
+      <button type="button" class="btn btn-green mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none">💾 Save Leave Records</button>
+      <div id="lvResult"></div>
+    </div>
+  </section>
+
+    <section class="view" id="view-settings">
+    <div class="section-title"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg></span> Settings</div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg></span> Appearance</div>
+      <div id="appearanceControls"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg></span> Parish, Masses &amp; Colours</div>
+      <div id="parishSummary" class="text-sm text-muted mb-8"></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="openWizard('edit')">Edit Parish Setup</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Parish Photo</div>
+      <p class="data-card-sub">Shown on the Home screen. Stored privately on this device.</p>
+      <div class="data-grid-2">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('photoFile').click()">Choose Photo</button>
+        <button type="button" class="btn btn-secondary" onclick="removeParishPhoto()">Use Drawing</button>
+      </div>
+      <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="chooseParishPhoto(event)">
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span> App Lock (PIN)</div>
+      <div id="lockStatus" class="text-sm text-muted mb-8">Checking…</div>
+      <button type="button" class="btn btn-primary btn-block mb-8" id="lockSetBtn" onclick="lockStartSetup()">Set PIN</button>
+      <button type="button" class="btn btn-ghost btn-block" id="lockRemoveBtn" style="display:none" onclick="lockRemove()">Remove PIN</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Privacy &amp; Security</div>
+      <div id="privacySecurityInfo" class="text-sm text-muted" style="line-height:1.6">Offline-only storage. Zero trackers, zero ads, zero automatic cloud uploads.</div>
+    </div>
+  </section>
+</main>
+<nav class="bottom-nav" id="bottomNav" aria-label="Main">
+  <button class="nav-item active" data-view="dashboard" onclick="navTo('dashboard')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home</span></button>
+  <button class="nav-item" data-view="children" onclick="navTo('children')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span><span>Children</span></button>
+  <button class="nav-item" data-view="attendance" onclick="navTo('attendance')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span><span>Register</span></button>
+  <button class="nav-item" data-view="events" onclick="navTo('events')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>Events</span></button>
+  <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
+</nav>
+<div class="credit-strip">✝ By Samuel Neelamkavil</div>
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalBackdrop(event)">
+  <div class="modal" id="modalContainer" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Modal</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+<script>
+'use strict';
+@@JS@@
+</script>
+</body>
+</html>

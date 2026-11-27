@@ -1,0 +1,20 @@
+{
+  "appId": "org.pavaratty.altarboys",
+  "appName": "Altar Boys",
+  "webDir": "www",
+  "backgroundColor": "#f6f7f9",
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0 },
+    "CapacitorSQLite": {
+      "androidIsEncryption": true,
+      "androidBiometric": {
+        "biometricAuth": false
+      }
+    }
+  }
+}
