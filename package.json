@@ -1,0 +1,26 @@
+{
+  "name": "pavaratty-altar-boys",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pavaratty Parish Altar Boys — offline attendance and duty manager (Android)",
+  "scripts": {
+    "android:init": "cap add android && capacitor-assets generate --android",
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "build:web": "node tools/build.mjs",
+    "build:debug": "bash tools/build.sh debug",
+    "build:release": "bash tools/build.sh release"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
