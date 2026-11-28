@@ -9,12 +9,6 @@
     "adjustMarginsForEdgeToEdge": "auto"
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 0 },
-    "CapacitorSQLite": {
-      "androidIsEncryption": true,
-      "androidBiometric": {
-        "biometricAuth": false
-      }
-    }
+    "SplashScreen": { "launchShowDuration": 0 }
   }
 }
