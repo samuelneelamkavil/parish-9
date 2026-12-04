@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -779,6 +779,58 @@ html[data-text="xlarge"] { font-size: 19px; }
   background: var(--teal-pale);
 }
 
+.btn:focus-visible,
+.selector-pill:focus-visible,
+.nav-item:focus-visible,
+.qa-btn:focus-visible,
+.tab-btn:focus-visible,
+.modal-close:focus-visible,
+.checklist-item:focus-visible,
+.att-toggle:focus-visible,
+.stat-card:focus-visible,
+.wz-lnk:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--gold-mid);
+  outline-offset: 2px;
+}
+
+/* Confirmation dialog (replaces the browser's own confirm box) */
+.cdlg-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: var(--sp-4); background: rgba(15, 23, 42, .55); }
+.cdlg { width: 100%; max-width: 420px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface); color: var(--t1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+.cdlg-title { font-size: var(--fs-4); font-weight: 800; margin-bottom: var(--sp-2); }
+.cdlg-msg { white-space: pre-line; font-size: var(--fs-2); line-height: 1.5; color: var(--t2); }
+.cdlg-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: flex-end; margin-top: var(--sp-4); }
+
+.att-date-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: var(--sp-3); }
+.att-date-chips .selector-pill { flex: 0 0 auto; }
+.att-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--sp-3); font-size: var(--fs-1); font-weight: 700; }
+.att-sum span { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--t2); }
+.att-sum .s-present { background: var(--present-bg); color: var(--present); }
+.att-sum .s-absent { background: var(--absent-bg); color: var(--absent); }
+.att-sum .s-leave { background: var(--purple-pale); color: var(--leave-fg); }
+.att-card { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.att-card-name { flex: 1; min-width: 0; font-weight: 600; color: var(--t1); overflow-wrap: anywhere; }
+.att-card-name .duty-letter { margin-left: 8px; }
+.att-btns { display: flex; gap: 6px; flex: 0 0 auto; }
+.att-btn { min-width: 54px; min-height: var(--target-lg); border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--t2); font-size: var(--fs-4); font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.att-btn.on.s-present { background: var(--present-bg); border-color: var(--present-mid); color: var(--present); }
+.att-btn.on.s-absent { background: var(--absent-bg); border-color: var(--absent-mid); color: var(--absent); }
+.att-btn.on.s-leave { background: var(--purple-pale); border-color: var(--purple-mid); color: var(--leave-fg); }
+.att-btn:focus-visible { outline: 3px solid var(--gold-mid); outline-offset: 2px; }
+
+/* Online leave requests (from the Google Form / Sheet) */
+.lr-item { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; margin-bottom: 8px; }
+.lr-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.lr-sub { font-size: var(--fs-1); color: var(--t3); margin: 2px 0 8px; }
+.lr-badge { font-size: var(--fs-0); font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.lr-badge.ok { background: var(--present-bg); color: var(--present); }
+.lr-badge.warn { background: var(--late-bg, var(--surface-2)); color: var(--late); }
+.lr-actions { display: flex; gap: 8px; }
+.lr-actions .btn { flex: 1; min-height: var(--target); }
+
 .btn {
   min-height: var(--target-lg);
   display: inline-flex;
@@ -844,23 +896,8 @@ html[data-text="xlarge"] { font-size: 19px; }
   text-decoration: none;
 }
 
-.btn-success,
-.btn-green {
+.btn-success {
   background: linear-gradient(180deg,var(--present-mid),var(--present-deep));
-  color: var(--on-accent);
-  box-shadow: var(--sh-xs);
-  text-decoration: none;
-}
-
-.btn-purple {
-  background: linear-gradient(180deg,var(--gold-mid),var(--gold-deep));
-  color: var(--on-accent);
-  box-shadow: var(--sh-xs);
-  text-decoration: none;
-}
-
-.btn-orange {
-  background: linear-gradient(180deg,var(--crimson-mid),var(--crimson));
   color: var(--on-accent);
   box-shadow: var(--sh-xs);
   text-decoration: none;
@@ -880,7 +917,7 @@ html[data-text="xlarge"] { font-size: 19px; }
 }
 
 .btn-icon {
-  width: 38px;
+  width: var(--target);
   height: var(--target);
   padding: 0;
   border-radius: 50%;
@@ -1632,6 +1669,7 @@ tr {
 .chip-amber { background: var(--late-bg); color: var(--late); }
 .chip-blue { background: var(--purple-pale); color: var(--leave-fg); }
 .chip-gray { background: var(--surface-2); color: var(--t2); }
+.chip-id { background: var(--gold-wash, var(--surface-2)); color: var(--gold-deep, var(--t1)); font-family: var(--mono, monospace); letter-spacing: .5px; }
 
 /**
  * Dashboard: summary tiles, quick actions, today list.
@@ -3126,32 +3164,32 @@ tr {
  * Leave management.
  */
 
-.qa-leave-btn {
-  flex-direction: row!important;
+.qa-btn.qa-leave-btn {
+  flex-direction: row;
   align-items: center;
-  justify-content: flex-start!important;
+  justify-content: flex-start;
   gap: 14px;
-  padding: 16px 18px!important;
-  background: var(--crimson-wash)!important;
-  border: 1px solid var(--crimson-pale)!important;
-  border-radius: var(--r-lg)!important;
-  text-align: left!important;
+  padding: 16px 18px;
+  background: var(--crimson-wash);
+  border: 1px solid var(--crimson-pale);
+  border-radius: var(--r-lg);
+  text-align: left;
 }
 
-.qa-leave-btn:active {
-  transform: scale(.97)!important;
+.qa-btn.qa-leave-btn:active {
+  transform: scale(.97);
 }
 
-.qa-leave-btn .qa-icon {
-  margin: 0!important;
+.qa-btn.qa-leave-btn .qa-icon {
+  margin: 0;
   flex-shrink: 0;
 }
 
-.qa-leave-btn .qa-label {
-  font-size: var(--fs-2)!important;
-  color: var(--ink-t)!important;
-  font-weight: 700!important;
-  margin: 0!important;
+.qa-btn.qa-leave-btn .qa-label {
+  font-size: var(--fs-2);
+  color: var(--ink-t);
+  font-weight: 700;
+  margin: 0;
 }
 
 .qa-leave-sub {
@@ -3687,6 +3725,11 @@ tr {
 }
 
 /* ── Import centre ── */
+.map-row { margin-bottom: var(--sp-3); }
+.map-label { display: block; font-weight: 700; font-size: var(--fs-2); margin-bottom: 4px; color: var(--t1); }
+.map-req { color: var(--absent); }
+.map-hint { font-size: var(--fs-1); color: var(--t3); margin-top: 4px; word-break: break-word; }
+.map-hint.bad { color: var(--late); font-weight: 600; }
 .hub-card { padding: var(--sp-4); margin-bottom: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
 .hub-title { font-weight: 700; font-size: var(--fs-4); color: var(--t1); }
 .hub-text { margin: var(--sp-1) 0 var(--sp-3); font-size: var(--fs-2); color: var(--t3); line-height: 1.5; }
@@ -4416,6 +4459,28 @@ tr {
   }
 }
 
+/* ── 7-Day Reminders & Startup Tutorial ── */
+.rem-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-lt)}
+.rem-row:last-child{border-bottom:none}
+.rem-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--gold-pale)}
+.rem-ic.ev{background:var(--blue-pale)}
+.rem-info{flex:1;min-width:0}
+.rem-title{font-size:var(--fs-2);font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rem-sub{font-size:var(--fs-1);color:var(--t3)}
+.rem-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gold-pale);color:var(--gold-dark)}
+.rem-pill.today{background:var(--present-bg);color:var(--present)}
+.rem-pill.soon{background:var(--late-bg);color:var(--late)}
+.tut-overlay{position:fixed;inset:0;z-index:9990;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.tut-overlay.show{display:flex}
+.tut-card{background:var(--surface);color:var(--t1);border:1px solid var(--border);border-radius:18px;width:100%;max-width:410px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.tut-ic{width:54px;height:54px;border-radius:15px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--gold-pale)}
+.tut-title{font-family:var(--serif);font-size:19px;font-weight:700;text-align:center;margin-bottom:8px;color:var(--t1)}
+.tut-body{font-size:var(--fs-2);color:var(--t2);line-height:1.6;text-align:center;min-height:76px;margin-bottom:14px}
+.tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.tut-dot{width:8px;height:8px;border-radius:999px;background:var(--border);transition:all .2s}
+.tut-dot.on{width:22px;background:var(--gold-mid)}
+.tut-actions{display:flex;gap:8px;justify-content:space-between;align-items:center}
+
 </style>
 <script>
 /* Runs before first paint: restores the cached theme, text size and palette so the app never flashes the wrong colours. */
@@ -4492,6 +4557,14 @@ try {
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Today's Masses</div>
       <div id="dashTodayMasses"></div>
+    </div>
+
+    <div class="card" id="dashRemindersCard" style="display:none">
+      <div class="flex-between mb-8">
+        <div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Upcoming (Next 7 Days)</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="enableRemindersNow()" id="dashRemBtn" style="font-size:11px;padding:4px 8px">🔔 Alerts</button>
+      </div>
+      <div id="dashReminders"></div>
     </div>
 
     <div class="card" id="dashFollowCard" style="display:none">
@@ -4731,8 +4804,8 @@ try {
           </div>
         </div>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-green" onclick="exportAttCSV('mass')">⬇️ Mass CSV</button>
-          <button type="button" class="btn btn-purple" onclick="exportAttCSV('meeting')">⬇️ Meeting CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAttCSV('mass')">⬇️ Mass CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAttCSV('meeting')">⬇️ Meeting CSV</button>
         </div>
         <div id="expAttResult" class="mt-8"></div>
         <details class="data-guide">
@@ -4766,8 +4839,8 @@ try {
           <div class="form-group" style="margin:0"><label class="form-label">Year</label><select class="form-select" id="blogYear"></select></div>
         </div>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-purple" onclick="generateBlogPost('download')">⬇️ Download HTML</button>
-          <button type="button" class="btn btn-orange" onclick="generateBlogPost('blogger')">📋 Copy for Blogger</button>
+          <button type="button" class="btn btn-secondary" onclick="generateBlogPost('download')">⬇️ Download HTML</button>
+          <button type="button" class="btn btn-primary" onclick="generateBlogPost('blogger')">📋 Copy for Blogger</button>
         </div>
         <div id="blogStatus" class="mt-8"></div>
         <div id="bloggerGuide" style="display:none" class="data-guide">
@@ -4833,6 +4906,11 @@ try {
 
     <section class="view" id="view-leave">
     <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Leave Management</div>
+    <div class="card" id="lrCard">
+      <div class="flex-between mb-8"><div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg></span> Online Requests</div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="lrCheckNow()" id="lrCheckBtn">Check now</button></div>
+      <div id="lrList"></div>
+    </div>
     <div class="lv-steps" id="lvSteps">
       <div class="lv-step active" id="lvStep1"><div class="lv-step-num">1</div><div class="lv-step-label">Child</div></div>
       <div class="lv-step-line"></div>
@@ -4869,7 +4947,7 @@ try {
         <button type="button" class="bulk-btn clear-all" onclick="lvBulkLeave(false)">✖ Clear Leave</button>
       </div>
       <div id="lvSlotList"></div>
-      <button type="button" class="btn btn-green mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none">💾 Save Leave Records</button>
+      <button type="button" class="btn btn-primary mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none">💾 Save Leave Records</button>
       <div id="lvResult"></div>
     </div>
   </section>
@@ -4895,10 +4973,27 @@ try {
       <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="chooseParishPhoto(event)">
     </div>
     <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Online Leave Requests</div>
+      <p class="data-card-sub">Parents fill a Google Form using the child's Server ID; tap "Check now" on the Leave screen whenever you want to fetch new requests. See Pavaratty_LeaveRequests_AppsScript.gs for the one-time setup.</p>
+      <button type="button" class="btn btn-secondary btn-block mb-8" onclick="lrAssignIdsNow()">Give every child a Server ID</button>
+      <div class="form-group"><label class="form-label">Web app URL (ends in /exec)</label><input class="form-input" id="lrUrlInput" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="form-group"><label class="form-label">Secret key</label><input class="form-input" id="lrKeyInput" placeholder="the SECRET_KEY you set in the script"></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
+      <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
+    </div>
+    <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span> App Lock (PIN)</div>
       <div id="lockStatus" class="text-sm text-muted mb-8">Checking…</div>
       <button type="button" class="btn btn-primary btn-block mb-8" id="lockSetBtn" onclick="lockStartSetup()">Set PIN</button>
       <button type="button" class="btn btn-ghost btn-block" id="lockRemoveBtn" style="display:none" onclick="lockRemove()">Remove PIN</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span> App Tutorial &amp; Reminders</div>
+      <p class="data-card-sub">View the quick walkthrough anytime, or schedule offline 5–7 day advance notifications for Birthdays &amp; Year Plan events.</p>
+      <div class="data-grid-2">
+        <button type="button" class="btn btn-secondary" onclick="openTutorial(true)">View Tutorial</button>
+        <button type="button" class="btn btn-primary" onclick="enableRemindersNow()">Enable Alerts</button>
+      </div>
     </div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Privacy &amp; Security</div>
@@ -4906,6 +5001,22 @@ try {
     </div>
   </section>
 </main>
+
+<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="tut-card">
+    <div class="tut-ic" id="tutIc">⛪</div>
+    <div class="tut-title" id="tutTitle">Welcome</div>
+    <div class="tut-body" id="tutBody"></div>
+    <div class="tut-dots" id="tutDots"></div>
+    <div class="tut-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="tutSkipBtn" onclick="closeTutorial()">Skip</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-secondary btn-sm" id="tutBackBtn" onclick="tutStep(-1)">Back</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="tutStep(1)">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
 <nav class="bottom-nav" id="bottomNav" aria-label="Main">
   <button class="nav-item active" data-view="dashboard" onclick="navTo('dashboard')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home</span></button>
   <button class="nav-item" data-view="children" onclick="navTo('children')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span><span>Children</span></button>
@@ -4914,11 +5025,11 @@ try {
   <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
 </nav>
 <div class="credit-strip">✝ By Samuel Neelamkavil</div>
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalBackdrop(event)">
-  <div class="modal" id="modalContainer" onclick="event.stopPropagation()">
+<div class="modal-overlay" id="modalOverlay" role="presentation" onclick="closeModalBackdrop(event)">
+  <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
     <div class="modal-header">
       <div class="modal-title" id="modalTitle">Modal</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" aria-label="Close" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-footer" id="modalFooter"></div>
@@ -5368,9 +5479,9 @@ function getDeviceId() {
 
 /** Erase everything on this phone. Takes a safety copy first and clears all stores in ONE transaction. */
 async function clearAllData() {
-    if (!confirm('Delete ALL data permanently? A safety copy is kept on this phone.'))
+    if (!(await askConfirm('Delete ALL data permanently? A safety copy is kept on this phone.')))
         return;
-    if (!confirm('Are you sure? All children and attendance will be removed.'))
+    if (!(await askConfirm('Are you sure? All children and attendance will be removed.')))
         return;
     try {
         await makeSnapshot('before-clear');
@@ -5892,6 +6003,7 @@ const VIEW_ENTER = {
     reports: () => initReports(),
     leave: () => lvInit(),
     settings: () => {
+        lrFillSettingsForm();
         if (typeof renderAppearanceCard === 'function') renderAppearanceCard();
         if (typeof parishCardRefresh === 'function') parishCardRefresh();
         if (typeof lkRefreshCard === 'function') lkRefreshCard();
@@ -5914,9 +6026,10 @@ const VIEW_ENTER = {
 };
 
 function navTo(view) {
-    if (unsavedChanges && !confirm('Unsaved changes. Leave?'))
+    if (unsavedChanges) {
+        askConfirm('You have unsaved changes. Leave this screen without saving?', { okLabel: 'Leave', danger: false }).then(ok => { if (ok) { unsavedChanges = false; navTo(view); } });
         return;
-    unsavedChanges = false;
+    }
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     const el = document.getElementById('view-' + view);
@@ -5928,15 +6041,88 @@ function navTo(view) {
     if (VIEW_ENTER[view]) VIEW_ENTER[view]();
 }
 
+let modalReturnFocus = null;
+
+/** Icon-only buttons get a spoken name from their tooltip (screen readers). */
+function ensureButtonLabels(root) {
+    (root || document).querySelectorAll('button:not([aria-label])').forEach(b => {
+        const text = (b.textContent || '').trim();
+        if ((!text || text.length <= 2) && b.getAttribute('title')) b.setAttribute('aria-label', b.getAttribute('title'));
+    });
+}
+
 function openModal(title, bodyHTML, footerHTML = '') {
+    const overlay = document.getElementById('modalOverlay');
+    if (!overlay.classList.contains('active')) modalReturnFocus = document.activeElement;
     document.getElementById('modalTitle').textContent = title;
     document.getElementById('modalBody').innerHTML = bodyHTML;
     document.getElementById('modalFooter').innerHTML = footerHTML;
-    document.getElementById('modalOverlay').classList.add('active');
+    overlay.classList.add('active');
+    ensureButtonLabels(overlay);
+    const close = overlay.querySelector('.modal-close');
+    if (close) try { close.focus(); } catch (e) { /* not focusable */ }
 }
 
 function closeModal() {
     document.getElementById('modalOverlay').classList.remove('active');
+    if (modalReturnFocus && modalReturnFocus.focus && document.contains(modalReturnFocus)) try { modalReturnFocus.focus(); } catch (e) { /* gone */ }
+    modalReturnFocus = null;
+}
+
+/** Escape closes the open window; Tab stays inside it. */
+document.addEventListener('keydown', e => {
+    const overlay = document.getElementById('modalOverlay');
+    if (!overlay || !overlay.classList.contains('active') || document.querySelector('.cdlg-overlay')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    if (e.key !== 'Tab') return;
+    const items = Array.from(overlay.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(x => !x.disabled && x.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+
+/**
+ * The app's own confirmation box, used instead of the phone browser's plain box. Returns a Promise: true = confirmed.
+ * Focus starts on Cancel, Escape or a tap outside cancels, Tab stays inside, and focus returns afterwards.
+ */
+function askConfirm(message, opts) {
+    opts = opts || {};
+    return new Promise(resolve => {
+        const text = String(message);
+        const danger = opts.danger !== undefined ? opts.danger : /delete|erase|replace|remove|permanent|clear/i.test(text);
+        const previous = document.activeElement;
+        const id = 'cdlg' + Date.now();
+        const overlay = document.createElement('div');
+        overlay.className = 'cdlg-overlay';
+        overlay.innerHTML = '<div class="cdlg" role="alertdialog" aria-modal="true" aria-labelledby="' + id + 't" aria-describedby="' + id + 'm">' +
+            '<div class="cdlg-title" id="' + id + 't"></div><div class="cdlg-msg" id="' + id + 'm"></div>' +
+            '<div class="cdlg-actions"><button type="button" class="btn btn-secondary" data-r="0"></button>' +
+            '<button type="button" class="btn ' + (danger ? 'btn-danger' : 'btn-primary') + '" data-r="1"></button></div></div>';
+        overlay.querySelector('.cdlg-title').textContent = opts.title || (danger ? 'Please confirm' : 'Confirm');
+        overlay.querySelector('.cdlg-msg').textContent = text;
+        overlay.querySelector('[data-r="0"]').textContent = opts.cancelLabel || 'Cancel';
+        overlay.querySelector('[data-r="1"]').textContent = opts.okLabel || (danger ? 'Yes, continue' : 'Continue');
+        const done = value => {
+            document.removeEventListener('keydown', onKey, true);
+            overlay.remove();
+            if (previous && previous.focus && document.contains(previous)) try { previous.focus(); } catch (e) { /* gone */ }
+            resolve(value);
+        };
+        const onKey = e => {
+            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+            else if (e.key === 'Tab') {
+                const b = overlay.querySelectorAll('button'), first = b[0], last = b[b.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        };
+        overlay.addEventListener('click', e => { if (e.target === overlay) done(false); });
+        overlay.querySelectorAll('button').forEach(b => b.addEventListener('click', () => done(b.dataset.r === '1')));
+        document.addEventListener('keydown', onKey, true);
+        document.body.appendChild(overlay);
+        overlay.querySelector('[data-r="0"]').focus();
+    });
 }
 
 function closeModalBackdrop(e) {
@@ -6315,23 +6501,80 @@ async function setAppearance(patch) {
  * Normalisers for dates and Mass times used by imports.
  */
 
-/* ── Normalize date: accepts DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD, D/M/YYYY etc ── */
+/* ── Dates: understands almost any way people write a date ─────────────────────
+ * 14/05/2012  14-5-12  14.05.2012  2012-05-14  2012/5/14  14 May 2012  May 14, 2012  14-May-12
+ * 20120514  14052012  Excel serial numbers (e.g. 41043)  dates followed by a time  Malayalam/Arabic digits.
+ * importDateOrder says how 05/06/2012 is read: 'dmy' (day first, default) or 'mdy' (month first).
+ * A day above 12 always decides by itself (25/12 can only be day/month).  Returns 'YYYY-MM-DD' or ''. */
+let importDateOrder = 'dmy';
+const MONTH_WORDS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+
+function parseFlexibleDate(raw, order) {
+    order = order || importDateOrder || 'dmy';
+    let t = String(raw === undefined || raw === null ? '' : raw).trim();
+    if (!t) return '';
+    t = t.replace(/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u0D66-\u0D6F]/g, ch => {
+        const c = ch.charCodeAt(0);
+        return String(c >= 0x0D66 ? c - 0x0D66 : c >= 0x0966 ? c - 0x0966 : c >= 0x06F0 ? c - 0x06F0 : c - 0x0660);
+    });
+    const ok = (y, m, d) => {
+        y = +y; m = +m; d = +d;
+        if (!(y >= 1900 && y <= 2100 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return '';
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return '';
+        return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    };
+    const year2 = yy => { yy = +yy; const cur = new Date().getFullYear() % 100; return yy <= cur + 10 ? 2000 + yy : 1900 + yy; };
+    const yearOf = v => (String(v).length === 2 ? year2(v) : +v);
+    const pick = (a, b, y) => {                            /* a / b / year, day first or month first */
+        a = +a; b = +b;
+        let d = a, m = b;
+        if (order === 'mdy') { m = a; d = b; }
+        if (a > 12 && b <= 12) { d = a; m = b; }
+        else if (b > 12 && a <= 12) { m = a; d = b; }
+        return ok(yearOf(y), m, d);
+    };
+    /* Excel serial number (days since 1899-12-30) */
+    if (/^\d{5}(\.\d+)?$/.test(t) && +t > 10000 && +t < 80000) {
+        const dt = new Date(Date.UTC(1899, 11, 30) + Math.floor(+t) * 86400000);
+        return ok(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+    }
+    /* drop a time of day, ordinals, commas and weekday names */
+    t = t.replace(/[T\s]+\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\s*([ap]\.?m\.?)?\s*(Z|[+-]\d{2}:?\d{2})?$/i, '')
+         .replace(/(\d)(st|nd|rd|th)\b/gi, '$1').replace(/,/g, ' ')
+         .replace(/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s+/i, '').replace(/\s+/g, ' ').trim();
+    let m;
+    if ((m = t.match(/^(\d{4})(\d{2})(\d{2})$/))) { const r = ok(m[1], m[2], m[3]); if (r) return r; }
+    if ((m = t.match(/^(\d{2})(\d{2})(\d{4})$/))) return pick(m[1], m[2], m[3]);
+    if ((m = t.match(/^(\d{4})\s*[\/.\-\s]\s*(\d{1,2})\s*[\/.\-\s]\s*(\d{1,2})$/))) return ok(m[1], m[2], m[3]);
+    if ((m = t.match(/^(\d{1,2})\s*[\/.\-\s]\s*(\d{1,2})\s*[\/.\-\s]\s*(\d{4}|\d{2})$/))) return pick(m[1], m[2], m[3]);
+    if ((m = t.match(/^(\d{1,2})\s*[\-\/.\s]\s*([A-Za-z]{3,9})\.?\s*[\-\/.\s]?\s*(\d{4}|\d{2})$/))) {
+        const mo = MONTH_WORDS[m[2].slice(0, 3).toLowerCase()];
+        return mo ? ok(yearOf(m[3]), mo, m[1]) : '';
+    }
+    if ((m = t.match(/^([A-Za-z]{3,9})\.?\s*[\-\/.\s]?\s*(\d{1,2})\s*[\-\/.\s]?\s*(\d{4}|\d{2})$/))) {
+        const mo = MONTH_WORDS[m[1].slice(0, 3).toLowerCase()];
+        return mo ? ok(yearOf(m[3]), mo, m[2]) : '';
+    }
+    return '';
+}
+
+/** Which order does this file use? Looks for a value that can only be day/month or month/day. */
+function detectDateOrder(values) {
+    let dmy = 0, mdy = 0;
+    values.forEach(v => {
+        const m = String(v || '').trim().match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{2}|\d{4})$/);
+        if (!m) return;
+        if (+m[1] > 12 && +m[2] <= 12) dmy++;
+        else if (+m[2] > 12 && +m[1] <= 12) mdy++;
+    });
+    return mdy > dmy ? 'mdy' : 'dmy';
+}
+
 function normalizeDate(raw) {
-    if (!raw)
-        return '';
-    raw = raw.trim();
-    // Already ISO YYYY-MM-DD
-    if (/^\d{4}-\d{2}-\d{2}$/.test(raw))
-        return raw;
-    // DD/MM/YYYY or DD-MM-YYYY or D/M/YYYY or D-M-YYYY
-    const m = raw.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
-    if (m)
-        return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
-    // MM/DD/YYYY fallback
-    const m2 = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if (m2)
-        return m2[3] + '-' + m2[1].padStart(2, '0') + '-' + m2[2].padStart(2, '0');
-    return raw;
+    if (!raw) return '';
+    const text = String(raw).trim();
+    return parseFlexibleDate(text) || text;
 }
 
 /**
@@ -6414,7 +6657,20 @@ function normalizeChild(c) {
     out.joinedUnder = out.joinedUnder || '';
     out.joinedOn = out.joinedOn || '';
     out.status = out.status || 'active';
+    out.serverId = (out.serverId || '').toString().trim().toUpperCase();
     return out;
+}
+
+
+/** Gives every child missing one a short, easy-to-say Server ID (AB01, AB02 ...). Existing IDs are kept. */
+async function assignServerIds() {
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    let maxN = 0;
+    all.forEach(c => { const m = c.serverId.match(/^AB(\d+)$/); if (m) maxN = Math.max(maxN, parseInt(m[1], 10)); });
+    const missing = all.filter(c => !c.serverId).sort((a, b) => a.name.localeCompare(b.name));
+    missing.forEach(c => { maxN++; c.serverId = 'AB' + String(maxN).padStart(2, '0'); });
+    if (missing.length) await dbReplaceAll({ children: all });
+    return missing.length;
 }
 
 function childInitials(name) {
@@ -6701,18 +6957,20 @@ function headerKey(text) {
 const readText = raw => ({ value: String(raw || '').trim() });
 
 function readDate(raw) {
-    const text = String(raw || '').trim();
+    const text = String(raw === undefined || raw === null ? '' : raw).trim();
     if (!text) return { value: '' };
-    const iso = normalizeDate(text);
-    const valid = /^\d{4}-\d{2}-\d{2}$/.test(iso) && !isNaN(new Date(iso + 'T00:00:00').getTime()) && new Date(iso + 'T00:00:00').toISOString().slice(0, 10) === iso;
-    return valid ? { value: iso } : { error: 'Date "' + text + '" is not valid. Use DD/MM/YYYY or YYYY-MM-DD' };
+    const iso = parseFlexibleDate(text);
+    return iso ? { value: iso } : { error: 'Date "' + text + '" is not understood (examples: 14/05/2012, 2012-05-14, 14 May 2012)' };
 }
 
 function readPhone(raw) {
-    const text = String(raw || '').trim();
+    let text = String(raw === undefined || raw === null ? '' : raw).trim();
     if (!text) return { value: '' };
-    const digits = text.replace(/\D/g, '');
-    return digits.length >= 8 && digits.length <= 15 ? { value: text } : { error: 'Phone "' + text + '" does not look right' };
+    if (/^\d(\.\d+)?e\+?\d+$/i.test(text)) text = Number(text).toFixed(0);          /* Excel wrote 9.88E+09 */
+    const first = text.split(/[,;\/|\n]|\s+and\s+|\s*&\s*/i).map(x => x.trim()).filter(Boolean)[0] || text;
+    const digits = first.replace(/\D/g, '');
+    if (digits.length >= 8 && digits.length <= 15) return { value: first };
+    return { error: 'Phone "' + text + '" does not look right' };
 }
 
 function readLevel(raw) {
@@ -6758,14 +7016,19 @@ function readEventType(raw) {
  */
 function readMassSlots(raw, masses) {
     const slots = [], warnings = [];
-    String(raw || '').split(/[;|\n]/).map(x => x.trim()).filter(Boolean).forEach(token => {
-        const m = token.match(/^([A-Za-z]+)\.?\s+(.+)$/);
-        const day = m && DAY_ALIASES[m[1].toLowerCase()] || (m && DAYS.find(d => d.toLowerCase() === m[1].toLowerCase()));
-        if (!m || !day) { warnings.push('"' + token + '": day not understood (use Sun, Mon, Tue ...)'); return; }
-        const wanted = normalizeMassTime(m[2]);
+    let lastDay = '';
+    /* Works for "Sun 07:30 am; Wed 6 pm", for Google Form tick boxes "Sunday 7:00 AM, Monday 6:30 AM", and "Sun 7 am, 9 am" (day carried over). */
+    String(raw || '').split(/[;|\n,]+/).map(x => x.trim()).filter(Boolean).forEach(token => {
+        const m = token.match(/^([A-Za-z]+)\.?\s*[:\-\u2013]?\s+(.+)$/);
+        const named = m && (DAY_ALIASES[m[1].toLowerCase()] || DAYS.find(d => d.toLowerCase() === m[1].toLowerCase()));
+        let day, timeText;
+        if (named) { day = named; timeText = m[2]; lastDay = named; }
+        else if (lastDay && /\d/.test(token)) { day = lastDay; timeText = token; }
+        else { warnings.push('"' + token + '": day not understood (use Sun, Mon, Tue ...)'); return; }
+        const wanted = normalizeMassTime(timeText);
         const time = (masses[day] || []).find(t => t.toLowerCase() === wanted) || findMatchingMassTime(wanted, masses[day] || []);
         if (!(masses[day] || []).some(t => t.toLowerCase() === String(time).toLowerCase())) {
-            warnings.push(day.substring(0, 3) + ' ' + m[2].trim() + ' is not in the Mass schedule; skipped');
+            warnings.push(day.substring(0, 3) + ' ' + timeText.trim() + ' is not in the Mass schedule; skipped');
             return;
         }
         if (!slots.some(s => s.day === day && s.time === time)) slots.push({ day: day, time: time });
@@ -6781,7 +7044,7 @@ const CHILDREN_IMPORT = {
     fields: [
         { key: 'name', label: 'name', aliases: ['name', 'childname', 'fullname', 'servername'], required: true, read: readText },
         { key: 'dob', label: 'dob', aliases: ['dob', 'dateofbirth', 'birthdate', 'birthday'], read: readDate },
-        { key: 'phone1', label: 'phone1', aliases: ['phone1', 'phone', 'mobile', 'parentphone', 'whatsapp', 'contact', 'phoneno'], required: true, read: readPhone },
+        { key: 'phone1', label: 'phone1', aliases: ['phone1', 'phone', 'mobile', 'parentphone', 'whatsapp', 'contact', 'phoneno'], read: readPhone },
         { key: 'phone2', label: 'phone2', aliases: ['phone2', 'phone2emergency', 'secondphone', 'emergencyphone', 'alternatephone'], read: readPhone },
         { key: 'class', label: 'class', aliases: ['class', 'std', 'standard', 'grade'], read: readText },
         { key: 'school', label: 'school', aliases: ['school'], read: readText },
@@ -6814,15 +7077,36 @@ const EVENTS_IMPORT = {
 
 /* ── Planning ────────────────────────────────────────────────────────── */
 
-/** Which column index feeds which schema field: { columns: {index: field}, unknown: [header text] }. */
-function mapColumns(headerRow, schema) {
-    const columns = {}, unknown = [];
-    headerRow.forEach((h, index) => {
-        const key = headerKey(h);
+/** Automatic guess: which column feeds which field. Returns { fieldKey: [column index, ...] }. */
+function autoMapColumns(headerRow, schema) {
+    const mapping = {}, used = new Set();
+    const keys = headerRow.map(h => headerKey(h));
+    keys.forEach((key, index) => {                                    /* 1. exact name or alias */
+        if (!key) return;
         const field = schema.fields.find(f => f.aliases.includes(key));
-        if (field) columns[index] = field; else if (String(h).trim()) unknown.push(String(h).trim());
+        if (!field) return;
+        if (mapping[field.key] && !field.collect) return;
+        (mapping[field.key] = mapping[field.key] || []).push(index); used.add(index);
     });
-    return { columns: columns, unknown: unknown };
+    keys.forEach((key, index) => {                                    /* 2. header that contains a known word, longest word wins */
+        if (!key || used.has(index)) return;
+        let best = null, bestLen = 3;
+        schema.fields.forEach(f => {
+            if (mapping[f.key]) return;
+            f.aliases.forEach(al => { if (al.length > bestLen && key.includes(al)) { best = f; bestLen = al.length; } });
+        });
+        if (best) { mapping[best.key] = [index]; used.add(index); }
+    });
+    return mapping;
+}
+
+/** Column pairs to read: [{ index, field }], and the headers nobody uses. */
+function mapColumns(headerRow, schema, mapping) {
+    mapping = mapping || autoMapColumns(headerRow, schema);
+    const pairs = [], usedIdx = new Set();
+    schema.fields.forEach(f => (mapping[f.key] || []).forEach(index => { pairs.push({ index: index, field: f }); usedIdx.add(index); }));
+    const unknown = headerRow.map((h, i) => usedIdx.has(i) ? '' : String(h).trim()).filter(Boolean);
+    return { pairs: pairs, unknown: unknown };
 }
 
 function childIdentity(child) {
@@ -6837,11 +7121,11 @@ function childIdentity(child) {
 function planImport(schema, table, context) {
     const plan = { ok: false, fatal: '', items: [], errors: [], unknownColumns: [], rowCount: 0 };
     if (!table.length) { plan.fatal = 'The file is empty.'; return plan; }
-    const mapped = mapColumns(table[0], schema);
+    const mapped = mapColumns(table[0], schema, context.mapping);
     plan.unknownColumns = mapped.unknown;
-    const present = Object.values(mapped.columns).map(f => f.key);
+    const present = mapped.pairs.map(p => p.field.key);
     const missing = schema.fields.filter(f => f.required && !present.includes(f.key)).map(f => f.label);
-    if (missing.length) { plan.fatal = 'Required column' + (missing.length > 1 ? 's' : '') + ' not found: ' + missing.join(', ') + '. Download the template to see the layout.'; return plan; }
+    if (missing.length) { plan.fatal = 'Required column' + (missing.length > 1 ? 's' : '') + ' not found: ' + missing.join(', ') + '. Match it to a column of your file.'; return plan; }
 
     const seen = new Set();
     const existing = schema.id === 'children'
@@ -6854,11 +7138,16 @@ function planImport(schema, table, context) {
         plan.rowCount++;
         const data = {}, warnings = [];
         let rowFailed = false;
-        Object.keys(mapped.columns).forEach(index => {
-            const field = mapped.columns[index], raw = cells[index] === undefined ? '' : cells[index];
+        mapped.pairs.forEach(pair => {
+            const field = pair.field, raw = cells[pair.index] === undefined ? '' : cells[pair.index];
             if (field.key === 'masses') { data.massesRaw = raw; return; }
             const result = field.read(raw);
-            if (result.error) { plan.errors.push({ rowNo: rowNo, column: field.label, message: result.error }); rowFailed = true; return; }
+            if (result.error) {
+                /* A bad optional value (for example a date of birth) never rejects the child: it is left blank and reported. */
+                if (field.required) { plan.errors.push({ rowNo: rowNo, column: field.label, message: result.error }); rowFailed = true; }
+                else warnings.push(result.error + ' — left blank');
+                return;
+            }
             if (result.warning) warnings.push(result.warning);
             if (field.collect) { data[field.key] = (data[field.key] || []).concat(result.value ? String(result.value).split(/[;|]/).map(x => x.trim()).filter(Boolean) : []); }
             else data[field.key] = result.value;
@@ -6867,6 +7156,7 @@ function planImport(schema, table, context) {
             if (!rowFailed && (data[f.key] === undefined || data[f.key] === '')) { plan.errors.push({ rowNo: rowNo, column: f.label, message: f.label + ' is empty' }); rowFailed = true; }
         });
         if (rowFailed) return;
+        if (schema.id === 'children' && !data.phone1) warnings.push('No phone number');
 
         const key = schema.id === 'children' ? childIdentity(data) : data.date + '|' + data.title.toLowerCase();
         if (seen.has(key)) { plan.errors.push({ rowNo: rowNo, column: schema.fields[0].label, message: 'Same row appears twice in this file' }); return; }
@@ -7035,6 +7325,8 @@ async function renderDashboard() {
     const needsFollowUp = scored.filter(s => s.total > 0 && s.pct < 50).sort((a, b) => a.pct - b.pct);
 
     renderHero(children, events, await getSetting('parishPhoto', ''));
+    renderUpcomingReminders(active, events);
+    scheduleUpcomingNotifications(active, events, false);
     document.getElementById('dashTodayMasses').innerHTML = todaysMassesHTML(masses, assignments, children, now);
     document.getElementById('heroTiles').innerHTML =
         heroTile('green', 'users', active.length, 'Active servers', "navTo('children')") +
@@ -7109,7 +7401,7 @@ function childRowHTML(c, stat) {
     const sub = [c.class ? 'Class ' + c.class : '', c.unit, size ? 'Size ' + size : ''].filter(Boolean).join(' · ');
     return '<div class="child-row" onclick="openProfile(\'' + c.id + '\')">' +
         '<div class="avatar">' + esc(childInitials(c.name)) + '</div>' +
-        '<div class="child-main"><div class="child-name">' + esc(c.name) + (age !== null ? ' <span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') + '</div>' +
+        '<div class="child-main"><div class="child-name">' + esc(c.name) + ' <span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? ' <span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') + '</div>' +
         '<div class="child-sub">' + esc(sub || '—') + '</div></div>' +
         '<span class="att-dot ' + attendanceDotClass(stat && stat.pct) + '" title="' + (stat ? stat.pct + '% Mass attendance' : 'No attendance yet') + '"></span>' +
         '<button class="icon-btn" aria-label="Mark leave for ' + esc(c.name) + '" onclick="event.stopPropagation();openLeaveFor(\'' + c.id + '\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leave"/></svg></button></div>';
@@ -7151,6 +7443,7 @@ function childFormBody(c) {
     const levelOptions = LEVELS.map(l => '<option value="' + l[0] + '"' + (v.level === l[0] ? ' selected' : '') + '>' + l[1] + '</option>').join('');
     const statusOptions = STATUS_LIST.map(s => '<option value="' + s + '"' + (v.status === s ? ' selected' : '') + '>' + CHILD_STATUS_LABEL[s] + '</option>').join('');
     return '<div class="form-section">Child</div>' +
+        formGroup('cf_serverId', 'Server ID (used in the leave request form)', textInput('cf_serverId', v.serverId, 'autocomplete="off" style="text-transform:uppercase"'), 'Each child needs a unique ID, e.g. AB07. Settings → Online Leave Requests has a button to fill these in for everyone at once.') +
         formGroup('cf_name', 'Name *', textInput('cf_name', v.name, 'autocomplete="off"')) +
         formGroup('cf_dob', 'Date of birth', textInput('cf_dob', v.dob, 'type="date"')) +
         formGroup('cf_class', 'Class', textInput('cf_class', v.class, 'inputmode="numeric"')) +
@@ -7185,7 +7478,7 @@ async function openChildModal(editId) {
         '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveChild(' + (editId ? '\'' + editId + '\'' : '') + ')">Save</button>');
 }
 
-const FORM_TEXT_FIELDS = ['name', 'dob', 'class', 'school', 'phone1', 'phone2', 'fatherName', 'motherName', 'unit', 'joinedUnder', 'joinedOn', 'notes', 'level', 'status'];
+const FORM_TEXT_FIELDS = ['serverId', 'name', 'dob', 'class', 'school', 'phone1', 'phone2', 'fatherName', 'motherName', 'unit', 'joinedUnder', 'joinedOn', 'notes', 'level', 'status'];
 
 /** Read the form into a record. Returns { data, error }. */
 function readChildForm(previous) {
@@ -7195,6 +7488,7 @@ function readChildForm(previous) {
     data.heightCm = document.getElementById('cf_heightCm').value;
     const given = document.getElementById('cf_consent').checked, was = previous && previous.consent;
     data.consent = { given: given, date: given ? (was && was.given && was.date ? was.date : fmtDateISO(new Date())) : '' };
+    data.serverId = data.serverId.toUpperCase();
     if (!data.name) return { error: 'Please enter the name' };
     if (!data.phone1) return { error: 'Please enter the parent\'s phone number' };
     if (!/^[+\d][\d\s-]{7,}$/.test(data.phone1)) return { error: 'The phone number does not look right' };
@@ -7207,6 +7501,7 @@ async function saveChild(editId) {
     const previous = editId ? children.find(c => c.id === editId) : null;
     const result = readChildForm(previous && normalizeChild(previous));
     if (result.error) { toast(result.error, 'error'); return; }
+    if (result.data.serverId && children.some(c => c.id !== editId && normalizeChild(c).serverId === result.data.serverId)) { toast('Server ID ' + result.data.serverId + ' is already used by another child', 'error'); return; }
     const record = normalizeChild(Object.assign({}, previous || { id: uuid(), createdAt: Date.now() }, result.data));
     await dbPut('children', record);                       /* a single put is atomic */
     await auditLog(editId ? 'EDIT_CHILD' : 'ADD_CHILD', (editId ? 'Updated ' : 'Added ') + record.name);
@@ -7259,7 +7554,7 @@ async function openProfile(id) {
     const phone = esc(c.phone1);
     const body =
         '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-name">' + esc(c.name) + '</div>' +
-        '<div class="profile-hero-chips">' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + ' years</span>' : '') +
+        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + ' years</span>' : '') +
         (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div>' +
         '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass attendance</div></div>' +
         '<div class="psb"><div class="psb-val">' + presentStreak(attendance, id) + '</div><div class="psb-label">In a row</div></div>' +
@@ -7440,7 +7735,7 @@ function renderSundayLeave(children, assignments, attendance) {
             }
         });
     }
-    h += '<button type="button" class="btn btn-green btn-block mt-12" onclick="shareWeeklyRosterWA()">💬 Share Sunday Duty List (WhatsApp)</button>';
+    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="shareWeeklyRosterWA()">💬 Share Sunday Duty List (WhatsApp)</button>';
     return h + '</div>';
 }
 
@@ -7980,10 +8275,114 @@ function syncDraftStatusUI() {
         banner.remove();
 }
 
+/* ── "One date" view: big Present / Absent / Leave buttons for ONE Mass day (works on the same data as the month table) ── */
+
+let attViewMode = (function () {
+    try { const v = localStorage.getItem('attViewMode'); if (v === 'table' || v === 'date') return v; } catch (e) { /* storage unavailable */ }
+    return window.innerWidth < 700 ? 'date' : 'table';
+})();
+
+function attViewToggleHTML() {
+    const on = attViewMode === 'date';
+    return '<div class="segmented mb-12" role="radiogroup" aria-label="Register view">' +
+        '<button type="button" role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" onclick="setAttView(\'date\')">One date</button>' +
+        '<button type="button" role="radio" aria-checked="' + !on + '" class="' + (on ? '' : 'on') + '" onclick="setAttView(\'table\')">Whole month</button></div>';
+}
+
+function setAttView(mode) {
+    attViewMode = mode;
+    try { localStorage.setItem('attViewMode', mode); } catch (e) { /* storage unavailable */ }
+    renderRegister();
+}
+
+/** The date being marked: the latest Mass date up to today, otherwise the first one of the month. */
+function attFocusDateISO() {
+    const dates = regState.dates || [];
+    if (regState.focusDate && dates.some(d => fmtDateISO(d) === regState.focusDate))
+        return regState.focusDate;
+    const today = fmtDateISO(new Date());
+    const past = dates.filter(d => fmtDateISO(d) <= today);
+    const pick = past.length ? past[past.length - 1] : dates[0];
+    regState.focusDate = fmtDateISO(pick);
+    return regState.focusDate;
+}
+
+function setAttFocusDate(iso) {
+    regState.focusDate = iso;
+    renderRegister();
+}
+
+function attAfterChange() {
+    regState.restoredDraft = false;
+    unsavedChanges = mapsDiffer(regState.savedMap, regState.attMap);
+    if (unsavedChanges)
+        attWriteDraft();
+    else
+        attClearDraft(regState.day, regState.mt, regState.month, regState.year);
+    renderRegister();
+}
+
+/** Tap a status; tapping the same status again clears it. */
+function setAttStatus(key, status) {
+    if (navigator.vibrate)
+        navigator.vibrate(18);
+    const cur = regState.attMap[key] || '', next = cur === status ? '' : status;
+    const ch = (regState.children || []).find(c => c.id === key.split('_')[0]);
+    pushAttUndo((ch ? ch.name : 'Server') + ' → ' + ({ present: 'Present', absent: 'Absent', leave: 'Leave', '': 'Cleared' })[next]);
+    regState.attMap[key] = next;
+    attAfterChange();
+}
+
+/** "All present" / "All absent" for the date on screen only. Leave records from Leave Management are never changed. */
+function attMarkAllOnDate(status) {
+    if (navigator.vibrate)
+        navigator.vibrate(20);
+    const iso = attFocusDateISO();
+    pushAttUndo(status === 'present' ? 'All Present (this date)' : 'All Absent (this date)');
+    let skipped = 0;
+    regState.children.forEach(c => {
+        const key = c.id + '_' + iso;
+        if (regState.attMap[key] === 'leave') { skipped++; return; }
+        regState.attMap[key] = status;
+    });
+    attAfterChange();
+    toast((status === 'present' ? 'All marked Present ✅' : 'All marked Absent ✗') + (skipped ? ' — ' + skipped + ' on leave skipped' : ''), status === 'present' ? 'success' : 'warning');
+}
+
+function renderDateView() {
+    const { day, mt, month, year, dates, children, attMap } = regState;
+    const iso = attFocusDateISO(), focus = dates.find(d => fmtDateISO(d) === iso) || dates[0];
+    const dutyName = { P: 'Prayer', L: 'Lekhanam', D: 'Dhoopam' };
+    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
+    h += renderDraftBannerHTML() + attViewToggleHTML();
+    h += '<div class="att-date-chips" role="radiogroup" aria-label="Mass date">' + dates.map(d => {
+        const v = fmtDateISO(d);
+        return '<button type="button" role="radio" aria-checked="' + (v === iso) + '" class="selector-pill ' + (v === iso ? 'active' : '') + '" onclick="setAttFocusDate(\'' + v + '\')">' + fmtShort(d) + '</button>';
+    }).join('') + '</div>';
+    let p = 0, a = 0, l = 0, n = 0;
+    children.forEach(c => { const s = attMap[c.id + '_' + iso] || ''; if (s === 'present') p++; else if (s === 'absent') a++; else if (s === 'leave') l++; else n++; });
+    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + p + '</span><span class="s-absent">Absent ' + a + '</span><span class="s-leave">Leave ' + l + '</span><span class="s-none">Not marked ' + n + '</span></div>';
+    h += '<div class="bulk-mark-bar"><span class="bulk-mark-label">⚡ This date</span>' +
+        '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">✅ All Present</button>' +
+        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">✗ All Absent</button></div>';
+    children.forEach((c, ci) => {
+        const key = c.id + '_' + iso, st = attMap[key] || '', duty = getDutyForCell(ci, children.length, focus, day);
+        const btn = (status, label, text) => '<button type="button" class="att-btn s-' + status + (st === status ? ' on' : '') + '" aria-pressed="' + (st === status) + '" aria-label="' + esc(c.name) + ': ' + label + '" onclick="setAttStatus(\'' + key + '\',\'' + status + '\')">' + text + '</button>';
+        h += '<div class="att-card"><div class="att-card-name">' + esc(c.name) + (duty ? '<span class="duty-letter duty-' + duty + '" title="' + dutyName[duty] + '">' + duty + '</span>' : '') + '</div>' +
+            '<div class="att-btns">' + btn('present', 'Present', '✓') + btn('absent', 'Absent', '✗') + btn('leave', 'Leave', 'L') + '</div></div>';
+    });
+    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    document.getElementById('massAttContent').innerHTML = h;
+}
+
 function renderRegister() {
+    if (attViewMode === 'date') {
+        renderDateView();
+        return;
+    }
     const { day, mt, month, year, dates, children, attMap } = regState;
     let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
-    h += renderDraftBannerHTML();
+    h += renderDraftBannerHTML() + attViewToggleHTML();
     h += '<div class="flex gap-6 mb-10"><span class="chip" style="background:var(--gold-pale);color:var(--ink-p)">P = Prayer</span><span class="chip" style="background:var(--teal-pale);color:var(--teal)">L = Lekhanam</span><span class="chip" style="background:var(--purple-pale);color:var(--ink-t)">D = Dhoopam</span></div>';
     // Bulk mark bar
     h += '<div class="bulk-mark-bar">';
@@ -8247,7 +8646,7 @@ async function saveEvent(id) {
 
 async function deleteEvent(id) {
     const attendance = (await dbGetAll('attendance')).filter(a => a.eventId === id);
-    if (!confirm('Delete this event?' + (attendance.length ? '\n\nIts ' + attendance.length + ' attendance records are deleted too.' : ''))) return;
+    if (!(await askConfirm('Delete this event?' + (attendance.length ? '\n\nIts ' + attendance.length + ' attendance records are deleted too.' : '')))) return;
     await dbReplaceAll({ events: (await dbGetAll('events')).filter(e => e.id !== id), attendance: (await dbGetAll('attendance')).filter(a => a.eventId !== id) });
     toast('Event deleted', 'info');
     closeModal();
@@ -8256,7 +8655,7 @@ async function deleteEvent(id) {
 
 async function deleteEventSeries(seriesId) {
     const events = await dbGetAll('events'), ids = events.filter(e => e.seriesId === seriesId).map(e => e.id);
-    if (!confirm('Delete all ' + ids.length + ' events of this repeating series, with their attendance?')) return;
+    if (!(await askConfirm('Delete all ' + ids.length + ' events of this repeating series, with their attendance?'))) return;
     await dbReplaceAll({ events: events.filter(e => e.seriesId !== seriesId), attendance: (await dbGetAll('attendance')).filter(a => !ids.includes(a.eventId)) });
     toast(ids.length + ' events deleted', 'info');
     closeModal();
@@ -9535,9 +9934,261 @@ let lvChildren = [], lvSelectedChild = null, lvSlots = [];
 function lvInvalidateSlots() {
     lvSlots = [];
     /* If leave view is currently active and a child is selected, auto-reload */
-    if (document.getElementById('view-data') && document.getElementById('view-data').classList.contains('active') && lvSelectedChild) {
+    if (document.getElementById('view-leave') && document.getElementById('view-leave').classList.contains('active') && lvSelectedChild) {
         lvLoadMasses();
     }
+}
+
+/**
+ * Unified core Leave-marking function used by BOTH manual Leave screen (lvSaveLeave)
+ * and Online Leave Requests (lrAccept). Keeps attendance, audit log, and Leave UI 100% in sync.
+ */
+async function lvApplyLeaveChanges(child, entries, auditText) {
+    if (!child || !Array.isArray(entries) || !entries.length) return 0;
+    const allAtt = await dbGetAll('attendance');
+    let changes = 0;
+    entries.forEach(sl => {
+        const ds = sl.ds;
+        const mt = sl.mt;
+        if (!ds || !mt) return;
+        const dObj = new Date(ds + 'T00:00:00');
+        const validDate = !isNaN(dObj.getTime());
+        const month = sl.month || (validDate ? dObj.getMonth() + 1 : 0);
+        const year = sl.year || (validDate ? dObj.getFullYear() : 0);
+        const day = sl.day || (validDate ? DAYS[dObj.getDay()] : '');
+        const idx = allAtt.findIndex(a => a.cid === child.id && a.date === ds && a.mt === mt && a.type === 'mass');
+        if (sl.checked) {
+            if (idx > -1) {
+                if (allAtt[idx].status !== 'leave') {
+                    allAtt[idx].status = 'leave';
+                    changes++;
+                }
+            } else {
+                allAtt.push({
+                    id: uuid(), cid: child.id, type: 'mass', date: ds, mt: mt, day: day, month: month, year: year, status: 'leave'
+                });
+                changes++;
+            }
+        } else {
+            if (idx > -1 && allAtt[idx].status === 'leave') {
+                allAtt[idx].status = 'absent';
+                changes++;
+            }
+        }
+    });
+    if (changes) {
+        await dbReplaceAll({ attendance: allAtt });
+        if (auditText) await auditLog('LEAVE_MARK', auditText);
+        /* Refresh currently loaded manual Leave slots if the same child is open */
+        if (lvSelectedChild && lvSelectedChild.id === child.id && lvSlots.length) {
+            const freshAtt = await dbGetAll('attendance');
+            lvSlots.forEach(sl => {
+                const rec = freshAtt.find(a => a.cid === lvSelectedChild.id && a.date === sl.ds && a.mt === sl.mt && a.type === 'mass');
+                sl.status = rec ? rec.status : '';
+                sl.checked = sl.status === 'leave';
+            });
+            lvRenderSlots();
+        }
+    }
+    return changes;
+}
+
+/* ── Online leave requests: pulled from a Google Sheet via Apps Script (Pavaratty_LeaveRequests_AppsScript.gs) ── */
+
+let lrItems = [], lrChecking = false;
+
+async function lrFetchJSON(fullUrl) {
+    const res = await fetch(fullUrl, { method: 'GET', redirect: 'follow' });
+    const text = await res.text();
+    if (/^\s*</.test(text)) {
+        throw new Error('Apps Script returned a web page instead of JSON — check that "Who has access" is set to "Anyone" in Deploy.');
+    }
+    let data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error('Invalid response from Apps Script'); }
+    if (data && data.error) {
+        throw new Error(data.error === 'bad key' ? 'Secret key does not match' : data.error);
+    }
+    return data;
+}
+
+async function lrSaveSettings() {
+    const url = document.getElementById('lrUrlInput').value.trim();
+    const key = document.getElementById('lrKeyInput').value.trim();
+    await setSetting('leaveApiUrl', url);
+    await setSetting('leaveApiKey', key);
+    const status = document.getElementById('lrSettingsStatus');
+    if (!url) { status.textContent = 'Cleared — online requests are off.'; toast('Saved', 'success'); return; }
+    status.textContent = 'Saved — checking the connection…';
+    try {
+        const data = await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=pending&key=' + encodeURIComponent(key));
+        const n = Array.isArray(data.items) ? data.items.length : 0;
+        status.textContent = '✅ Connected — the script replied correctly (' + n + ' pending request' + (n === 1 ? '' : 's') + ').';
+        toast('Connected', 'success');
+    } catch (e) {
+        status.textContent = '⚠ Saved, but could not connect: ' + e.message;
+        toast('Saved, but could not connect', 'warning');
+    }
+}
+
+async function lrFillSettingsForm() {
+    const url = await getSetting('leaveApiUrl', ''), key = await getSetting('leaveApiKey', '');
+    const u = document.getElementById('lrUrlInput'), k = document.getElementById('lrKeyInput');
+    if (u) u.value = url;
+    if (k) k.value = key;
+    const el = document.getElementById('lrSettingsStatus');
+    if (el) el.textContent = url ? 'Ready — open the Leave screen and tap "Check now" to fetch new requests.' : 'Not set up yet — paste the Web app URL and key from Apps Script.';
+}
+
+async function lrAssignIdsNow() {
+    const n = await assignServerIds();
+    toast(n ? 'Gave Server IDs to ' + n + ' children' : 'Every child already has a Server ID', 'success');
+}
+
+/** Matches a request to a child: Server ID first (exact — this is what the Form collects), name as a fallback. */
+function lrMatchChild(item, children) {
+    const sid = String(item.serverId || '').trim().toUpperCase();
+    if (sid) { const byId = children.find(c => String(c.serverId || '').toUpperCase() === sid); if (byId) return byId; }
+    const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const want = norm(item.child);
+    if (!want) return null;
+    return children.find(c => norm(c.name) === want) ||
+        children.find(c => norm(c.name).startsWith(want) || want.startsWith(norm(c.name))) ||
+        children.find(c => norm(c.name).includes(want)) || null;
+}
+
+/** Extracts all valid 10-digit mobile numbers from a string (handles +91, 0091, leading 0, .0, spaces, hyphens, and multiple numbers). */
+function lrExtractPhones(raw) {
+    if (raw === null || raw === undefined) return [];
+    const cleaned = String(raw).trim().replace(/\.0+$/g, '');
+    const parts = cleaned.split(/[\/,;\n|]+/);
+    const out = new Set();
+    parts.forEach(p => {
+        let digits = p.replace(/\D/g, '');
+        if (!digits) return;
+        if (digits.length > 10 && digits.startsWith('0091')) digits = digits.slice(4);
+        else if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
+        else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        if (digits.length >= 10) out.add(digits.slice(-10));
+        else if (digits.length >= 7) out.add(digits);
+    });
+    return Array.from(out);
+}
+
+function lrPhoneMatches(child, phone) {
+    if (!child) return false;
+    const incoming = lrExtractPhones(phone);
+    if (!incoming.length) return false;
+    const saved = [].concat(lrExtractPhones(child.phone1), lrExtractPhones(child.phone2));
+    if (!saved.length) return false;
+    return incoming.some(n => saved.includes(n));
+}
+
+/** Resolves date, day-of-week (auto-computed from date if omitted), and matched Mass time. */
+function lrResolveRequest(item, masses) {
+    const ds = parseFlexibleDate(item.date) || (/^\d{4}-\d{2}-\d{2}$/.test(String(item.date || '').trim()) ? String(item.date).trim() : '');
+    const dObj = ds ? new Date(ds + 'T00:00:00') : null;
+    const validDate = !!(dObj && !isNaN(dObj.getTime()));
+    let day = DAY_ALIASES[String(item.day || '').toLowerCase().slice(0, 4)] ||
+        DAYS.find(d => d.toLowerCase() === String(item.day || '').toLowerCase()) || '';
+    if (!day && validDate) day = DAYS[dObj.getDay()];
+    const rawTime = normalizeMassTime(item.time || '');
+    const mt = findMatchingMassTime(rawTime, masses[day] || []) || rawTime || String(item.time || '').trim();
+    const knownMass = !!(day && mt && (masses[day] || []).some(t => t.toLowerCase() === String(mt).toLowerCase()));
+    return { ds, dObj, validDate, day, mt, knownMass };
+}
+
+async function lrCheckNow() {
+    if (lrChecking) return;
+    if (!navigator.onLine) {
+        toast('No internet connection', 'warning');
+        return;
+    }
+    const url = await getSetting('leaveApiUrl', ''), key = await getSetting('leaveApiKey', '');
+    const card = document.getElementById('lrCard'), listEl = document.getElementById('lrList'), btn = document.getElementById('lrCheckBtn');
+    if (!card) return;
+    if (!url) {
+        if (listEl) listEl.innerHTML = '<div class="text-sm text-muted">Not set up. Go to ⚙ Settings → Online Leave Requests.</div>';
+        return;
+    }
+    lrChecking = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+    try {
+        const data = await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=pending&key=' + encodeURIComponent(key));
+        lrItems = Array.isArray(data.items) ? data.items : [];
+        await lrRenderList();
+        if (!lrItems.length) toast('No new requests', 'info');
+        else toast(lrItems.length + ' pending request' + (lrItems.length === 1 ? '' : 's') + ' loaded', 'success');
+    } catch (e) {
+        if (listEl) {
+            listEl.innerHTML = '<div class="text-sm" style="color:var(--late)">Could not check: ' + esc(e.message) + '. Make sure the phone has internet and the URL/key are correct.</div>';
+        }
+    }
+    lrChecking = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'Check now'; }
+}
+
+async function lrRenderList() {
+    const listEl = document.getElementById('lrList');
+    if (!listEl) return;
+    if (!lrItems.length) { listEl.innerHTML = '<div class="text-sm text-muted">No pending requests. Tap "Check now" to fetch from Google Sheet.</div>'; return; }
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const masses = await getMasses();
+    const allAtt = await dbGetAll('attendance');
+    let h = '';
+    lrItems.forEach((item, i) => {
+        const child = lrMatchChild(item, children);
+        const phoneOk = lrPhoneMatches(child, item.phone);
+        const r = lrResolveRequest(item, masses);
+        const dateNice = r.validDate ? niceDate(r.ds) : '(invalid date)';
+        const alreadyLeave = !!(child && r.validDate && r.mt && allAtt.some(a => a.cid === child.id && a.date === r.ds && a.mt === r.mt && a.type === 'mass' && a.status === 'leave'));
+        const canAccept = !!(child && r.validDate && r.mt);
+        h += '<div class="lr-item"><div class="lr-head"><span>' + esc(item.serverId || item.child || '(no ID)') + '</span>' +
+            (child ? (phoneOk ? '<span class="lr-badge ok">Phone matches</span>' : '<span class="lr-badge warn">Phone does not match</span>') : '<span class="lr-badge warn">ID / name not found</span>') +
+            (alreadyLeave ? ' <span class="lr-badge ok">Already on leave</span>' : '') + '</div>' +
+            '<div class="lr-sub">' + (child ? 'Matched: ' + esc(child.name) + ' (' + esc(child.serverId || '—') + ') · ' : '') + esc(dateNice) + ' · ' + esc(r.day || '—') + ' ' + esc(r.mt || '(no time)') + (r.knownMass ? '' : ' ⚠ not in Mass schedule') + (item.reason ? ' · ' + esc(item.reason) : '') + '</div>' +
+            '<div class="lr-actions"><button type="button" class="btn btn-secondary" onclick="lrReject(' + i + ')">Reject</button>' +
+            '<button type="button" class="btn btn-primary" onclick="lrAccept(' + i + ')"' + (canAccept ? '' : ' disabled') + '>Accept</button></div></div>';
+    });
+    listEl.innerHTML = h;
+}
+
+async function lrMarkOnServer(row, status) {
+    try {
+        const url = await getSetting('leaveApiUrl', ''), key = await getSetting('leaveApiKey', '');
+        if (url) await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=mark&row=' + row + '&status=' + status + '&key=' + encodeURIComponent(key));
+    } catch (e) { /* request still clears locally even if Sheet update fails */ }
+}
+
+async function lrAccept(i) {
+    const item = lrItems[i];
+    if (!item) return;
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const child = lrMatchChild(item, children);
+    if (!child) { toast('Child not found', 'warning'); return; }
+    const masses = await getMasses();
+    const r = lrResolveRequest(item, masses);
+    if (!r.validDate || !r.mt) { toast('Invalid date or Mass time in request', 'warning'); return; }
+    if (!(await askConfirm('Mark ' + child.name + ' on leave for ' + niceDate(r.ds) + ' (' + r.day + ' ' + r.mt + ')?', { danger: false, okLabel: 'Accept' })))
+        return;
+    const auditText = 'Leave accepted online for ' + child.name + ' — ' + r.day + ' ' + r.mt + ' ' + r.ds + (item.reason ? ' (' + item.reason + ')' : '');
+    await lvApplyLeaveChanges(child, [{
+        ds: r.ds, mt: r.mt, day: r.day, month: r.dObj.getMonth() + 1, year: r.dObj.getFullYear(), checked: true
+    }], auditText);
+    await lrMarkOnServer(item.row, 'accepted');
+    lrItems.splice(i, 1);
+    await lrRenderList();
+    toast('Leave saved for ' + child.name, 'success');
+}
+
+async function lrReject(i) {
+    const item = lrItems[i];
+    if (!item) return;
+    if (!(await askConfirm('Reject this leave request (' + (item.serverId || item.child || '') + ')?')))
+        return;
+    await lrMarkOnServer(item.row, 'rejected');
+    lrItems.splice(i, 1);
+    await lrRenderList();
+    toast('Request rejected', 'info');
 }
 
 async function lvInit() {
@@ -9551,6 +10202,7 @@ async function lvInit() {
         document.getElementById('lvCardSlots').style.display = 'none';
     }
     lvFilterChildren();
+    lrRenderList();
     /* Only pre-fill month/year on first open — preserve selection on return */
     if (!document.getElementById('lvMonth').value) {
         populateMonthSel('lvMonth', now.getMonth() + 1);
@@ -9789,45 +10441,15 @@ async function lvSaveLeave() {
     btn.disabled = true;
     btn.textContent = '⏳ Saving…';
     try {
-        const allAtt = await dbGetAll('attendance');
-        let changes = 0;
-        lvSlots.forEach(sl => {
-            const idx = allAtt.findIndex(a => a.cid === lvSelectedChild.id && a.date === sl.ds && a.mt === sl.mt && a.type === 'mass');
-            if (sl.checked) {
-                if (idx > -1) {
-                    if (allAtt[idx].status !== 'leave') {
-                        allAtt[idx].status = 'leave';
-                        changes++;
-                    }
-                } else {
-                    allAtt.push({
-                        id: uuid(), cid: lvSelectedChild.id, type: 'mass', date: sl.ds, mt: sl.mt, day: sl.day, month, year, status: 'leave'
-                    });
-                    changes++;
-                }
-            } else {
-                if (idx > -1 && allAtt[idx].status === 'leave') {
-                    allAtt[idx].status = 'absent';
-                    changes++;
-                }
-            }
-        });
+        const entries = lvSlots.map(sl => ({
+            ds: sl.ds, mt: sl.mt, day: sl.day, month, year, checked: sl.checked
+        }));
+        const auditText = 'Leave marked for ' + lvSelectedChild.name + ' — ' + MONTHS[month - 1] + ' ' + year;
+        const changes = await lvApplyLeaveChanges(lvSelectedChild, entries, auditText);
         if (changes) {
-            await dbReplaceAll({
-                attendance: allAtt
-            });
-            await auditLog('LEAVE_MARK', 'Leave marked for ' + lvSelectedChild.name + ' — ' + MONTHS[month - 1] + ' ' + year + ' (' + changes + ' changes)');
             toast(changes + ' leave record' + (changes !== 1 ? 's' : '') + ' saved!', 'success');
             statusEl.innerHTML = '<div class="lv-status lv-status-ok"><span>✅</span><span>' + changes + ' record' + (changes !== 1 ? 's' : '') + ' saved for ' + MONTHS[month - 1] + ' ' + year + '. Visible in the Register now.</span></div>';
             lvSetStep(4);
-            // refresh slot statuses silently
-            const freshAtt = await dbGetAll('attendance');
-            lvSlots.forEach(sl => {
-                const rec = freshAtt.find(a => a.cid === lvSelectedChild.id && a.date === sl.ds && a.mt === sl.mt && a.type === 'mass');
-                sl.status = rec ? rec.status : '';
-                sl.checked = sl.status === 'leave';
-            });
-            lvRenderSlots();
         } else {
             toast('No changes made', 'info');
             statusEl.innerHTML = '<div class="lv-status lv-status-info"><span>ℹ️</span><span>No changes were made.</span></div>';
@@ -9961,9 +10583,9 @@ async function handleRestore(event) {
     if (!file)
         return;
     event.target.value = '';
-    if (!confirm('⚠️ This will REPLACE all your current data with the backup. A safety copy will be saved first. Continue?'))
+    if (!(await askConfirm('⚠️ This will REPLACE all your current data with the backup. A safety copy will be saved first. Continue?')))
         return;
-    if (!confirm('⚠️ Final confirmation — replace all current data with this backup?'))
+    if (!(await askConfirm('⚠️ Final confirmation — replace all current data with this backup?')))
         return;
     var result = document.getElementById('backupInfo');
     if (result)
@@ -10038,7 +10660,7 @@ async function handleMerge(event) {
     if (!file)
         return;
     event.target.value = '';
-    if (!confirm('Smart Merge this backup? New records will be added without duplicating existing ones. A safety copy is taken first.'))
+    if (!(await askConfirm('Smart Merge this backup? New records will be added without duplicating existing ones. A safety copy is taken first.')))
         return;
     var result = document.getElementById('backupInfo');
     if (result)
@@ -10185,7 +10807,7 @@ async function runRetentionCleanup() {
         toast('Retention is set to "Keep all records". Choose a cleanup policy first.', 'info');
         return;
     }
-    if (!confirm('Run data retention cleanup? A full safety copy will be saved first.'))
+    if (!(await askConfirm('Run data retention cleanup? A full safety copy will be saved first.')))
         return;
 
     const now = Date.now();
@@ -10235,10 +10857,10 @@ const IMPORT_BLURB = {
     events: 'Feasts, meetings, trainings and retreats with their dates. They appear on Home and in Calendar.'
 };
 
-let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'skip' };
+let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
 
 async function openImportHub(kind) {
-    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'skip' };
+    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
     await renderImportHub();
 }
 
@@ -10251,7 +10873,7 @@ async function renderImportHub() {
     const undo = batch ? '<div class="hub-card hub-undo"><div class="hub-title">Last import</div><div class="hub-text">' + esc(describeBatch(batch)) +
         '</div><div class="hub-actions"><button class="btn btn-sm btn-secondary" style="color:var(--absent)" onclick="undoLastImport()">Undo this import</button></div></div>' : '';
     openModal('Import', '<input type="file" id="importFile" accept=".csv,text/csv,text/plain" style="display:none" onchange="importFileChosen(event)">' +
-        '<div class="text-sm text-muted mb-12">Save your spreadsheet as CSV (UTF-8) and choose it here. Nothing is changed until you press Import.</div>' + cards + undo);
+        '<div class="text-sm text-muted mb-12">Save your spreadsheet as CSV (UTF-8) and choose it here. You then match your columns to the app\'s fields, so any layout works. Nothing is changed until you press Import.</div>' + cards + undo);
 }
 
 function importPickFile(kind) {
@@ -10273,17 +10895,113 @@ async function importFileChosen(event) {
         const text = await file.text();
         importState.table = parseCsvText(text);
         importState.fileName = file.name;
-        await replanImport();
+        if (!importState.table.length) { toast('The file is empty', 'warning'); return; }
+        const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0];
+        const saved = await getSetting('importMap_' + importState.kind, null);       /* same layout as last time: reuse it */
+        if (saved && saved.sig === importSignature(header)) { importState.mapping = saved.mapping; importState.dateOrder = saved.dateOrder || 'auto'; }
+        else { importState.mapping = autoMapColumns(header, schema); importState.dateOrder = 'auto'; }
+        renderImportMapping();
     } catch (e) {
         toast('Could not read the file: ' + e.message, 'error');
     }
 }
 
+/* ── Match columns: the person decides which column of THEIR file feeds each field ───────── */
+
+const IMPORT_FIELD_TITLES = {
+    name: 'Name', dob: 'Date of birth', phone1: 'Phone (parent / WhatsApp)', phone2: 'Second phone', class: 'Class', school: 'School',
+    unit: 'Prayer unit', fatherName: 'Father\'s name', motherName: 'Mother\'s name', joinedUnder: 'Joined during (parish priest)',
+    joinedOn: 'Joined on (date)', nearUnits: 'Nearby units', heightCm: 'Height (cm)', level: 'Level (beginner / experienced / senior)',
+    consent: 'Parent consent (yes / no)', masses: 'Masses served (e.g. Sunday 7:00 AM, Monday 6:30 AM)', status: 'Status', notes: 'Notes',
+    date: 'Date', title: 'Title', type: 'Type', time: 'Time'
+};
+const importFieldTitle = f => IMPORT_FIELD_TITLES[f.key] || f.label;
+const importSignature = header => header.map(headerKey).join('|');
+const importDateFields = schema => schema.fields.filter(f => f.read === readDate || f.key === 'date' || f.key === 'dob' || f.key === 'joinedOn');
+
+function importColumnValues(index) {
+    return importState.table.slice(1).map(r => r[index]).filter(v => String(v === undefined ? '' : v).trim());
+}
+
+function resolveImportDateOrder() {
+    if (importState.dateOrder === 'dmy' || importState.dateOrder === 'mdy') return importState.dateOrder;
+    const schema = IMPORT_SCHEMAS[importState.kind];
+    let values = [];
+    importDateFields(schema).forEach(f => (importState.mapping[f.key] || []).forEach(i => { values = values.concat(importColumnValues(i)); }));
+    return detectDateOrder(values);
+}
+
+function niceDate(iso) {
+    return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function updateMapHint(key) {
+    const el = document.getElementById('maphint_' + key);
+    if (!el) return;
+    const schema = IMPORT_SCHEMAS[importState.kind], field = schema.fields.find(f => f.key === key);
+    const cols = importState.mapping[key] || [];
+    if (!cols.length) { el.className = 'map-hint'; el.textContent = field.required ? 'Needed — choose the column' : ''; return; }
+    const vals = importColumnValues(cols[0]).slice(0, 3);
+    let html = '', bad = false;
+    if (importDateFields(schema).includes(field)) {
+        const order = resolveImportDateOrder();
+        html = vals.map(v => { const iso = parseFlexibleDate(v, order); if (!iso) bad = true; return esc(String(v).trim()) + ' → ' + (iso ? niceDate(iso) : '⚠ not understood'); }).join('<br>');
+    } else {
+        html = vals.length ? 'e.g. ' + vals.map(v => esc(String(v).trim().slice(0, 40))).join(' · ') : 'This column is empty';
+    }
+    if (cols.length > 1) html += '<br>+ ' + (cols.length - 1) + ' more column' + (cols.length > 2 ? 's' : '') + ' joined';
+    el.className = 'map-hint' + (bad ? ' bad' : '');
+    el.innerHTML = html;
+}
+
+function setImportMap(key, value) {
+    importState.mapping[key] = value === '' ? [] : [parseInt(value, 10)];
+    updateMapHint(key);
+}
+
+function setImportDateOrder(value) {
+    importState.dateOrder = value;
+    importDateFields(IMPORT_SCHEMAS[importState.kind]).forEach(f => updateMapHint(f.key));
+}
+
+function renderImportMapping() {
+    const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0], rows = importState.table.slice(1);
+    const sample = i => { const r = rows.find(row => String(row[i] === undefined ? '' : row[i]).trim()); return r ? String(r[i]).trim() : ''; };
+    const rowsHtml = schema.fields.map(f => {
+        const chosen = (importState.mapping[f.key] || [])[0];
+        const opts = '<option value="">— not in my file —</option>' + header.map((h, i) => {
+            const smp = sample(i), label = (String(h).trim() || 'Column ' + (i + 1)) + (smp ? '   (' + smp.slice(0, 22) + ')' : '');
+            return '<option value="' + i + '"' + (chosen === i ? ' selected' : '') + '>' + esc(label) + '</option>';
+        }).join('');
+        return '<div class="map-row"><label class="map-label" for="map_' + f.key + '">' + esc(importFieldTitle(f)) + (f.required ? ' <span class="map-req">*</span>' : '') + '</label>' +
+            '<select class="form-select" id="map_' + f.key + '" onchange="setImportMap(\'' + f.key + '\',this.value)">' + opts + '</select><div class="map-hint" id="maphint_' + f.key + '"></div></div>';
+    }).join('');
+    const detected = detectDateOrder(importDateFields(schema).reduce((all, f) => all.concat((importState.mapping[f.key] || []).reduce((v, i) => v.concat(importColumnValues(i)), [])), []));
+    const dateRow = '<div class="map-row"><label class="map-label" for="mapDateOrder">Dates in your file are written as</label><select class="form-select" id="mapDateOrder" onchange="setImportDateOrder(this.value)">' +
+        '<option value="auto"' + (importState.dateOrder === 'auto' ? ' selected' : '') + '>Detect automatically (now: ' + (detected === 'mdy' ? 'month/day/year' : 'day/month/year') + ')</option>' +
+        '<option value="dmy"' + (importState.dateOrder === 'dmy' ? ' selected' : '') + '>Day / Month / Year  (14/05/2012)</option>' +
+        '<option value="mdy"' + (importState.dateOrder === 'mdy' ? ' selected' : '') + '>Month / Day / Year  (05/14/2012)</option></select></div>';
+    const body = '<div class="text-sm text-muted mb-12">' + esc(importState.fileName) + ' · ' + Math.max(rows.length, 0) + ' rows. For each item on the left, choose the column of your file that holds it. Choose "not in my file" for anything you do not have. * = needed.</div>' +
+        dateRow + rowsHtml;
+    openModal('Match your columns', body,
+        '<button class="btn btn-secondary" onclick="renderImportHub()">Cancel</button><button class="btn btn-primary" onclick="applyImportMapping()">Check file</button>');
+    schema.fields.forEach(f => updateMapHint(f.key));
+}
+
+async function applyImportMapping() {
+    const schema = IMPORT_SCHEMAS[importState.kind];
+    const missing = schema.fields.filter(f => f.required && !(importState.mapping[f.key] || []).length).map(importFieldTitle);
+    if (missing.length) { toast('Choose the column for: ' + missing.join(', '), 'warning'); return; }
+    await setSetting('importMap_' + importState.kind, { sig: importSignature(importState.table[0]), mapping: importState.mapping, dateOrder: importState.dateOrder });
+    await replanImport();
+}
+
 async function replanImport() {
     const schema = IMPORT_SCHEMAS[importState.kind];
+    importDateOrder = resolveImportDateOrder();
     importState.plan = planImport(schema, importState.table, {
         masses: await getMasses(), children: (await dbGetAll('children')).map(normalizeChild),
-        events: await dbGetAll('events'), onDuplicate: importState.onDuplicate
+        events: await dbGetAll('events'), onDuplicate: importState.onDuplicate, mapping: importState.mapping
     });
     renderImportPlan();
 }
@@ -10298,7 +11016,7 @@ function renderImportPlan() {
     const plan = importState.plan, kind = importState.kind, schema = IMPORT_SCHEMAS[kind];
     if (plan.fatal) {
         openModal('Import ' + schema.title.toLowerCase(), '<div class="hub-error">' + esc(plan.fatal) + '</div>',
-            '<button class="btn btn-secondary" onclick="renderImportHub()">Back</button><button class="btn btn-primary" onclick="downloadImportTemplate(\'' + kind + '\')">Get template</button>');
+            '<button class="btn btn-secondary" onclick="renderImportHub()">Cancel</button><button class="btn btn-primary" onclick="renderImportMapping()">Match columns</button>');
         return;
     }
     const sum = summarisePlan(plan);
@@ -10317,7 +11035,7 @@ function renderImportPlan() {
         (warnings ? '<div class="plan-h warn">Imported, but check</div><ul class="plan-list warn">' + warnings + '</ul>' : '') +
         (plan.unknownColumns.length ? '<div class="text-sm text-muted mt-12">Ignored columns: ' + esc(plan.unknownColumns.join(', ')) + '</div>' : '');
     openModal('Import ' + schema.title.toLowerCase(), body,
-        '<button class="btn btn-secondary" onclick="renderImportHub()">Back</button><button class="btn btn-primary" ' + (doable ? '' : 'disabled') + ' onclick="commitImport()">' +
+        '<button class="btn btn-secondary" onclick="renderImportMapping()">Change columns</button><button class="btn btn-primary" ' + (doable ? '' : 'disabled') + ' onclick="commitImport()">' +
         (doable ? 'Import ' + doable : 'Nothing to import') + '</button>');
 }
 
@@ -10397,7 +11115,7 @@ function showImportResult(batch) {
 async function undoLastImport() {
     const batch = (await dbGetAll('imports'))[0];
     if (!batch) return;
-    if (!confirm('Undo this import?\n\n' + describeBatch(batch) + '\n\nAnything you changed on these records since will be lost.')) return;
+    if (!(await askConfirm('Undo this import?\n\n' + describeBatch(batch) + '\n\nAnything you changed on these records since will be lost.'))) return;
     let children = await dbGetAll('children'), assignments = await dbGetAll('assignments'), events = await dbGetAll('events');
     children = children.filter(c => !batch.addedChildIds.includes(c.id));
     batch.updated.forEach(u => { const i = children.findIndex(c => c.id === u.id); if (i >= 0) children[i] = u.before; });
@@ -10424,7 +11142,7 @@ async function refreshSnapshotCard() {
 }
 
 async function restoreSafetyCopy(label) {
-    if (!confirm('Replace the current data with this safety copy?\nThe current data is saved as another safety copy first.')) return;
+    if (!(await askConfirm('Replace the current data with this safety copy?\nThe current data is saved as another safety copy first.'))) return;
     try {
         await restoreSnapshot(label);
         toast('Safety copy restored', 'success');
@@ -12232,7 +12950,7 @@ function lockCancelSetup() {
 }
 
 async function lockRemove() {
-    if (!confirm('Remove the PIN lock?'))
+    if (!(await askConfirm('Remove the PIN lock?')))
         return;
     LK.mode = 'verifyRemove';
     var pin = prompt('Enter current PIN to remove the lock');
@@ -12249,9 +12967,9 @@ async function lockRemove() {
 }
 
 async function lockForgot() {
-    if (!confirm('Forgot PIN?\n\nThe only way in is to ERASE all data on this phone and then restore from a backup file. Continue?'))
+    if (!(await askConfirm('Forgot PIN?\n\nThe only way in is to ERASE all data on this phone and then restore from a backup file. Continue?')))
         return;
-    if (!confirm('This permanently deletes ALL children, assignments and attendance on this phone. Are you sure?'))
+    if (!(await askConfirm('This permanently deletes ALL children, assignments and attendance on this phone. Are you sure?')))
         return;
     var empty = {};
     STORES.forEach(function (s) { empty[s] = []; });
@@ -12366,9 +13084,9 @@ function wzAddSpecial() {
     wzRender();
 }
 
-function wzDelSpecial() {
+async function wzDelSpecial() {
     var s = WZ.sched[WZ.tab];
-    if (WZ.tab === 0 || !confirm('Delete the schedule "' + (s.name || 'Special') + '"?'))
+    if (WZ.tab === 0 || !(await askConfirm('Delete the schedule "' + (s.name || 'Special') + '"?')))
         return;
     if (WZ.active === s.id)
         WZ.active = 'regular';
@@ -12377,8 +13095,8 @@ function wzDelSpecial() {
     wzRender();
 }
 
-function wzCopyFromRegular() {
-    if (!confirm('Replace this schedule\u2019s times with the Regular times?'))
+async function wzCopyFromRegular() {
+    if (!(await askConfirm('Replace this schedule\u2019s times with the Regular times?')))
         return;
     WZ.sched[WZ.tab].days = wzClone(WZ.sched[0].days);
     wzRender();
@@ -12425,7 +13143,7 @@ function wzPalHTML() {
     var h = '<h3>Choose your colours</h3><p class="wz-p">Tap a palette to preview it instantly. It styles the whole app: header, buttons, cards, charts and attendance highlights.</p><div class="wz-pals">';
     PALETTES.forEach(function (P) {
         var m = paletteTokens(P.id, 'light');
-        h += '<button class="wz-pal' + (WZ.palette === P.id ? ' on' : '') + '" style="--pc:' + m['--gold-mid'] + ';--pcg:rgba(' + m['--p-rgb'] + ',.2)" onclick="wzPickPal(\'' + P.id + '\')"><b>' + esc(P.name) + '</b><span class="d">' + esc(P.d) + '</span><div class="wz-sw"><i style="background:' + m['--gold-night'] + '"></i><i style="background:' + m['--gold-mid'] + '"></i><i style="background:' + m['--crimson-mid'] + '"></i><i style="background:' + m['--blue-mid'] + '"></i><i style="background:' + m['--parchment'] + '"></i></div><div class="wz-ind"><em style="background:var(--present-bg);color:var(--present)">P</em><em style="background:var(--absent-bg,var(--absent-bg));color:var(--absent)">A</em><em style="background:' + m['--purple-pale'] + ';color:' + m['--leave-fg'] + '">L</em></div></button>';
+        h += '<button class="wz-pal' + (WZ.palette === P.id ? ' on' : '') + '" style="--pc:' + m['--gold-mid'] + ';--pcg:rgba(' + m['--p-rgb'] + ',.2)" onclick="wzPickPal(\'' + P.id + '\')"><b>' + esc(P.name) + '</b><span class="d">' + esc(P.note || P.d || '') + '</span><div class="wz-sw"><i style="background:' + m['--gold-night'] + '"></i><i style="background:' + m['--gold-mid'] + '"></i><i style="background:' + m['--crimson-mid'] + '"></i><i style="background:' + m['--blue-mid'] + '"></i><i style="background:' + m['--parchment'] + '"></i></div><div class="wz-ind"><em style="background:var(--present-bg);color:var(--present)">P</em><em style="background:var(--absent-bg,var(--absent-bg));color:var(--absent)">A</em><em style="background:' + m['--purple-pale'] + ';color:' + m['--leave-fg'] + '">L</em></div></button>';
     });
     return h + '</div>';
 }
@@ -12558,9 +13276,9 @@ async function wzFinish() {
                 return t.toLowerCase();
             }).indexOf(p[1]) < 0;
         });
-        if (lost.length && !confirm(lost.length + ' saved Mass slot' + (lost.length > 1 ? 's' : '') + ' (e.g. ' + lost.slice(0, 4).map(function (k) {
+        if (lost.length && !(await askConfirm(lost.length + ' saved Mass slot' + (lost.length > 1 ? 's' : '') + ' (e.g. ' + lost.slice(0, 4).map(function (k) {
             return k.replace('|', ' ');
-        }).join(', ') + ') are not in the schedule you chose.\n\nTheir assignments and attendance are kept safely and reappear if you add that time back.\n\nContinue?'))
+        }).join(', ') + ') are not in the schedule you chose.\n\nTheir assignments and attendance are kept safely and reappear if you add that time back.\n\nContinue?')))
             return;
         btn.disabled = true;
         var parish = {
@@ -12632,14 +13350,195 @@ function installTouchFeedback() {
     }, { passive: true });
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   UPCOMING 5–7 DAY REMINDERS (BIRTHDAYS & YEAR PLAN EVENTS) + LOCAL ALERTS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+function collectUpcomingItems(children, events, maxDays) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const items = [];
+
+    (children || []).forEach(c => {
+        if (!c || c.status !== 'active' || !c.dob) return;
+        const m = String(c.dob).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return;
+        const bm = parseInt(m[2], 10) - 1, bd = parseInt(m[3], 10);
+        let next = new Date(today.getFullYear(), bm, bd);
+        if (next < today) next = new Date(today.getFullYear() + 1, bm, bd);
+        const diff = Math.round((next - today) / 86400000);
+        if (diff >= 0 && diff <= maxDays) {
+            const turning = next.getFullYear() - parseInt(m[1], 10);
+            items.push({
+                kind: 'birthday',
+                idKey: 'bday_' + c.id + '_' + next.getFullYear(),
+                title: c.name + "'s Birthday",
+                sub: (turning > 0 ? 'Turning ' + turning + ' · ' : '') + next.getDate() + ' ' + MONTHS[next.getMonth()].slice(0, 3),
+                date: next,
+                diff: diff
+            });
+        }
+    });
+
+    (events || []).forEach(ev => {
+        if (!ev || !ev.date) return;
+        const m = String(ev.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return;
+        const dt = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+        const diff = Math.round((dt - today) / 86400000);
+        if (diff >= 0 && diff <= maxDays) {
+            items.push({
+                kind: 'event',
+                idKey: 'ev_' + (ev.id || ev.title) + '_' + ev.date,
+                title: ev.title || 'Parish Event',
+                sub: (ev.time ? ev.time + ' · ' : '') + dt.getDate() + ' ' + MONTHS[dt.getMonth()].slice(0, 3) + (ev.place ? ' · ' + ev.place : ''),
+                date: dt,
+                diff: diff
+            });
+        }
+    });
+
+    return items.sort((a, b) => a.diff - b.diff || a.title.localeCompare(b.title));
+}
+
+function renderUpcomingReminders(children, events) {
+    const card = document.getElementById('dashRemindersCard');
+    const box = document.getElementById('dashReminders');
+    if (!card || !box) return;
+    const list = collectUpcomingItems(children, events, 7);
+    if (!list.length) {
+        card.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+    card.style.display = '';
+    box.innerHTML = list.slice(0, 8).map(it => {
+        const badgeCls = it.diff === 0 ? 'today' : (it.diff <= 2 ? 'soon' : '');
+        const badgeTxt = it.diff === 0 ? 'Today!' : (it.diff === 1 ? 'Tomorrow' : 'In ' + it.diff + ' days');
+        return '<div class="rem-row">' +
+            '<div class="rem-ic ' + (it.kind === 'event' ? 'ev' : '') + '">' + (it.kind === 'birthday' ? '🎂' : '📅') + '</div>' +
+            '<div class="rem-info"><div class="rem-title">' + esc(it.title) + '</div><div class="rem-sub">' + esc(it.sub) + '</div></div>' +
+            '<span class="rem-pill ' + badgeCls + '">' + badgeTxt + '</span></div>';
+    }).join('');
+}
+
+let _notifLastRun = 0;
+async function scheduleUpcomingNotifications(children, events, interactive) {
+    const LocalNotif = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
+    if (!LocalNotif) {
+        if (interactive) {
+            const list = collectUpcomingItems(children, events, 7);
+            toast(list.length ? list.length + ' upcoming reminder(s) shown on Home. Install the Android APK for phone notifications.' : 'No birthdays or events in the next 7 days.', 'info');
+        }
+        return;
+    }
+    if (!interactive && Date.now() - _notifLastRun < 60000) return;
+    _notifLastRun = Date.now();
+    try {
+        let perm = await LocalNotif.checkPermissions();
+        if (perm.display !== 'granted') {
+            if (!interactive) return;
+            perm = await LocalNotif.requestPermissions();
+            if (perm.display !== 'granted') {
+                toast('Notification permission denied in Android settings', 'warning');
+                return;
+            }
+        }
+        const pending = await LocalNotif.getPending();
+        if (pending && pending.notifications && pending.notifications.length) {
+            await LocalNotif.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+        }
+        const upcoming = collectUpcomingItems(children, events, 45);
+        const now = Date.now();
+        const leadDays = [7, 5, 1, 0];
+        const toSchedule = [];
+        let nid = 1001;
+        upcoming.forEach(it => {
+            leadDays.forEach(lead => {
+                if (toSchedule.length >= 48) return;
+                const fire = new Date(it.date.getTime() - lead * 86400000);
+                fire.setHours(8, 0, 0, 0);
+                if (fire.getTime() <= now + 60000) return;
+                const whenTxt = lead === 0 ? 'Today!' : (lead === 1 ? 'Tomorrow' : 'In ' + lead + ' days');
+                toSchedule.push({
+                    id: nid++,
+                    title: (it.kind === 'birthday' ? '🎂 ' : '📅 ') + it.title,
+                    body: whenTxt + ' — ' + it.sub,
+                    schedule: { at: fire, allowWhileIdle: true }
+                });
+            });
+        });
+        if (toSchedule.length) {
+            await LocalNotif.schedule({ notifications: toSchedule });
+        }
+        if (interactive) {
+            toast(toSchedule.length ? toSchedule.length + ' offline alerts scheduled (5–7 days ahead)!' : 'Notifications enabled! No events in the next 45 days yet.', 'success');
+        }
+    } catch (e) {
+        if (interactive) toast('Could not schedule alerts: ' + e.message, 'warning');
+    }
+}
+
+async function enableRemindersNow() {
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const events = await dbGetAll('events');
+    renderUpcomingReminders(children, events);
+    await scheduleUpcomingNotifications(children, events, true);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STARTUP TUTORIAL (5-CARD WALKTHROUGH)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const TUTORIAL_SLIDES = [
+    { ic: '⛪', title: 'Welcome to Pavaratty Altar Boys', body: 'Manage altar servers, Mass duties, attendance, leave requests, and year plan events — 100% offline on your phone.' },
+    { ic: '🪪', title: 'Children & Server IDs', body: 'Add children in Children or import from Google Form CSV (use Checkboxes for Masses to auto-assign duties!). Tap Settings → Give every child a Server ID (AB01, AB02…).' },
+    { ic: '📋', title: 'Fast Attendance & Duties', body: 'Mark Mass and Meeting attendance in Register with instant Undo & auto-draft. Generate clean A4 Landscape Weekly & Sunday Duty Roster PDFs from Duties / Reports.' },
+    { ic: '📩', title: 'Online Leave Requests', body: 'Parents submit leave via Google Form. Whenever you are online, open Leave and tap "Check now" to review, verify phone number, and Accept or Reject in one tap.' },
+    { ic: '🔔', title: 'Reminders & Offline Backup', body: 'Upcoming Birthdays & Year Plan events appear 7 days ahead on Home (with offline phone alerts in the APK). Take regular backups in Data → Backup!' }
+];
+let _tutIdx = 0;
+
+function renderTutorialSlide() {
+    const s = TUTORIAL_SLIDES[_tutIdx] || TUTORIAL_SLIDES[0];
+    document.getElementById('tutIc').textContent = s.ic;
+    document.getElementById('tutTitle').textContent = s.title;
+    document.getElementById('tutBody').textContent = s.body;
+    document.getElementById('tutDots').innerHTML = TUTORIAL_SLIDES.map((_, i) =>
+        '<span class="tut-dot' + (i === _tutIdx ? ' on' : '') + '"></span>').join('');
+    document.getElementById('tutBackBtn').style.display = _tutIdx === 0 ? 'none' : '';
+    document.getElementById('tutNextBtn').textContent = _tutIdx === TUTORIAL_SLIDES.length - 1 ? 'Get Started' : 'Next';
+}
+
+function openTutorial(force) {
+    if (!force && localStorage.getItem('ab_tutorial_seen_v1')) return;
+    _tutIdx = 0;
+    renderTutorialSlide();
+    document.getElementById('tutOverlay').classList.add('show');
+}
+
+function tutStep(dir) {
+    if (_tutIdx + dir >= TUTORIAL_SLIDES.length) { closeTutorial(); return; }
+    _tutIdx = Math.max(0, Math.min(TUTORIAL_SLIDES.length - 1, _tutIdx + dir));
+    renderTutorialSlide();
+}
+
+function closeTutorial() {
+    localStorage.setItem('ab_tutorial_seen_v1', '1');
+    const el = document.getElementById('tutOverlay');
+    if (el) el.classList.remove('show');
+}
+
 /** Android hardware Back: close the top-most layer -> go Home -> leave the app. */
 function installAndroidBackButton() {
     var AppPlugin = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App;
     if (!AppPlugin || !AppPlugin.addListener) return;
-    var isOpen = function (id, cls) { return document.getElementById(id).classList.contains(cls); };
+    var isOpen = function (id, cls) { var el = document.getElementById(id); return !!(el && el.classList.contains(cls)); };
 
     AppPlugin.addListener('backButton', function () {
-        if (isOpen('lockScreen', 'show')) {
+        if (isOpen('tutOverlay', 'show')) {
+            closeTutorial();
+        } else if (isOpen('lockScreen', 'show')) {
             if (LK.mode !== 'unlock') lkHide(); else if (AppPlugin.minimizeApp) AppPlugin.minimizeApp();
         } else if (WZ && isOpen('setupWizard', 'show')) {
             if (WZ.step > 0) wzBack();
@@ -12679,6 +13578,7 @@ async function startApp() {
         var setupDone = await loadSetup();          /* parish name, Mass schedules, palette */
         refreshAppearanceCard();
         if (!setupDone) openWizard('first');
+        else setTimeout(function () { openTutorial(false); }, 400);
         renderDashboard();
     } catch (err) {
         console.error(err);
