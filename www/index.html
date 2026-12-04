@@ -7057,7 +7057,7 @@ const CHILDREN_IMPORT = {
         { key: 'heightCm', label: 'height_cm', aliases: ['heightcm', 'height'], read: readHeight },
         { key: 'level', label: 'level', aliases: ['level', 'experience'], read: readLevel },
         { key: 'consent', label: 'parent_consent', aliases: ['parentconsent', 'consent', 'guardianconsent'], read: readYesNo },
-        { key: 'masses', label: 'masses', aliases: ['masses', 'mass', 'masstimes', 'duty', 'duties'], read: readText },
+        { key: 'masses', label: 'masses', aliases: ['masses', 'mass', 'masstimes', 'duty', 'duties', 'qurbana', 'holyqurbana'], collect: true, read: readText },
         { key: 'status', label: 'status', aliases: ['status'], read: readStatus },
         { key: 'notes', label: 'notes', aliases: ['notes', 'remarks'], read: readText }
     ]
@@ -7077,6 +7077,26 @@ const EVENTS_IMPORT = {
 
 /* ── Planning ────────────────────────────────────────────────────────── */
 
+/** Detects SurveyHeart / Google Form Checkbox Grid headers like "Masses [Sunday]", "Holy Qurbana - Wed", "Sunday", or "Masses [7:30 AM]". */
+function detectGridMassHeader(headerText) {
+    const raw = String(headerText || '').trim();
+    if (!raw) return null;
+    /* Prefer bracketed/parenthesised suffix if present (e.g. "Masses [Sunday]" or "Qurbana (7:30 AM)") */
+    const bracket = raw.match(/[\[\(]([^\]\)]+)[\]\)]/);
+    const probe = (bracket ? bracket[1] : raw).trim();
+    const dayMatch = probe.match(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)\b/i);
+    if (dayMatch) {
+        const key = dayMatch[1].toLowerCase();
+        const day = DAY_ALIASES[key] || DAYS.find(d => d.toLowerCase() === key);
+        if (day) return { day: day };
+    }
+    const timeMatch = probe.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+    if (timeMatch) {
+        return { time: normalizeMassTime(timeMatch[1]) };
+    }
+    return null;
+}
+
 /** Automatic guess: which column feeds which field. Returns { fieldKey: [column index, ...] }. */
 function autoMapColumns(headerRow, schema) {
     const mapping = {}, used = new Set();
@@ -7088,6 +7108,15 @@ function autoMapColumns(headerRow, schema) {
         if (mapping[field.key] && !field.collect) return;
         (mapping[field.key] = mapping[field.key] || []).push(index); used.add(index);
     });
+    if (schema.id === 'children') {                                   /* 1b. Checkbox Grid columns (SurveyHeart / Google Forms) */
+        headerRow.forEach((h, index) => {
+            if (used.has(index)) return;
+            if (detectGridMassHeader(h)) {
+                (mapping.masses = mapping.masses || []).push(index);
+                used.add(index);
+            }
+        });
+    }
     keys.forEach((key, index) => {                                    /* 2. header that contains a known word, longest word wins */
         if (!key || used.has(index)) return;
         let best = null, bestLen = 3;
@@ -7140,7 +7169,23 @@ function planImport(schema, table, context) {
         let rowFailed = false;
         mapped.pairs.forEach(pair => {
             const field = pair.field, raw = cells[pair.index] === undefined ? '' : cells[pair.index];
-            if (field.key === 'masses') { data.massesRaw = raw; return; }
+            if (field.key === 'masses') {
+                const text = String(raw || '').trim();
+                if (!text) return;
+                const grid = detectGridMassHeader(table[0][pair.index]);
+                let chunk = text;
+                if (grid && grid.day) {
+                    /* Day-per-column grid (e.g. header "Masses [Sunday]", cell "7:30 AM, 10:00 AM") */
+                    chunk = text.split(/[;|\n,]+/).map(t => t.trim()).filter(Boolean)
+                        .map(t => /^(sun|mon|tue|wed|thu|fri|sat)/i.test(t) ? t : (grid.day + ' ' + t)).join('; ');
+                } else if (grid && grid.time) {
+                    /* Time-per-column grid (e.g. header "Masses [7:30 AM]", cell "Sunday, Wednesday") */
+                    chunk = text.split(/[;|\n,]+/).map(d => d.trim()).filter(Boolean)
+                        .map(d => /\d/.test(d) ? d : (d + ' ' + grid.time)).join('; ');
+                }
+                data.massesRaw = data.massesRaw ? (data.massesRaw + '; ' + chunk) : chunk;
+                return;
+            }
             const result = field.read(raw);
             if (result.error) {
                 /* A bad optional value (for example a date of birth) never rejects the child: it is left blank and reported. */

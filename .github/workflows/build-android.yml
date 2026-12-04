@@ -36,10 +36,11 @@ jobs:
           node -e "const fs=require('fs'),vm=require('vm'),h=fs.readFileSync('www/index.html','utf8');[...h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].forEach((m,i)=>new vm.Script(m[1],{filename:'s'+i+'.js'}));console.log('www/index.html verified OK');"
           node tools/test-sql.mjs
 
-      # 2. Install Capacitor dependencies, apply R8/ProGuard security hardening & sync Android
-      - name: Install dependencies, harden & sync Capacitor
+      # 2. Install Capacitor dependencies, obfuscate web bundle, apply R8/ProGuard & sync Android
+      - name: Install dependencies, obfuscate, harden & sync Capacitor
         run: |
           npm install
+          node tools/obfuscate-www.mjs
           npx cap add android
           node tools/apply-android-security.mjs
           npx capacitor-assets generate --android || true
