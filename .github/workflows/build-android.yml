@@ -29,10 +29,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # 1. Verify prebuilt v9.0 web bundle (www/index.html) & run SQL schema tests
-      - name: Verify web bundle & run SQL tests
+      # 1. Build single-file web bundle from src/ and verify JS syntax + SQL schema tests
+      - name: Build web bundle from src/ & run tests
         run: |
-          test -s www/index.html
+          if [ "${{ inputs.build_type }}" = "release-aab" ]; then
+            node tools/build.mjs --release
+          else
+            node tools/build.mjs
+          fi
           node -e "const fs=require('fs'),vm=require('vm'),h=fs.readFileSync('www/index.html','utf8');[...h.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)].forEach((m,i)=>new vm.Script(m[1],{filename:'s'+i+'.js'}));console.log('www/index.html verified OK');"
           node tools/test-sql.mjs
 

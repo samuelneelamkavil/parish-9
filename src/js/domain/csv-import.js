@@ -21,18 +21,20 @@ function headerKey(text) {
 const readText = raw => ({ value: String(raw || '').trim() });
 
 function readDate(raw) {
-    const text = String(raw || '').trim();
+    const text = String(raw === undefined || raw === null ? '' : raw).trim();
     if (!text) return { value: '' };
-    const iso = normalizeDate(text);
-    const valid = /^\d{4}-\d{2}-\d{2}$/.test(iso) && !isNaN(new Date(iso + 'T00:00:00').getTime()) && new Date(iso + 'T00:00:00').toISOString().slice(0, 10) === iso;
-    return valid ? { value: iso } : { error: 'Date "' + text + '" is not valid. Use DD/MM/YYYY or YYYY-MM-DD' };
+    const iso = parseFlexibleDate(text);
+    return iso ? { value: iso } : { error: 'Date "' + text + '" is not understood (examples: 14/05/2012, 2012-05-14, 14 May 2012)' };
 }
 
 function readPhone(raw) {
-    const text = String(raw || '').trim();
+    let text = String(raw === undefined || raw === null ? '' : raw).trim();
     if (!text) return { value: '' };
-    const digits = text.replace(/\D/g, '');
-    return digits.length >= 8 && digits.length <= 15 ? { value: text } : { error: 'Phone "' + text + '" does not look right' };
+    if (/^\d(\.\d+)?e\+?\d+$/i.test(text)) text = Number(text).toFixed(0);          /* Excel wrote 9.88E+09 */
+    const first = text.split(/[,;\/|\n]|\s+and\s+|\s*&\s*/i).map(x => x.trim()).filter(Boolean)[0] || text;
+    const digits = first.replace(/\D/g, '');
+    if (digits.length >= 8 && digits.length <= 15) return { value: first };
+    return { error: 'Phone "' + text + '" does not look right' };
 }
 
 function readLevel(raw) {
@@ -78,14 +80,19 @@ function readEventType(raw) {
  */
 function readMassSlots(raw, masses) {
     const slots = [], warnings = [];
-    String(raw || '').split(/[;|\n]/).map(x => x.trim()).filter(Boolean).forEach(token => {
-        const m = token.match(/^([A-Za-z]+)\.?\s+(.+)$/);
-        const day = m && DAY_ALIASES[m[1].toLowerCase()] || (m && DAYS.find(d => d.toLowerCase() === m[1].toLowerCase()));
-        if (!m || !day) { warnings.push('"' + token + '": day not understood (use Sun, Mon, Tue ...)'); return; }
-        const wanted = normalizeMassTime(m[2]);
+    let lastDay = '';
+    /* Works for "Sun 07:30 am; Wed 6 pm", for Google Form tick boxes "Sunday 7:00 AM, Monday 6:30 AM", and "Sun 7 am, 9 am" (day carried over). */
+    String(raw || '').split(/[;|\n,]+/).map(x => x.trim()).filter(Boolean).forEach(token => {
+        const m = token.match(/^([A-Za-z]+)\.?\s*[:\-\u2013]?\s+(.+)$/);
+        const named = m && (DAY_ALIASES[m[1].toLowerCase()] || DAYS.find(d => d.toLowerCase() === m[1].toLowerCase()));
+        let day, timeText;
+        if (named) { day = named; timeText = m[2]; lastDay = named; }
+        else if (lastDay && /\d/.test(token)) { day = lastDay; timeText = token; }
+        else { warnings.push('"' + token + '": day not understood (use Sun, Mon, Tue ...)'); return; }
+        const wanted = normalizeMassTime(timeText);
         const time = (masses[day] || []).find(t => t.toLowerCase() === wanted) || findMatchingMassTime(wanted, masses[day] || []);
         if (!(masses[day] || []).some(t => t.toLowerCase() === String(time).toLowerCase())) {
-            warnings.push(day.substring(0, 3) + ' ' + m[2].trim() + ' is not in the Mass schedule; skipped');
+            warnings.push(day.substring(0, 3) + ' ' + timeText.trim() + ' is not in the Mass schedule; skipped');
             return;
         }
         if (!slots.some(s => s.day === day && s.time === time)) slots.push({ day: day, time: time });
@@ -101,7 +108,7 @@ const CHILDREN_IMPORT = {
     fields: [
         { key: 'name', label: 'name', aliases: ['name', 'childname', 'fullname', 'servername'], required: true, read: readText },
         { key: 'dob', label: 'dob', aliases: ['dob', 'dateofbirth', 'birthdate', 'birthday'], read: readDate },
-        { key: 'phone1', label: 'phone1', aliases: ['phone1', 'phone', 'mobile', 'parentphone', 'whatsapp', 'contact', 'phoneno'], required: true, read: readPhone },
+        { key: 'phone1', label: 'phone1', aliases: ['phone1', 'phone', 'mobile', 'parentphone', 'whatsapp', 'contact', 'phoneno'], read: readPhone },
         { key: 'phone2', label: 'phone2', aliases: ['phone2', 'phone2emergency', 'secondphone', 'emergencyphone', 'alternatephone'], read: readPhone },
         { key: 'class', label: 'class', aliases: ['class', 'std', 'standard', 'grade'], read: readText },
         { key: 'school', label: 'school', aliases: ['school'], read: readText },
@@ -114,7 +121,7 @@ const CHILDREN_IMPORT = {
         { key: 'heightCm', label: 'height_cm', aliases: ['heightcm', 'height'], read: readHeight },
         { key: 'level', label: 'level', aliases: ['level', 'experience'], read: readLevel },
         { key: 'consent', label: 'parent_consent', aliases: ['parentconsent', 'consent', 'guardianconsent'], read: readYesNo },
-        { key: 'masses', label: 'masses', aliases: ['masses', 'mass', 'masstimes', 'duty', 'duties'], read: readText },
+        { key: 'masses', label: 'masses', aliases: ['masses', 'mass', 'masstimes', 'duty', 'duties', 'qurbana', 'holyqurbana'], collect: true, read: readText },
         { key: 'status', label: 'status', aliases: ['status'], read: readStatus },
         { key: 'notes', label: 'notes', aliases: ['notes', 'remarks'], read: readText }
     ]
@@ -134,15 +141,65 @@ const EVENTS_IMPORT = {
 
 /* ── Planning ────────────────────────────────────────────────────────── */
 
-/** Which column index feeds which schema field: { columns: {index: field}, unknown: [header text] }. */
-function mapColumns(headerRow, schema) {
-    const columns = {}, unknown = [];
-    headerRow.forEach((h, index) => {
-        const key = headerKey(h);
+/** Detects SurveyHeart / Google Form Checkbox Grid headers like "Masses [Sunday]", "Holy Qurbana - Wed", "Sunday", or "Masses [7:30 AM]". */
+function detectGridMassHeader(headerText) {
+    const raw = String(headerText || '').trim();
+    if (!raw) return null;
+    /* Prefer bracketed/parenthesised suffix if present (e.g. "Masses [Sunday]" or "Qurbana (7:30 AM)") */
+    const bracket = raw.match(/[\[\(]([^\]\)]+)[\]\)]/);
+    const probe = (bracket ? bracket[1] : raw).trim();
+    const dayMatch = probe.match(/\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)\b/i);
+    if (dayMatch) {
+        const key = dayMatch[1].toLowerCase();
+        const day = DAY_ALIASES[key] || DAYS.find(d => d.toLowerCase() === key);
+        if (day) return { day: day };
+    }
+    const timeMatch = probe.match(/\b(\d{1,2}(?::\d{2})?\s*(?:am|pm))\b/i);
+    if (timeMatch) {
+        return { time: normalizeMassTime(timeMatch[1]) };
+    }
+    return null;
+}
+
+/** Automatic guess: which column feeds which field. Returns { fieldKey: [column index, ...] }. */
+function autoMapColumns(headerRow, schema) {
+    const mapping = {}, used = new Set();
+    const keys = headerRow.map(h => headerKey(h));
+    keys.forEach((key, index) => {                                    /* 1. exact name or alias */
+        if (!key) return;
         const field = schema.fields.find(f => f.aliases.includes(key));
-        if (field) columns[index] = field; else if (String(h).trim()) unknown.push(String(h).trim());
+        if (!field) return;
+        if (mapping[field.key] && !field.collect) return;
+        (mapping[field.key] = mapping[field.key] || []).push(index); used.add(index);
     });
-    return { columns: columns, unknown: unknown };
+    if (schema.id === 'children') {                                   /* 1b. Checkbox Grid columns (SurveyHeart / Google Forms) */
+        headerRow.forEach((h, index) => {
+            if (used.has(index)) return;
+            if (detectGridMassHeader(h)) {
+                (mapping.masses = mapping.masses || []).push(index);
+                used.add(index);
+            }
+        });
+    }
+    keys.forEach((key, index) => {                                    /* 2. header that contains a known word, longest word wins */
+        if (!key || used.has(index)) return;
+        let best = null, bestLen = 3;
+        schema.fields.forEach(f => {
+            if (mapping[f.key]) return;
+            f.aliases.forEach(al => { if (al.length > bestLen && key.includes(al)) { best = f; bestLen = al.length; } });
+        });
+        if (best) { mapping[best.key] = [index]; used.add(index); }
+    });
+    return mapping;
+}
+
+/** Column pairs to read: [{ index, field }], and the headers nobody uses. */
+function mapColumns(headerRow, schema, mapping) {
+    mapping = mapping || autoMapColumns(headerRow, schema);
+    const pairs = [], usedIdx = new Set();
+    schema.fields.forEach(f => (mapping[f.key] || []).forEach(index => { pairs.push({ index: index, field: f }); usedIdx.add(index); }));
+    const unknown = headerRow.map((h, i) => usedIdx.has(i) ? '' : String(h).trim()).filter(Boolean);
+    return { pairs: pairs, unknown: unknown };
 }
 
 function childIdentity(child) {
@@ -157,11 +214,11 @@ function childIdentity(child) {
 function planImport(schema, table, context) {
     const plan = { ok: false, fatal: '', items: [], errors: [], unknownColumns: [], rowCount: 0 };
     if (!table.length) { plan.fatal = 'The file is empty.'; return plan; }
-    const mapped = mapColumns(table[0], schema);
+    const mapped = mapColumns(table[0], schema, context.mapping);
     plan.unknownColumns = mapped.unknown;
-    const present = Object.values(mapped.columns).map(f => f.key);
+    const present = mapped.pairs.map(p => p.field.key);
     const missing = schema.fields.filter(f => f.required && !present.includes(f.key)).map(f => f.label);
-    if (missing.length) { plan.fatal = 'Required column' + (missing.length > 1 ? 's' : '') + ' not found: ' + missing.join(', ') + '. Download the template to see the layout.'; return plan; }
+    if (missing.length) { plan.fatal = 'Required column' + (missing.length > 1 ? 's' : '') + ' not found: ' + missing.join(', ') + '. Match it to a column of your file.'; return plan; }
 
     const seen = new Set();
     const existing = schema.id === 'children'
@@ -174,11 +231,32 @@ function planImport(schema, table, context) {
         plan.rowCount++;
         const data = {}, warnings = [];
         let rowFailed = false;
-        Object.keys(mapped.columns).forEach(index => {
-            const field = mapped.columns[index], raw = cells[index] === undefined ? '' : cells[index];
-            if (field.key === 'masses') { data.massesRaw = raw; return; }
+        mapped.pairs.forEach(pair => {
+            const field = pair.field, raw = cells[pair.index] === undefined ? '' : cells[pair.index];
+            if (field.key === 'masses') {
+                const text = String(raw || '').trim();
+                if (!text) return;
+                const grid = detectGridMassHeader(table[0][pair.index]);
+                let chunk = text;
+                if (grid && grid.day) {
+                    /* Day-per-column grid (e.g. header "Masses [Sunday]", cell "7:30 AM, 10:00 AM") */
+                    chunk = text.split(/[;|\n,]+/).map(t => t.trim()).filter(Boolean)
+                        .map(t => /^(sun|mon|tue|wed|thu|fri|sat)/i.test(t) ? t : (grid.day + ' ' + t)).join('; ');
+                } else if (grid && grid.time) {
+                    /* Time-per-column grid (e.g. header "Masses [7:30 AM]", cell "Sunday, Wednesday") */
+                    chunk = text.split(/[;|\n,]+/).map(d => d.trim()).filter(Boolean)
+                        .map(d => /\d/.test(d) ? d : (d + ' ' + grid.time)).join('; ');
+                }
+                data.massesRaw = data.massesRaw ? (data.massesRaw + '; ' + chunk) : chunk;
+                return;
+            }
             const result = field.read(raw);
-            if (result.error) { plan.errors.push({ rowNo: rowNo, column: field.label, message: result.error }); rowFailed = true; return; }
+            if (result.error) {
+                /* A bad optional value (for example a date of birth) never rejects the child: it is left blank and reported. */
+                if (field.required) { plan.errors.push({ rowNo: rowNo, column: field.label, message: result.error }); rowFailed = true; }
+                else warnings.push(result.error + ' — left blank');
+                return;
+            }
             if (result.warning) warnings.push(result.warning);
             if (field.collect) { data[field.key] = (data[field.key] || []).concat(result.value ? String(result.value).split(/[;|]/).map(x => x.trim()).filter(Boolean) : []); }
             else data[field.key] = result.value;
@@ -187,6 +265,7 @@ function planImport(schema, table, context) {
             if (!rowFailed && (data[f.key] === undefined || data[f.key] === '')) { plan.errors.push({ rowNo: rowNo, column: f.label, message: f.label + ' is empty' }); rowFailed = true; }
         });
         if (rowFailed) return;
+        if (schema.id === 'children' && !data.phone1) warnings.push('No phone number');
 
         const key = schema.id === 'children' ? childIdentity(data) : data.date + '|' + data.title.toLowerCase();
         if (seen.has(key)) { plan.errors.push({ rowNo: rowNo, column: schema.fields[0].label, message: 'Same row appears twice in this file' }); return; }

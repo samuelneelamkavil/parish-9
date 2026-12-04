@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -88,6 +88,14 @@ try {
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Today's Masses</div>
       <div id="dashTodayMasses"></div>
+    </div>
+
+    <div class="card" id="dashRemindersCard" style="display:none">
+      <div class="flex-between mb-8">
+        <div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Upcoming (Next 7 Days)</div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="enableRemindersNow()" id="dashRemBtn" style="font-size:11px;padding:4px 8px">🔔 Alerts</button>
+      </div>
+      <div id="dashReminders"></div>
     </div>
 
     <div class="card" id="dashFollowCard" style="display:none">
@@ -327,8 +335,8 @@ try {
           </div>
         </div>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-green" onclick="exportAttCSV('mass')">⬇️ Mass CSV</button>
-          <button type="button" class="btn btn-purple" onclick="exportAttCSV('meeting')">⬇️ Meeting CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAttCSV('mass')">⬇️ Mass CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAttCSV('meeting')">⬇️ Meeting CSV</button>
         </div>
         <div id="expAttResult" class="mt-8"></div>
         <details class="data-guide">
@@ -362,8 +370,8 @@ try {
           <div class="form-group" style="margin:0"><label class="form-label">Year</label><select class="form-select" id="blogYear"></select></div>
         </div>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-purple" onclick="generateBlogPost('download')">⬇️ Download HTML</button>
-          <button type="button" class="btn btn-orange" onclick="generateBlogPost('blogger')">📋 Copy for Blogger</button>
+          <button type="button" class="btn btn-secondary" onclick="generateBlogPost('download')">⬇️ Download HTML</button>
+          <button type="button" class="btn btn-primary" onclick="generateBlogPost('blogger')">📋 Copy for Blogger</button>
         </div>
         <div id="blogStatus" class="mt-8"></div>
         <div id="bloggerGuide" style="display:none" class="data-guide">
@@ -429,6 +437,11 @@ try {
 
     <section class="view" id="view-leave">
     <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Leave Management</div>
+    <div class="card" id="lrCard">
+      <div class="flex-between mb-8"><div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg></span> Online Requests</div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="lrCheckNow()" id="lrCheckBtn">Check now</button></div>
+      <div id="lrList"></div>
+    </div>
     <div class="lv-steps" id="lvSteps">
       <div class="lv-step active" id="lvStep1"><div class="lv-step-num">1</div><div class="lv-step-label">Child</div></div>
       <div class="lv-step-line"></div>
@@ -465,7 +478,7 @@ try {
         <button type="button" class="bulk-btn clear-all" onclick="lvBulkLeave(false)">✖ Clear Leave</button>
       </div>
       <div id="lvSlotList"></div>
-      <button type="button" class="btn btn-green mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none">💾 Save Leave Records</button>
+      <button type="button" class="btn btn-primary mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none">💾 Save Leave Records</button>
       <div id="lvResult"></div>
     </div>
   </section>
@@ -491,10 +504,27 @@ try {
       <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="chooseParishPhoto(event)">
     </div>
     <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Online Leave Requests</div>
+      <p class="data-card-sub">Parents fill a Google Form using the child's Server ID; tap "Check now" on the Leave screen whenever you want to fetch new requests. See Pavaratty_LeaveRequests_AppsScript.gs for the one-time setup.</p>
+      <button type="button" class="btn btn-secondary btn-block mb-8" onclick="lrAssignIdsNow()">Give every child a Server ID</button>
+      <div class="form-group"><label class="form-label">Web app URL (ends in /exec)</label><input class="form-input" id="lrUrlInput" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="form-group"><label class="form-label">Secret key</label><input class="form-input" id="lrKeyInput" placeholder="the SECRET_KEY you set in the script"></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
+      <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
+    </div>
+    <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span> App Lock (PIN)</div>
       <div id="lockStatus" class="text-sm text-muted mb-8">Checking…</div>
       <button type="button" class="btn btn-primary btn-block mb-8" id="lockSetBtn" onclick="lockStartSetup()">Set PIN</button>
       <button type="button" class="btn btn-ghost btn-block" id="lockRemoveBtn" style="display:none" onclick="lockRemove()">Remove PIN</button>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span> App Tutorial &amp; Reminders</div>
+      <p class="data-card-sub">View the quick walkthrough anytime, or schedule offline 5–7 day advance notifications for Birthdays &amp; Year Plan events.</p>
+      <div class="data-grid-2">
+        <button type="button" class="btn btn-secondary" onclick="openTutorial(true)">View Tutorial</button>
+        <button type="button" class="btn btn-primary" onclick="enableRemindersNow()">Enable Alerts</button>
+      </div>
     </div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Privacy &amp; Security</div>
@@ -502,6 +532,22 @@ try {
     </div>
   </section>
 </main>
+
+<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="tut-card">
+    <div class="tut-ic" id="tutIc">⛪</div>
+    <div class="tut-title" id="tutTitle">Welcome</div>
+    <div class="tut-body" id="tutBody"></div>
+    <div class="tut-dots" id="tutDots"></div>
+    <div class="tut-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="tutSkipBtn" onclick="closeTutorial()">Skip</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn btn-secondary btn-sm" id="tutBackBtn" onclick="tutStep(-1)">Back</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="tutStep(1)">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
 <nav class="bottom-nav" id="bottomNav" aria-label="Main">
   <button class="nav-item active" data-view="dashboard" onclick="navTo('dashboard')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg></span><span>Home</span></button>
   <button class="nav-item" data-view="children" onclick="navTo('children')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span><span>Children</span></button>
@@ -510,11 +556,11 @@ try {
   <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
 </nav>
 <div class="credit-strip">✝ By Samuel Neelamkavil</div>
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalBackdrop(event)">
-  <div class="modal" id="modalContainer" onclick="event.stopPropagation()">
+<div class="modal-overlay" id="modalOverlay" role="presentation" onclick="closeModalBackdrop(event)">
+  <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
     <div class="modal-header">
       <div class="modal-title" id="modalTitle">Modal</div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close" aria-label="Close" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-body" id="modalBody"></div>
     <div class="modal-footer" id="modalFooter"></div>

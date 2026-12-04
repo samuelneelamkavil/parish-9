@@ -82,7 +82,7 @@ async function runRetentionCleanup() {
         toast('Retention is set to "Keep all records". Choose a cleanup policy first.', 'info');
         return;
     }
-    if (!confirm('Run data retention cleanup? A full safety copy will be saved first.'))
+    if (!(await askConfirm('Run data retention cleanup? A full safety copy will be saved first.')))
         return;
 
     const now = Date.now();

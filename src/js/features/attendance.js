@@ -318,10 +318,114 @@ function syncDraftStatusUI() {
         banner.remove();
 }
 
+/* ── "One date" view: big Present / Absent / Leave buttons for ONE Mass day (works on the same data as the month table) ── */
+
+let attViewMode = (function () {
+    try { const v = localStorage.getItem('attViewMode'); if (v === 'table' || v === 'date') return v; } catch (e) { /* storage unavailable */ }
+    return window.innerWidth < 700 ? 'date' : 'table';
+})();
+
+function attViewToggleHTML() {
+    const on = attViewMode === 'date';
+    return '<div class="segmented mb-12" role="radiogroup" aria-label="Register view">' +
+        '<button type="button" role="radio" aria-checked="' + on + '" class="' + (on ? 'on' : '') + '" onclick="setAttView(\'date\')">One date</button>' +
+        '<button type="button" role="radio" aria-checked="' + !on + '" class="' + (on ? '' : 'on') + '" onclick="setAttView(\'table\')">Whole month</button></div>';
+}
+
+function setAttView(mode) {
+    attViewMode = mode;
+    try { localStorage.setItem('attViewMode', mode); } catch (e) { /* storage unavailable */ }
+    renderRegister();
+}
+
+/** The date being marked: the latest Mass date up to today, otherwise the first one of the month. */
+function attFocusDateISO() {
+    const dates = regState.dates || [];
+    if (regState.focusDate && dates.some(d => fmtDateISO(d) === regState.focusDate))
+        return regState.focusDate;
+    const today = fmtDateISO(new Date());
+    const past = dates.filter(d => fmtDateISO(d) <= today);
+    const pick = past.length ? past[past.length - 1] : dates[0];
+    regState.focusDate = fmtDateISO(pick);
+    return regState.focusDate;
+}
+
+function setAttFocusDate(iso) {
+    regState.focusDate = iso;
+    renderRegister();
+}
+
+function attAfterChange() {
+    regState.restoredDraft = false;
+    unsavedChanges = mapsDiffer(regState.savedMap, regState.attMap);
+    if (unsavedChanges)
+        attWriteDraft();
+    else
+        attClearDraft(regState.day, regState.mt, regState.month, regState.year);
+    renderRegister();
+}
+
+/** Tap a status; tapping the same status again clears it. */
+function setAttStatus(key, status) {
+    if (navigator.vibrate)
+        navigator.vibrate(18);
+    const cur = regState.attMap[key] || '', next = cur === status ? '' : status;
+    const ch = (regState.children || []).find(c => c.id === key.split('_')[0]);
+    pushAttUndo((ch ? ch.name : 'Server') + ' → ' + ({ present: 'Present', absent: 'Absent', leave: 'Leave', '': 'Cleared' })[next]);
+    regState.attMap[key] = next;
+    attAfterChange();
+}
+
+/** "All present" / "All absent" for the date on screen only. Leave records from Leave Management are never changed. */
+function attMarkAllOnDate(status) {
+    if (navigator.vibrate)
+        navigator.vibrate(20);
+    const iso = attFocusDateISO();
+    pushAttUndo(status === 'present' ? 'All Present (this date)' : 'All Absent (this date)');
+    let skipped = 0;
+    regState.children.forEach(c => {
+        const key = c.id + '_' + iso;
+        if (regState.attMap[key] === 'leave') { skipped++; return; }
+        regState.attMap[key] = status;
+    });
+    attAfterChange();
+    toast((status === 'present' ? 'All marked Present ✅' : 'All marked Absent ✗') + (skipped ? ' — ' + skipped + ' on leave skipped' : ''), status === 'present' ? 'success' : 'warning');
+}
+
+function renderDateView() {
+    const { day, mt, month, year, dates, children, attMap } = regState;
+    const iso = attFocusDateISO(), focus = dates.find(d => fmtDateISO(d) === iso) || dates[0];
+    const dutyName = { P: 'Prayer', L: 'Lekhanam', D: 'Dhoopam' };
+    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
+    h += renderDraftBannerHTML() + attViewToggleHTML();
+    h += '<div class="att-date-chips" role="radiogroup" aria-label="Mass date">' + dates.map(d => {
+        const v = fmtDateISO(d);
+        return '<button type="button" role="radio" aria-checked="' + (v === iso) + '" class="selector-pill ' + (v === iso ? 'active' : '') + '" onclick="setAttFocusDate(\'' + v + '\')">' + fmtShort(d) + '</button>';
+    }).join('') + '</div>';
+    let p = 0, a = 0, l = 0, n = 0;
+    children.forEach(c => { const s = attMap[c.id + '_' + iso] || ''; if (s === 'present') p++; else if (s === 'absent') a++; else if (s === 'leave') l++; else n++; });
+    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + p + '</span><span class="s-absent">Absent ' + a + '</span><span class="s-leave">Leave ' + l + '</span><span class="s-none">Not marked ' + n + '</span></div>';
+    h += '<div class="bulk-mark-bar"><span class="bulk-mark-label">⚡ This date</span>' +
+        '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">✅ All Present</button>' +
+        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">✗ All Absent</button></div>';
+    children.forEach((c, ci) => {
+        const key = c.id + '_' + iso, st = attMap[key] || '', duty = getDutyForCell(ci, children.length, focus, day);
+        const btn = (status, label, text) => '<button type="button" class="att-btn s-' + status + (st === status ? ' on' : '') + '" aria-pressed="' + (st === status) + '" aria-label="' + esc(c.name) + ': ' + label + '" onclick="setAttStatus(\'' + key + '\',\'' + status + '\')">' + text + '</button>';
+        h += '<div class="att-card"><div class="att-card-name">' + esc(c.name) + (duty ? '<span class="duty-letter duty-' + duty + '" title="' + dutyName[duty] + '">' + duty + '</span>' : '') + '</div>' +
+            '<div class="att-btns">' + btn('present', 'Present', '✓') + btn('absent', 'Absent', '✗') + btn('leave', 'Leave', 'L') + '</div></div>';
+    });
+    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    document.getElementById('massAttContent').innerHTML = h;
+}
+
 function renderRegister() {
+    if (attViewMode === 'date') {
+        renderDateView();
+        return;
+    }
     const { day, mt, month, year, dates, children, attMap } = regState;
     let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
-    h += renderDraftBannerHTML();
+    h += renderDraftBannerHTML() + attViewToggleHTML();
     h += '<div class="flex gap-6 mb-10"><span class="chip" style="background:var(--gold-pale);color:var(--ink-p)">P = Prayer</span><span class="chip" style="background:var(--teal-pale);color:var(--teal)">L = Lekhanam</span><span class="chip" style="background:var(--purple-pale);color:var(--ink-t)">D = Dhoopam</span></div>';
     // Bulk mark bar
     h += '<div class="bulk-mark-bar">';

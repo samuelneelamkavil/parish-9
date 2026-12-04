@@ -45,7 +45,20 @@ function normalizeChild(c) {
     out.joinedUnder = out.joinedUnder || '';
     out.joinedOn = out.joinedOn || '';
     out.status = out.status || 'active';
+    out.serverId = (out.serverId || '').toString().trim().toUpperCase();
     return out;
+}
+
+
+/** Gives every child missing one a short, easy-to-say Server ID (AB01, AB02 ...). Existing IDs are kept. */
+async function assignServerIds() {
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    let maxN = 0;
+    all.forEach(c => { const m = c.serverId.match(/^AB(\d+)$/); if (m) maxN = Math.max(maxN, parseInt(m[1], 10)); });
+    const missing = all.filter(c => !c.serverId).sort((a, b) => a.name.localeCompare(b.name));
+    missing.forEach(c => { maxN++; c.serverId = 'AB' + String(maxN).padStart(2, '0'); });
+    if (missing.length) await dbReplaceAll({ children: all });
+    return missing.length;
 }
 
 function childInitials(name) {

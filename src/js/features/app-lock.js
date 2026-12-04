@@ -189,7 +189,7 @@ function lockCancelSetup() {
 }
 
 async function lockRemove() {
-    if (!confirm('Remove the PIN lock?'))
+    if (!(await askConfirm('Remove the PIN lock?')))
         return;
     LK.mode = 'verifyRemove';
     var pin = prompt('Enter current PIN to remove the lock');
@@ -206,9 +206,9 @@ async function lockRemove() {
 }
 
 async function lockForgot() {
-    if (!confirm('Forgot PIN?\n\nThe only way in is to ERASE all data on this phone and then restore from a backup file. Continue?'))
+    if (!(await askConfirm('Forgot PIN?\n\nThe only way in is to ERASE all data on this phone and then restore from a backup file. Continue?')))
         return;
-    if (!confirm('This permanently deletes ALL children, assignments and attendance on this phone. Are you sure?'))
+    if (!(await askConfirm('This permanently deletes ALL children, assignments and attendance on this phone. Are you sure?')))
         return;
     var empty = {};
     STORES.forEach(function (s) { empty[s] = []; });

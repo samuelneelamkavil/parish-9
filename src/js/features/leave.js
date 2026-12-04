@@ -14,9 +14,261 @@ let lvChildren = [], lvSelectedChild = null, lvSlots = [];
 function lvInvalidateSlots() {
     lvSlots = [];
     /* If leave view is currently active and a child is selected, auto-reload */
-    if (document.getElementById('view-data') && document.getElementById('view-data').classList.contains('active') && lvSelectedChild) {
+    if (document.getElementById('view-leave') && document.getElementById('view-leave').classList.contains('active') && lvSelectedChild) {
         lvLoadMasses();
     }
+}
+
+/**
+ * Unified core Leave-marking function used by BOTH manual Leave screen (lvSaveLeave)
+ * and Online Leave Requests (lrAccept). Keeps attendance, audit log, and Leave UI 100% in sync.
+ */
+async function lvApplyLeaveChanges(child, entries, auditText) {
+    if (!child || !Array.isArray(entries) || !entries.length) return 0;
+    const allAtt = await dbGetAll('attendance');
+    let changes = 0;
+    entries.forEach(sl => {
+        const ds = sl.ds;
+        const mt = sl.mt;
+        if (!ds || !mt) return;
+        const dObj = new Date(ds + 'T00:00:00');
+        const validDate = !isNaN(dObj.getTime());
+        const month = sl.month || (validDate ? dObj.getMonth() + 1 : 0);
+        const year = sl.year || (validDate ? dObj.getFullYear() : 0);
+        const day = sl.day || (validDate ? DAYS[dObj.getDay()] : '');
+        const idx = allAtt.findIndex(a => a.cid === child.id && a.date === ds && a.mt === mt && a.type === 'mass');
+        if (sl.checked) {
+            if (idx > -1) {
+                if (allAtt[idx].status !== 'leave') {
+                    allAtt[idx].status = 'leave';
+                    changes++;
+                }
+            } else {
+                allAtt.push({
+                    id: uuid(), cid: child.id, type: 'mass', date: ds, mt: mt, day: day, month: month, year: year, status: 'leave'
+                });
+                changes++;
+            }
+        } else {
+            if (idx > -1 && allAtt[idx].status === 'leave') {
+                allAtt[idx].status = 'absent';
+                changes++;
+            }
+        }
+    });
+    if (changes) {
+        await dbReplaceAll({ attendance: allAtt });
+        if (auditText) await auditLog('LEAVE_MARK', auditText);
+        /* Refresh currently loaded manual Leave slots if the same child is open */
+        if (lvSelectedChild && lvSelectedChild.id === child.id && lvSlots.length) {
+            const freshAtt = await dbGetAll('attendance');
+            lvSlots.forEach(sl => {
+                const rec = freshAtt.find(a => a.cid === lvSelectedChild.id && a.date === sl.ds && a.mt === sl.mt && a.type === 'mass');
+                sl.status = rec ? rec.status : '';
+                sl.checked = sl.status === 'leave';
+            });
+            lvRenderSlots();
+        }
+    }
+    return changes;
+}
+
+/* ── Online leave requests: pulled from a Google Sheet via Apps Script (Pavaratty_LeaveRequests_AppsScript.gs) ── */
+
+let lrItems = [], lrChecking = false;
+
+async function lrFetchJSON(fullUrl) {
+    const res = await fetch(fullUrl, { method: 'GET', redirect: 'follow' });
+    const text = await res.text();
+    if (/^\s*</.test(text)) {
+        throw new Error('Apps Script returned a web page instead of JSON — check that "Who has access" is set to "Anyone" in Deploy.');
+    }
+    let data;
+    try { data = JSON.parse(text); } catch (e) { throw new Error('Invalid response from Apps Script'); }
+    if (data && data.error) {
+        throw new Error(data.error === 'bad key' ? 'Secret key does not match' : data.error);
+    }
+    return data;
+}
+
+async function lrSaveSettings() {
+    const url = document.getElementById('lrUrlInput').value.trim();
+    const key = document.getElementById('lrKeyInput').value.trim();
+    await setSetting('leaveApiUrl', url);
+    await setSetting('leaveApiKey', key);
+    const status = document.getElementById('lrSettingsStatus');
+    if (!url) { status.textContent = 'Cleared — online requests are off.'; toast('Saved', 'success'); return; }
+    status.textContent = 'Saved — checking the connection…';
+    try {
+        const data = await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=pending&key=' + encodeURIComponent(key));
+        const n = Array.isArray(data.items) ? data.items.length : 0;
+        status.textContent = '✅ Connected — the script replied correctly (' + n + ' pending request' + (n === 1 ? '' : 's') + ').';
+        toast('Connected', 'success');
+    } catch (e) {
+        status.textContent = '⚠ Saved, but could not connect: ' + e.message;
+        toast('Saved, but could not connect', 'warning');
+    }
+}
+
+async function lrFillSettingsForm() {
+    const url = await getSetting('leaveApiUrl', ''), key = await getSetting('leaveApiKey', '');
+    const u = document.getElementById('lrUrlInput'), k = document.getElementById('lrKeyInput');
+    if (u) u.value = url;
+    if (k) k.value = key;
+    const el = document.getElementById('lrSettingsStatus');
+    if (el) el.textContent = url ? 'Ready — open the Leave screen and tap "Check now" to fetch new requests.' : 'Not set up yet — paste the Web app URL and key from Apps Script.';
+}
+
+async function lrAssignIdsNow() {
+    const n = await assignServerIds();
+    toast(n ? 'Gave Server IDs to ' + n + ' children' : 'Every child already has a Server ID', 'success');
+}
+
+/** Matches a request to a child: Server ID first (exact — this is what the Form collects), name as a fallback. */
+function lrMatchChild(item, children) {
+    const sid = String(item.serverId || '').trim().toUpperCase();
+    if (sid) { const byId = children.find(c => String(c.serverId || '').toUpperCase() === sid); if (byId) return byId; }
+    const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const want = norm(item.child);
+    if (!want) return null;
+    return children.find(c => norm(c.name) === want) ||
+        children.find(c => norm(c.name).startsWith(want) || want.startsWith(norm(c.name))) ||
+        children.find(c => norm(c.name).includes(want)) || null;
+}
+
+/** Extracts all valid 10-digit mobile numbers from a string (handles +91, 0091, leading 0, .0, spaces, hyphens, and multiple numbers). */
+function lrExtractPhones(raw) {
+    if (raw === null || raw === undefined) return [];
+    const cleaned = String(raw).trim().replace(/\.0+$/g, '');
+    const parts = cleaned.split(/[\/,;\n|]+/);
+    const out = new Set();
+    parts.forEach(p => {
+        let digits = p.replace(/\D/g, '');
+        if (!digits) return;
+        if (digits.length > 10 && digits.startsWith('0091')) digits = digits.slice(4);
+        else if (digits.length > 10 && digits.startsWith('91')) digits = digits.slice(2);
+        else if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+        if (digits.length >= 10) out.add(digits.slice(-10));
+        else if (digits.length >= 7) out.add(digits);
+    });
+    return Array.from(out);
+}
+
+function lrPhoneMatches(child, phone) {
+    if (!child) return false;
+    const incoming = lrExtractPhones(phone);
+    if (!incoming.length) return false;
+    const saved = [].concat(lrExtractPhones(child.phone1), lrExtractPhones(child.phone2));
+    if (!saved.length) return false;
+    return incoming.some(n => saved.includes(n));
+}
+
+/** Resolves date, day-of-week (auto-computed from date if omitted), and matched Mass time. */
+function lrResolveRequest(item, masses) {
+    const ds = parseFlexibleDate(item.date) || (/^\d{4}-\d{2}-\d{2}$/.test(String(item.date || '').trim()) ? String(item.date).trim() : '');
+    const dObj = ds ? new Date(ds + 'T00:00:00') : null;
+    const validDate = !!(dObj && !isNaN(dObj.getTime()));
+    let day = DAY_ALIASES[String(item.day || '').toLowerCase().slice(0, 4)] ||
+        DAYS.find(d => d.toLowerCase() === String(item.day || '').toLowerCase()) || '';
+    if (!day && validDate) day = DAYS[dObj.getDay()];
+    const rawTime = normalizeMassTime(item.time || '');
+    const mt = findMatchingMassTime(rawTime, masses[day] || []) || rawTime || String(item.time || '').trim();
+    const knownMass = !!(day && mt && (masses[day] || []).some(t => t.toLowerCase() === String(mt).toLowerCase()));
+    return { ds, dObj, validDate, day, mt, knownMass };
+}
+
+async function lrCheckNow() {
+    if (lrChecking) return;
+    if (!navigator.onLine) {
+        toast('No internet connection', 'warning');
+        return;
+    }
+    const url = await getSetting('leaveApiUrl', ''), key = await getSetting('leaveApiKey', '');
+    const card = document.getElementById('lrCard'), listEl = document.getElementById('lrList'), btn = document.getElementById('lrCheckBtn');
+    if (!card) return;
+    if (!url) {
+        if (listEl) listEl.innerHTML = '<div class="text-sm text-muted">Not set up. Go to ⚙ Settings → Online Leave Requests.</div>';
+        return;
+    }
+    lrChecking = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+    try {
+        const data = await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=pending&key=' + encodeURIComponent(key));
+        lrItems = Array.isArray(data.items) ? data.items : [];
+        await lrRenderList();
+        if (!lrItems.length) toast('No new requests', 'info');
+        else toast(lrItems.length + ' pending request' + (lrItems.length === 1 ? '' : 's') + ' loaded', 'success');
+    } catch (e) {
+        if (listEl) {
+            listEl.innerHTML = '<div class="text-sm" style="color:var(--late)">Could not check: ' + esc(e.message) + '. Make sure the phone has internet and the URL/key are correct.</div>';
+        }
+    }
+    lrChecking = false;
+    if (btn) { btn.disabled = false; btn.textContent = 'Check now'; }
+}
+
+async function lrRenderList() {
+    const listEl = document.getElementById('lrList');
+    if (!listEl) return;
+    if (!lrItems.length) { listEl.innerHTML = '<div class="text-sm text-muted">No pending requests. Tap "Check now" to fetch from Google Sheet.</div>'; return; }
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const masses = await getMasses();
+    const allAtt = await dbGetAll('attendance');
+    let h = '';
+    lrItems.forEach((item, i) => {
+        const child = lrMatchChild(item, children);
+        const phoneOk = lrPhoneMatches(child, item.phone);
+        const r = lrResolveRequest(item, masses);
+        const dateNice = r.validDate ? niceDate(r.ds) : '(invalid date)';
+        const alreadyLeave = !!(child && r.validDate && r.mt && allAtt.some(a => a.cid === child.id && a.date === r.ds && a.mt === r.mt && a.type === 'mass' && a.status === 'leave'));
+        const canAccept = !!(child && r.validDate && r.mt);
+        h += '<div class="lr-item"><div class="lr-head"><span>' + esc(item.serverId || item.child || '(no ID)') + '</span>' +
+            (child ? (phoneOk ? '<span class="lr-badge ok">Phone matches</span>' : '<span class="lr-badge warn">Phone does not match</span>') : '<span class="lr-badge warn">ID / name not found</span>') +
+            (alreadyLeave ? ' <span class="lr-badge ok">Already on leave</span>' : '') + '</div>' +
+            '<div class="lr-sub">' + (child ? 'Matched: ' + esc(child.name) + ' (' + esc(child.serverId || '—') + ') · ' : '') + esc(dateNice) + ' · ' + esc(r.day || '—') + ' ' + esc(r.mt || '(no time)') + (r.knownMass ? '' : ' ⚠ not in Mass schedule') + (item.reason ? ' · ' + esc(item.reason) : '') + '</div>' +
+            '<div class="lr-actions"><button type="button" class="btn btn-secondary" onclick="lrReject(' + i + ')">Reject</button>' +
+            '<button type="button" class="btn btn-primary" onclick="lrAccept(' + i + ')"' + (canAccept ? '' : ' disabled') + '>Accept</button></div></div>';
+    });
+    listEl.innerHTML = h;
+}
+
+async function lrMarkOnServer(row, status) {
+    try {
+        const url = await getSetting('leaveApiUrl', ''), key = await getSetting('leaveApiKey', '');
+        if (url) await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=mark&row=' + row + '&status=' + status + '&key=' + encodeURIComponent(key));
+    } catch (e) { /* request still clears locally even if Sheet update fails */ }
+}
+
+async function lrAccept(i) {
+    const item = lrItems[i];
+    if (!item) return;
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const child = lrMatchChild(item, children);
+    if (!child) { toast('Child not found', 'warning'); return; }
+    const masses = await getMasses();
+    const r = lrResolveRequest(item, masses);
+    if (!r.validDate || !r.mt) { toast('Invalid date or Mass time in request', 'warning'); return; }
+    if (!(await askConfirm('Mark ' + child.name + ' on leave for ' + niceDate(r.ds) + ' (' + r.day + ' ' + r.mt + ')?', { danger: false, okLabel: 'Accept' })))
+        return;
+    const auditText = 'Leave accepted online for ' + child.name + ' — ' + r.day + ' ' + r.mt + ' ' + r.ds + (item.reason ? ' (' + item.reason + ')' : '');
+    await lvApplyLeaveChanges(child, [{
+        ds: r.ds, mt: r.mt, day: r.day, month: r.dObj.getMonth() + 1, year: r.dObj.getFullYear(), checked: true
+    }], auditText);
+    await lrMarkOnServer(item.row, 'accepted');
+    lrItems.splice(i, 1);
+    await lrRenderList();
+    toast('Leave saved for ' + child.name, 'success');
+}
+
+async function lrReject(i) {
+    const item = lrItems[i];
+    if (!item) return;
+    if (!(await askConfirm('Reject this leave request (' + (item.serverId || item.child || '') + ')?')))
+        return;
+    await lrMarkOnServer(item.row, 'rejected');
+    lrItems.splice(i, 1);
+    await lrRenderList();
+    toast('Request rejected', 'info');
 }
 
 async function lvInit() {
@@ -30,6 +282,7 @@ async function lvInit() {
         document.getElementById('lvCardSlots').style.display = 'none';
     }
     lvFilterChildren();
+    lrRenderList();
     /* Only pre-fill month/year on first open — preserve selection on return */
     if (!document.getElementById('lvMonth').value) {
         populateMonthSel('lvMonth', now.getMonth() + 1);
@@ -268,45 +521,15 @@ async function lvSaveLeave() {
     btn.disabled = true;
     btn.textContent = '⏳ Saving…';
     try {
-        const allAtt = await dbGetAll('attendance');
-        let changes = 0;
-        lvSlots.forEach(sl => {
-            const idx = allAtt.findIndex(a => a.cid === lvSelectedChild.id && a.date === sl.ds && a.mt === sl.mt && a.type === 'mass');
-            if (sl.checked) {
-                if (idx > -1) {
-                    if (allAtt[idx].status !== 'leave') {
-                        allAtt[idx].status = 'leave';
-                        changes++;
-                    }
-                } else {
-                    allAtt.push({
-                        id: uuid(), cid: lvSelectedChild.id, type: 'mass', date: sl.ds, mt: sl.mt, day: sl.day, month, year, status: 'leave'
-                    });
-                    changes++;
-                }
-            } else {
-                if (idx > -1 && allAtt[idx].status === 'leave') {
-                    allAtt[idx].status = 'absent';
-                    changes++;
-                }
-            }
-        });
+        const entries = lvSlots.map(sl => ({
+            ds: sl.ds, mt: sl.mt, day: sl.day, month, year, checked: sl.checked
+        }));
+        const auditText = 'Leave marked for ' + lvSelectedChild.name + ' — ' + MONTHS[month - 1] + ' ' + year;
+        const changes = await lvApplyLeaveChanges(lvSelectedChild, entries, auditText);
         if (changes) {
-            await dbReplaceAll({
-                attendance: allAtt
-            });
-            await auditLog('LEAVE_MARK', 'Leave marked for ' + lvSelectedChild.name + ' — ' + MONTHS[month - 1] + ' ' + year + ' (' + changes + ' changes)');
             toast(changes + ' leave record' + (changes !== 1 ? 's' : '') + ' saved!', 'success');
             statusEl.innerHTML = '<div class="lv-status lv-status-ok"><span>✅</span><span>' + changes + ' record' + (changes !== 1 ? 's' : '') + ' saved for ' + MONTHS[month - 1] + ' ' + year + '. Visible in the Register now.</span></div>';
             lvSetStep(4);
-            // refresh slot statuses silently
-            const freshAtt = await dbGetAll('attendance');
-            lvSlots.forEach(sl => {
-                const rec = freshAtt.find(a => a.cid === lvSelectedChild.id && a.date === sl.ds && a.mt === sl.mt && a.type === 'mass');
-                sl.status = rec ? rec.status : '';
-                sl.checked = sl.status === 'leave';
-            });
-            lvRenderSlots();
         } else {
             toast('No changes made', 'info');
             statusEl.innerHTML = '<div class="lv-status lv-status-info"><span>ℹ️</span><span>No changes were made.</span></div>';

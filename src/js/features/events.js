@@ -109,7 +109,7 @@ async function saveEvent(id) {
 
 async function deleteEvent(id) {
     const attendance = (await dbGetAll('attendance')).filter(a => a.eventId === id);
-    if (!confirm('Delete this event?' + (attendance.length ? '\n\nIts ' + attendance.length + ' attendance records are deleted too.' : ''))) return;
+    if (!(await askConfirm('Delete this event?' + (attendance.length ? '\n\nIts ' + attendance.length + ' attendance records are deleted too.' : '')))) return;
     await dbReplaceAll({ events: (await dbGetAll('events')).filter(e => e.id !== id), attendance: (await dbGetAll('attendance')).filter(a => a.eventId !== id) });
     toast('Event deleted', 'info');
     closeModal();
@@ -118,7 +118,7 @@ async function deleteEvent(id) {
 
 async function deleteEventSeries(seriesId) {
     const events = await dbGetAll('events'), ids = events.filter(e => e.seriesId === seriesId).map(e => e.id);
-    if (!confirm('Delete all ' + ids.length + ' events of this repeating series, with their attendance?')) return;
+    if (!(await askConfirm('Delete all ' + ids.length + ' events of this repeating series, with their attendance?'))) return;
     await dbReplaceAll({ events: events.filter(e => e.seriesId !== seriesId), attendance: (await dbGetAll('attendance')).filter(a => !ids.includes(a.eventId)) });
     toast(ids.length + ' events deleted', 'info');
     closeModal();

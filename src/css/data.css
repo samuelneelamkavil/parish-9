@@ -110,6 +110,11 @@
 }
 
 /* ── Import centre ── */
+.map-row { margin-bottom: var(--sp-3); }
+.map-label { display: block; font-weight: 700; font-size: var(--fs-2); margin-bottom: 4px; color: var(--t1); }
+.map-req { color: var(--absent); }
+.map-hint { font-size: var(--fs-1); color: var(--t3); margin-top: 4px; word-break: break-word; }
+.map-hint.bad { color: var(--late); font-weight: 600; }
 .hub-card { padding: var(--sp-4); margin-bottom: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
 .hub-title { font-weight: 700; font-size: var(--fs-4); color: var(--t1); }
 .hub-text { margin: var(--sp-1) 0 var(--sp-3); font-size: var(--fs-2); color: var(--t3); line-height: 1.5; }

@@ -85,6 +85,8 @@ async function renderDashboard() {
     const needsFollowUp = scored.filter(s => s.total > 0 && s.pct < 50).sort((a, b) => a.pct - b.pct);
 
     renderHero(children, events, await getSetting('parishPhoto', ''));
+    renderUpcomingReminders(active, events);
+    scheduleUpcomingNotifications(active, events, false);
     document.getElementById('dashTodayMasses').innerHTML = todaysMassesHTML(masses, assignments, children, now);
     document.getElementById('heroTiles').innerHTML =
         heroTile('green', 'users', active.length, 'Active servers', "navTo('children')") +

@@ -24,14 +24,195 @@ function installTouchFeedback() {
     }, { passive: true });
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   UPCOMING 5–7 DAY REMINDERS (BIRTHDAYS & YEAR PLAN EVENTS) + LOCAL ALERTS
+   ══════════════════════════════════════════════════════════════════════════ */
+
+function collectUpcomingItems(children, events, maxDays) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const items = [];
+
+    (children || []).forEach(c => {
+        if (!c || c.status !== 'active' || !c.dob) return;
+        const m = String(c.dob).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return;
+        const bm = parseInt(m[2], 10) - 1, bd = parseInt(m[3], 10);
+        let next = new Date(today.getFullYear(), bm, bd);
+        if (next < today) next = new Date(today.getFullYear() + 1, bm, bd);
+        const diff = Math.round((next - today) / 86400000);
+        if (diff >= 0 && diff <= maxDays) {
+            const turning = next.getFullYear() - parseInt(m[1], 10);
+            items.push({
+                kind: 'birthday',
+                idKey: 'bday_' + c.id + '_' + next.getFullYear(),
+                title: c.name + "'s Birthday",
+                sub: (turning > 0 ? 'Turning ' + turning + ' · ' : '') + next.getDate() + ' ' + MONTHS[next.getMonth()].slice(0, 3),
+                date: next,
+                diff: diff
+            });
+        }
+    });
+
+    (events || []).forEach(ev => {
+        if (!ev || !ev.date) return;
+        const m = String(ev.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return;
+        const dt = new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+        const diff = Math.round((dt - today) / 86400000);
+        if (diff >= 0 && diff <= maxDays) {
+            items.push({
+                kind: 'event',
+                idKey: 'ev_' + (ev.id || ev.title) + '_' + ev.date,
+                title: ev.title || 'Parish Event',
+                sub: (ev.time ? ev.time + ' · ' : '') + dt.getDate() + ' ' + MONTHS[dt.getMonth()].slice(0, 3) + (ev.place ? ' · ' + ev.place : ''),
+                date: dt,
+                diff: diff
+            });
+        }
+    });
+
+    return items.sort((a, b) => a.diff - b.diff || a.title.localeCompare(b.title));
+}
+
+function renderUpcomingReminders(children, events) {
+    const card = document.getElementById('dashRemindersCard');
+    const box = document.getElementById('dashReminders');
+    if (!card || !box) return;
+    const list = collectUpcomingItems(children, events, 7);
+    if (!list.length) {
+        card.style.display = 'none';
+        box.innerHTML = '';
+        return;
+    }
+    card.style.display = '';
+    box.innerHTML = list.slice(0, 8).map(it => {
+        const badgeCls = it.diff === 0 ? 'today' : (it.diff <= 2 ? 'soon' : '');
+        const badgeTxt = it.diff === 0 ? 'Today!' : (it.diff === 1 ? 'Tomorrow' : 'In ' + it.diff + ' days');
+        return '<div class="rem-row">' +
+            '<div class="rem-ic ' + (it.kind === 'event' ? 'ev' : '') + '">' + (it.kind === 'birthday' ? '🎂' : '📅') + '</div>' +
+            '<div class="rem-info"><div class="rem-title">' + esc(it.title) + '</div><div class="rem-sub">' + esc(it.sub) + '</div></div>' +
+            '<span class="rem-pill ' + badgeCls + '">' + badgeTxt + '</span></div>';
+    }).join('');
+}
+
+let _notifLastRun = 0;
+async function scheduleUpcomingNotifications(children, events, interactive) {
+    const LocalNotif = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
+    if (!LocalNotif) {
+        if (interactive) {
+            const list = collectUpcomingItems(children, events, 7);
+            toast(list.length ? list.length + ' upcoming reminder(s) shown on Home. Install the Android APK for phone notifications.' : 'No birthdays or events in the next 7 days.', 'info');
+        }
+        return;
+    }
+    if (!interactive && Date.now() - _notifLastRun < 60000) return;
+    _notifLastRun = Date.now();
+    try {
+        let perm = await LocalNotif.checkPermissions();
+        if (perm.display !== 'granted') {
+            if (!interactive) return;
+            perm = await LocalNotif.requestPermissions();
+            if (perm.display !== 'granted') {
+                toast('Notification permission denied in Android settings', 'warning');
+                return;
+            }
+        }
+        const pending = await LocalNotif.getPending();
+        if (pending && pending.notifications && pending.notifications.length) {
+            await LocalNotif.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
+        }
+        const upcoming = collectUpcomingItems(children, events, 45);
+        const now = Date.now();
+        const leadDays = [7, 5, 1, 0];
+        const toSchedule = [];
+        let nid = 1001;
+        upcoming.forEach(it => {
+            leadDays.forEach(lead => {
+                if (toSchedule.length >= 48) return;
+                const fire = new Date(it.date.getTime() - lead * 86400000);
+                fire.setHours(8, 0, 0, 0);
+                if (fire.getTime() <= now + 60000) return;
+                const whenTxt = lead === 0 ? 'Today!' : (lead === 1 ? 'Tomorrow' : 'In ' + lead + ' days');
+                toSchedule.push({
+                    id: nid++,
+                    title: (it.kind === 'birthday' ? '🎂 ' : '📅 ') + it.title,
+                    body: whenTxt + ' — ' + it.sub,
+                    schedule: { at: fire, allowWhileIdle: true }
+                });
+            });
+        });
+        if (toSchedule.length) {
+            await LocalNotif.schedule({ notifications: toSchedule });
+        }
+        if (interactive) {
+            toast(toSchedule.length ? toSchedule.length + ' offline alerts scheduled (5–7 days ahead)!' : 'Notifications enabled! No events in the next 45 days yet.', 'success');
+        }
+    } catch (e) {
+        if (interactive) toast('Could not schedule alerts: ' + e.message, 'warning');
+    }
+}
+
+async function enableRemindersNow() {
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const events = await dbGetAll('events');
+    renderUpcomingReminders(children, events);
+    await scheduleUpcomingNotifications(children, events, true);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STARTUP TUTORIAL (5-CARD WALKTHROUGH)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const TUTORIAL_SLIDES = [
+    { ic: '⛪', title: 'Welcome to Pavaratty Altar Boys', body: 'Manage altar servers, Mass duties, attendance, leave requests, and year plan events — 100% offline on your phone.' },
+    { ic: '🪪', title: 'Children & Server IDs', body: 'Add children in Children or import from Google Form CSV (use Checkboxes for Masses to auto-assign duties!). Tap Settings → Give every child a Server ID (AB01, AB02…).' },
+    { ic: '📋', title: 'Fast Attendance & Duties', body: 'Mark Mass and Meeting attendance in Register with instant Undo & auto-draft. Generate clean A4 Landscape Weekly & Sunday Duty Roster PDFs from Duties / Reports.' },
+    { ic: '📩', title: 'Online Leave Requests', body: 'Parents submit leave via Google Form. Whenever you are online, open Leave and tap "Check now" to review, verify phone number, and Accept or Reject in one tap.' },
+    { ic: '🔔', title: 'Reminders & Offline Backup', body: 'Upcoming Birthdays & Year Plan events appear 7 days ahead on Home (with offline phone alerts in the APK). Take regular backups in Data → Backup!' }
+];
+let _tutIdx = 0;
+
+function renderTutorialSlide() {
+    const s = TUTORIAL_SLIDES[_tutIdx] || TUTORIAL_SLIDES[0];
+    document.getElementById('tutIc').textContent = s.ic;
+    document.getElementById('tutTitle').textContent = s.title;
+    document.getElementById('tutBody').textContent = s.body;
+    document.getElementById('tutDots').innerHTML = TUTORIAL_SLIDES.map((_, i) =>
+        '<span class="tut-dot' + (i === _tutIdx ? ' on' : '') + '"></span>').join('');
+    document.getElementById('tutBackBtn').style.display = _tutIdx === 0 ? 'none' : '';
+    document.getElementById('tutNextBtn').textContent = _tutIdx === TUTORIAL_SLIDES.length - 1 ? 'Get Started' : 'Next';
+}
+
+function openTutorial(force) {
+    if (!force && localStorage.getItem('ab_tutorial_seen_v1')) return;
+    _tutIdx = 0;
+    renderTutorialSlide();
+    document.getElementById('tutOverlay').classList.add('show');
+}
+
+function tutStep(dir) {
+    if (_tutIdx + dir >= TUTORIAL_SLIDES.length) { closeTutorial(); return; }
+    _tutIdx = Math.max(0, Math.min(TUTORIAL_SLIDES.length - 1, _tutIdx + dir));
+    renderTutorialSlide();
+}
+
+function closeTutorial() {
+    localStorage.setItem('ab_tutorial_seen_v1', '1');
+    const el = document.getElementById('tutOverlay');
+    if (el) el.classList.remove('show');
+}
+
 /** Android hardware Back: close the top-most layer -> go Home -> leave the app. */
 function installAndroidBackButton() {
     var AppPlugin = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App;
     if (!AppPlugin || !AppPlugin.addListener) return;
-    var isOpen = function (id, cls) { return document.getElementById(id).classList.contains(cls); };
+    var isOpen = function (id, cls) { var el = document.getElementById(id); return !!(el && el.classList.contains(cls)); };
 
     AppPlugin.addListener('backButton', function () {
-        if (isOpen('lockScreen', 'show')) {
+        if (isOpen('tutOverlay', 'show')) {
+            closeTutorial();
+        } else if (isOpen('lockScreen', 'show')) {
             if (LK.mode !== 'unlock') lkHide(); else if (AppPlugin.minimizeApp) AppPlugin.minimizeApp();
         } else if (WZ && isOpen('setupWizard', 'show')) {
             if (WZ.step > 0) wzBack();
@@ -71,6 +252,7 @@ async function startApp() {
         var setupDone = await loadSetup();          /* parish name, Mass schedules, palette */
         refreshAppearanceCard();
         if (!setupDone) openWizard('first');
+        else setTimeout(function () { openTutorial(false); }, 400);
         renderDashboard();
     } catch (err) {
         console.error(err);

@@ -61,3 +61,8 @@
 .seg4 button.on.s-late { background: var(--late-bg); border-color: var(--late-mid); color: var(--late); }
 .seg4 button.on.s-leave { background: var(--purple-pale); border-color: var(--purple-mid); color: var(--leave-fg); }
 
+/**
+ * Leave management.
+ */
+
+.qa-btn

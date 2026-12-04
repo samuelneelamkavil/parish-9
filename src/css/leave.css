@@ -1,33 +1,29 @@
-/**
- * Leave management.
- */
-
 .qa-leave-btn {
-  flex-direction: row!important;
+  flex-direction: row;
   align-items: center;
-  justify-content: flex-start!important;
+  justify-content: flex-start;
   gap: 14px;
-  padding: 16px 18px!important;
-  background: var(--crimson-wash)!important;
-  border: 1px solid var(--crimson-pale)!important;
-  border-radius: var(--r-lg)!important;
-  text-align: left!important;
+  padding: 16px 18px;
+  background: var(--crimson-wash);
+  border: 1px solid var(--crimson-pale);
+  border-radius: var(--r-lg);
+  text-align: left;
 }
 
-.qa-leave-btn:active {
-  transform: scale(.97)!important;
+.qa-btn.qa-leave-btn:active {
+  transform: scale(.97);
 }
 
-.qa-leave-btn .qa-icon {
-  margin: 0!important;
+.qa-btn.qa-leave-btn .qa-icon {
+  margin: 0;
   flex-shrink: 0;
 }
 
-.qa-leave-btn .qa-label {
-  font-size: var(--fs-2)!important;
-  color: var(--ink-t)!important;
-  font-weight: 700!important;
-  margin: 0!important;
+.qa-btn.qa-leave-btn .qa-label {
+  font-size: var(--fs-2);
+  color: var(--ink-t);
+  font-weight: 700;
+  margin: 0;
 }
 
 .qa-leave-sub {

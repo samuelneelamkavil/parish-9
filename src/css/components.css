@@ -73,6 +73,58 @@
   background: var(--teal-pale);
 }
 
+.btn:focus-visible,
+.selector-pill:focus-visible,
+.nav-item:focus-visible,
+.qa-btn:focus-visible,
+.tab-btn:focus-visible,
+.modal-close:focus-visible,
+.checklist-item:focus-visible,
+.att-toggle:focus-visible,
+.stat-card:focus-visible,
+.wz-lnk:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 3px solid var(--gold-mid);
+  outline-offset: 2px;
+}
+
+/* Confirmation dialog (replaces the browser's own confirm box) */
+.cdlg-overlay { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: var(--sp-4); background: rgba(15, 23, 42, .55); }
+.cdlg { width: 100%; max-width: 420px; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--surface); color: var(--t1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+.cdlg-title { font-size: var(--fs-4); font-weight: 800; margin-bottom: var(--sp-2); }
+.cdlg-msg { white-space: pre-line; font-size: var(--fs-2); line-height: 1.5; color: var(--t2); }
+.cdlg-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: flex-end; margin-top: var(--sp-4); }
+
+.att-date-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: var(--sp-3); }
+.att-date-chips .selector-pill { flex: 0 0 auto; }
+.att-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--sp-3); font-size: var(--fs-1); font-weight: 700; }
+.att-sum span { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--t2); }
+.att-sum .s-present { background: var(--present-bg); color: var(--present); }
+.att-sum .s-absent { background: var(--absent-bg); color: var(--absent); }
+.att-sum .s-leave { background: var(--purple-pale); color: var(--leave-fg); }
+.att-card { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.att-card-name { flex: 1; min-width: 0; font-weight: 600; color: var(--t1); overflow-wrap: anywhere; }
+.att-card-name .duty-letter { margin-left: 8px; }
+.att-btns { display: flex; gap: 6px; flex: 0 0 auto; }
+.att-btn { min-width: 54px; min-height: var(--target-lg); border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--t2); font-size: var(--fs-4); font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.att-btn.on.s-present { background: var(--present-bg); border-color: var(--present-mid); color: var(--present); }
+.att-btn.on.s-absent { background: var(--absent-bg); border-color: var(--absent-mid); color: var(--absent); }
+.att-btn.on.s-leave { background: var(--purple-pale); border-color: var(--purple-mid); color: var(--leave-fg); }
+.att-btn:focus-visible { outline: 3px solid var(--gold-mid); outline-offset: 2px; }
+
+/* Online leave requests (from the Google Form / Sheet) */
+.lr-item { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; margin-bottom: 8px; }
+.lr-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.lr-sub { font-size: var(--fs-1); color: var(--t3); margin: 2px 0 8px; }
+.lr-badge { font-size: var(--fs-0); font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.lr-badge.ok { background: var(--present-bg); color: var(--present); }
+.lr-badge.warn { background: var(--late-bg, var(--surface-2)); color: var(--late); }
+.lr-actions { display: flex; gap: 8px; }
+.lr-actions .btn { flex: 1; min-height: var(--target); }
+
 .btn {
   min-height: var(--target-lg);
   display: inline-flex;
@@ -138,23 +190,8 @@
   text-decoration: none;
 }
 
-.btn-success,
-.btn-green {
+.btn-success {
   background: linear-gradient(180deg,var(--present-mid),var(--present-deep));
-  color: var(--on-accent);
-  box-shadow: var(--sh-xs);
-  text-decoration: none;
-}
-
-.btn-purple {
-  background: linear-gradient(180deg,var(--gold-mid),var(--gold-deep));
-  color: var(--on-accent);
-  box-shadow: var(--sh-xs);
-  text-decoration: none;
-}
-
-.btn-orange {
-  background: linear-gradient(180deg,var(--crimson-mid),var(--crimson));
   color: var(--on-accent);
   box-shadow: var(--sh-xs);
   text-decoration: none;
@@ -174,7 +211,7 @@
 }
 
 .btn-icon {
-  width: 38px;
+  width: var(--target);
   height: var(--target);
   padding: 0;
   border-radius: 50%;
@@ -926,4 +963,5 @@ tr {
 .chip-amber { background: var(--late-bg); color: var(--late); }
 .chip-blue { background: var(--purple-pale); color: var(--leave-fg); }
 .chip-gray { background: var(--surface-2); color: var(--t2); }
+.chip-id { background: var(--gold-wash, var(--surface-2)); color: var(--gold-deep, var(--t1)); font-family: var(--mono, monospace); letter-spacing: .5px; }
 

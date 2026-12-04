@@ -80,3 +80,25 @@
   }
 }
 
+/* ── 7-Day Reminders & Startup Tutorial ── */
+.rem-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border-lt)}
+.rem-row:last-child{border-bottom:none}
+.rem-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;background:var(--gold-pale)}
+.rem-ic.ev{background:var(--blue-pale)}
+.rem-info{flex:1;min-width:0}
+.rem-title{font-size:var(--fs-2);font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rem-sub{font-size:var(--fs-1);color:var(--t3)}
+.rem-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gold-pale);color:var(--gold-dark)}
+.rem-pill.today{background:var(--present-bg);color:var(--present)}
+.rem-pill.soon{background:var(--late-bg);color:var(--late)}
+.tut-overlay{position:fixed;inset:0;z-index:9990;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.tut-overlay.show{display:flex}
+.tut-card{background:var(--surface);color:var(--t1);border:1px solid var(--border);border-radius:18px;width:100%;max-width:410px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.tut-ic{width:54px;height:54px;border-radius:15px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--gold-pale)}
+.tut-title{font-family:var(--serif);font-size:19px;font-weight:700;text-align:center;margin-bottom:8px;color:var(--t1)}
+.tut-body{font-size:var(--fs-2);color:var(--t2);line-height:1.6;text-align:center;min-height:76px;margin-bottom:14px}
+.tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
+.tut-dot{width:8px;height:8px;border-radius:999px;background:var(--border);transition:all .2s}
+.tut-dot.on{width:22px;background:var(--gold-mid)}
+.tut-actions{display:flex;gap:8px;justify-content:space-between;align-items:center}
+

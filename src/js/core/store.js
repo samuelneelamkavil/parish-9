@@ -25,9 +25,9 @@ function getDeviceId() {
 
 /** Erase everything on this phone. Takes a safety copy first and clears all stores in ONE transaction. */
 async function clearAllData() {
-    if (!confirm('Delete ALL data permanently? A safety copy is kept on this phone.'))
+    if (!(await askConfirm('Delete ALL data permanently? A safety copy is kept on this phone.')))
         return;
-    if (!confirm('Are you sure? All children and attendance will be removed.'))
+    if (!(await askConfirm('Are you sure? All children and attendance will be removed.')))
         return;
     try {
         await makeSnapshot('before-clear');

@@ -98,7 +98,7 @@ function renderSundayLeave(children, assignments, attendance) {
             }
         });
     }
-    h += '<button type="button" class="btn btn-green btn-block mt-12" onclick="shareWeeklyRosterWA()">💬 Share Sunday Duty List (WhatsApp)</button>';
+    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="shareWeeklyRosterWA()">💬 Share Sunday Duty List (WhatsApp)</button>';
     return h + '</div>';
 }
 

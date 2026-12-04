@@ -15,10 +15,10 @@ const IMPORT_BLURB = {
     events: 'Feasts, meetings, trainings and retreats with their dates. They appear on Home and in Calendar.'
 };
 
-let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'skip' };
+let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
 
 async function openImportHub(kind) {
-    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'skip' };
+    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
     await renderImportHub();
 }
 
@@ -31,7 +31,7 @@ async function renderImportHub() {
     const undo = batch ? '<div class="hub-card hub-undo"><div class="hub-title">Last import</div><div class="hub-text">' + esc(describeBatch(batch)) +
         '</div><div class="hub-actions"><button class="btn btn-sm btn-secondary" style="color:var(--absent)" onclick="undoLastImport()">Undo this import</button></div></div>' : '';
     openModal('Import', '<input type="file" id="importFile" accept=".csv,text/csv,text/plain" style="display:none" onchange="importFileChosen(event)">' +
-        '<div class="text-sm text-muted mb-12">Save your spreadsheet as CSV (UTF-8) and choose it here. Nothing is changed until you press Import.</div>' + cards + undo);
+        '<div class="text-sm text-muted mb-12">Save your spreadsheet as CSV (UTF-8) and choose it here. You then match your columns to the app\'s fields, so any layout works. Nothing is changed until you press Import.</div>' + cards + undo);
 }
 
 function importPickFile(kind) {
@@ -53,17 +53,113 @@ async function importFileChosen(event) {
         const text = await file.text();
         importState.table = parseCsvText(text);
         importState.fileName = file.name;
-        await replanImport();
+        if (!importState.table.length) { toast('The file is empty', 'warning'); return; }
+        const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0];
+        const saved = await getSetting('importMap_' + importState.kind, null);       /* same layout as last time: reuse it */
+        if (saved && saved.sig === importSignature(header)) { importState.mapping = saved.mapping; importState.dateOrder = saved.dateOrder || 'auto'; }
+        else { importState.mapping = autoMapColumns(header, schema); importState.dateOrder = 'auto'; }
+        renderImportMapping();
     } catch (e) {
         toast('Could not read the file: ' + e.message, 'error');
     }
 }
 
+/* ── Match columns: the person decides which column of THEIR file feeds each field ───────── */
+
+const IMPORT_FIELD_TITLES = {
+    name: 'Name', dob: 'Date of birth', phone1: 'Phone (parent / WhatsApp)', phone2: 'Second phone', class: 'Class', school: 'School',
+    unit: 'Prayer unit', fatherName: 'Father\'s name', motherName: 'Mother\'s name', joinedUnder: 'Joined during (parish priest)',
+    joinedOn: 'Joined on (date)', nearUnits: 'Nearby units', heightCm: 'Height (cm)', level: 'Level (beginner / experienced / senior)',
+    consent: 'Parent consent (yes / no)', masses: 'Masses served (e.g. Sunday 7:00 AM, Monday 6:30 AM)', status: 'Status', notes: 'Notes',
+    date: 'Date', title: 'Title', type: 'Type', time: 'Time'
+};
+const importFieldTitle = f => IMPORT_FIELD_TITLES[f.key] || f.label;
+const importSignature = header => header.map(headerKey).join('|');
+const importDateFields = schema => schema.fields.filter(f => f.read === readDate || f.key === 'date' || f.key === 'dob' || f.key === 'joinedOn');
+
+function importColumnValues(index) {
+    return importState.table.slice(1).map(r => r[index]).filter(v => String(v === undefined ? '' : v).trim());
+}
+
+function resolveImportDateOrder() {
+    if (importState.dateOrder === 'dmy' || importState.dateOrder === 'mdy') return importState.dateOrder;
+    const schema = IMPORT_SCHEMAS[importState.kind];
+    let values = [];
+    importDateFields(schema).forEach(f => (importState.mapping[f.key] || []).forEach(i => { values = values.concat(importColumnValues(i)); }));
+    return detectDateOrder(values);
+}
+
+function niceDate(iso) {
+    return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function updateMapHint(key) {
+    const el = document.getElementById('maphint_' + key);
+    if (!el) return;
+    const schema = IMPORT_SCHEMAS[importState.kind], field = schema.fields.find(f => f.key === key);
+    const cols = importState.mapping[key] || [];
+    if (!cols.length) { el.className = 'map-hint'; el.textContent = field.required ? 'Needed — choose the column' : ''; return; }
+    const vals = importColumnValues(cols[0]).slice(0, 3);
+    let html = '', bad = false;
+    if (importDateFields(schema).includes(field)) {
+        const order = resolveImportDateOrder();
+        html = vals.map(v => { const iso = parseFlexibleDate(v, order); if (!iso) bad = true; return esc(String(v).trim()) + ' → ' + (iso ? niceDate(iso) : '⚠ not understood'); }).join('<br>');
+    } else {
+        html = vals.length ? 'e.g. ' + vals.map(v => esc(String(v).trim().slice(0, 40))).join(' · ') : 'This column is empty';
+    }
+    if (cols.length > 1) html += '<br>+ ' + (cols.length - 1) + ' more column' + (cols.length > 2 ? 's' : '') + ' joined';
+    el.className = 'map-hint' + (bad ? ' bad' : '');
+    el.innerHTML = html;
+}
+
+function setImportMap(key, value) {
+    importState.mapping[key] = value === '' ? [] : [parseInt(value, 10)];
+    updateMapHint(key);
+}
+
+function setImportDateOrder(value) {
+    importState.dateOrder = value;
+    importDateFields(IMPORT_SCHEMAS[importState.kind]).forEach(f => updateMapHint(f.key));
+}
+
+function renderImportMapping() {
+    const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0], rows = importState.table.slice(1);
+    const sample = i => { const r = rows.find(row => String(row[i] === undefined ? '' : row[i]).trim()); return r ? String(r[i]).trim() : ''; };
+    const rowsHtml = schema.fields.map(f => {
+        const chosen = (importState.mapping[f.key] || [])[0];
+        const opts = '<option value="">— not in my file —</option>' + header.map((h, i) => {
+            const smp = sample(i), label = (String(h).trim() || 'Column ' + (i + 1)) + (smp ? '   (' + smp.slice(0, 22) + ')' : '');
+            return '<option value="' + i + '"' + (chosen === i ? ' selected' : '') + '>' + esc(label) + '</option>';
+        }).join('');
+        return '<div class="map-row"><label class="map-label" for="map_' + f.key + '">' + esc(importFieldTitle(f)) + (f.required ? ' <span class="map-req">*</span>' : '') + '</label>' +
+            '<select class="form-select" id="map_' + f.key + '" onchange="setImportMap(\'' + f.key + '\',this.value)">' + opts + '</select><div class="map-hint" id="maphint_' + f.key + '"></div></div>';
+    }).join('');
+    const detected = detectDateOrder(importDateFields(schema).reduce((all, f) => all.concat((importState.mapping[f.key] || []).reduce((v, i) => v.concat(importColumnValues(i)), [])), []));
+    const dateRow = '<div class="map-row"><label class="map-label" for="mapDateOrder">Dates in your file are written as</label><select class="form-select" id="mapDateOrder" onchange="setImportDateOrder(this.value)">' +
+        '<option value="auto"' + (importState.dateOrder === 'auto' ? ' selected' : '') + '>Detect automatically (now: ' + (detected === 'mdy' ? 'month/day/year' : 'day/month/year') + ')</option>' +
+        '<option value="dmy"' + (importState.dateOrder === 'dmy' ? ' selected' : '') + '>Day / Month / Year  (14/05/2012)</option>' +
+        '<option value="mdy"' + (importState.dateOrder === 'mdy' ? ' selected' : '') + '>Month / Day / Year  (05/14/2012)</option></select></div>';
+    const body = '<div class="text-sm text-muted mb-12">' + esc(importState.fileName) + ' · ' + Math.max(rows.length, 0) + ' rows. For each item on the left, choose the column of your file that holds it. Choose "not in my file" for anything you do not have. * = needed.</div>' +
+        dateRow + rowsHtml;
+    openModal('Match your columns', body,
+        '<button class="btn btn-secondary" onclick="renderImportHub()">Cancel</button><button class="btn btn-primary" onclick="applyImportMapping()">Check file</button>');
+    schema.fields.forEach(f => updateMapHint(f.key));
+}
+
+async function applyImportMapping() {
+    const schema = IMPORT_SCHEMAS[importState.kind];
+    const missing = schema.fields.filter(f => f.required && !(importState.mapping[f.key] || []).length).map(importFieldTitle);
+    if (missing.length) { toast('Choose the column for: ' + missing.join(', '), 'warning'); return; }
+    await setSetting('importMap_' + importState.kind, { sig: importSignature(importState.table[0]), mapping: importState.mapping, dateOrder: importState.dateOrder });
+    await replanImport();
+}
+
 async function replanImport() {
     const schema = IMPORT_SCHEMAS[importState.kind];
+    importDateOrder = resolveImportDateOrder();
     importState.plan = planImport(schema, importState.table, {
         masses: await getMasses(), children: (await dbGetAll('children')).map(normalizeChild),
-        events: await dbGetAll('events'), onDuplicate: importState.onDuplicate
+        events: await dbGetAll('events'), onDuplicate: importState.onDuplicate, mapping: importState.mapping
     });
     renderImportPlan();
 }
@@ -78,7 +174,7 @@ function renderImportPlan() {
     const plan = importState.plan, kind = importState.kind, schema = IMPORT_SCHEMAS[kind];
     if (plan.fatal) {
         openModal('Import ' + schema.title.toLowerCase(), '<div class="hub-error">' + esc(plan.fatal) + '</div>',
-            '<button class="btn btn-secondary" onclick="renderImportHub()">Back</button><button class="btn btn-primary" onclick="downloadImportTemplate(\'' + kind + '\')">Get template</button>');
+            '<button class="btn btn-secondary" onclick="renderImportHub()">Cancel</button><button class="btn btn-primary" onclick="renderImportMapping()">Match columns</button>');
         return;
     }
     const sum = summarisePlan(plan);
@@ -97,7 +193,7 @@ function renderImportPlan() {
         (warnings ? '<div class="plan-h warn">Imported, but check</div><ul class="plan-list warn">' + warnings + '</ul>' : '') +
         (plan.unknownColumns.length ? '<div class="text-sm text-muted mt-12">Ignored columns: ' + esc(plan.unknownColumns.join(', ')) + '</div>' : '');
     openModal('Import ' + schema.title.toLowerCase(), body,
-        '<button class="btn btn-secondary" onclick="renderImportHub()">Back</button><button class="btn btn-primary" ' + (doable ? '' : 'disabled') + ' onclick="commitImport()">' +
+        '<button class="btn btn-secondary" onclick="renderImportMapping()">Change columns</button><button class="btn btn-primary" ' + (doable ? '' : 'disabled') + ' onclick="commitImport()">' +
         (doable ? 'Import ' + doable : 'Nothing to import') + '</button>');
 }
 
@@ -177,7 +273,7 @@ function showImportResult(batch) {
 async function undoLastImport() {
     const batch = (await dbGetAll('imports'))[0];
     if (!batch) return;
-    if (!confirm('Undo this import?\n\n' + describeBatch(batch) + '\n\nAnything you changed on these records since will be lost.')) return;
+    if (!(await askConfirm('Undo this import?\n\n' + describeBatch(batch) + '\n\nAnything you changed on these records since will be lost.'))) return;
     let children = await dbGetAll('children'), assignments = await dbGetAll('assignments'), events = await dbGetAll('events');
     children = children.filter(c => !batch.addedChildIds.includes(c.id));
     batch.updated.forEach(u => { const i = children.findIndex(c => c.id === u.id); if (i >= 0) children[i] = u.before; });
@@ -204,7 +300,7 @@ async function refreshSnapshotCard() {
 }
 
 async function restoreSafetyCopy(label) {
-    if (!confirm('Replace the current data with this safety copy?\nThe current data is saved as another safety copy first.')) return;
+    if (!(await askConfirm('Replace the current data with this safety copy?\nThe current data is saved as another safety copy first.'))) return;
     try {
         await restoreSnapshot(label);
         toast('Safety copy restored', 'success');

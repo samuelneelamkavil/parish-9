@@ -43,7 +43,7 @@ function childRowHTML(c, stat) {
     const sub = [c.class ? 'Class ' + c.class : '', c.unit, size ? 'Size ' + size : ''].filter(Boolean).join(' · ');
     return '<div class="child-row" onclick="openProfile(\'' + c.id + '\')">' +
         '<div class="avatar">' + esc(childInitials(c.name)) + '</div>' +
-        '<div class="child-main"><div class="child-name">' + esc(c.name) + (age !== null ? ' <span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') + '</div>' +
+        '<div class="child-main"><div class="child-name">' + esc(c.name) + ' <span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? ' <span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') + '</div>' +
         '<div class="child-sub">' + esc(sub || '—') + '</div></div>' +
         '<span class="att-dot ' + attendanceDotClass(stat && stat.pct) + '" title="' + (stat ? stat.pct + '% Mass attendance' : 'No attendance yet') + '"></span>' +
         '<button class="icon-btn" aria-label="Mark leave for ' + esc(c.name) + '" onclick="event.stopPropagation();openLeaveFor(\'' + c.id + '\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leave"/></svg></button></div>';
@@ -85,6 +85,7 @@ function childFormBody(c) {
     const levelOptions = LEVELS.map(l => '<option value="' + l[0] + '"' + (v.level === l[0] ? ' selected' : '') + '>' + l[1] + '</option>').join('');
     const statusOptions = STATUS_LIST.map(s => '<option value="' + s + '"' + (v.status === s ? ' selected' : '') + '>' + CHILD_STATUS_LABEL[s] + '</option>').join('');
     return '<div class="form-section">Child</div>' +
+        formGroup('cf_serverId', 'Server ID (used in the leave request form)', textInput('cf_serverId', v.serverId, 'autocomplete="off" style="text-transform:uppercase"'), 'Each child needs a unique ID, e.g. AB07. Settings → Online Leave Requests has a button to fill these in for everyone at once.') +
         formGroup('cf_name', 'Name *', textInput('cf_name', v.name, 'autocomplete="off"')) +
         formGroup('cf_dob', 'Date of birth', textInput('cf_dob', v.dob, 'type="date"')) +
         formGroup('cf_class', 'Class', textInput('cf_class', v.class, 'inputmode="numeric"')) +
@@ -119,7 +120,7 @@ async function openChildModal(editId) {
         '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveChild(' + (editId ? '\'' + editId + '\'' : '') + ')">Save</button>');
 }
 
-const FORM_TEXT_FIELDS = ['name', 'dob', 'class', 'school', 'phone1', 'phone2', 'fatherName', 'motherName', 'unit', 'joinedUnder', 'joinedOn', 'notes', 'level', 'status'];
+const FORM_TEXT_FIELDS = ['serverId', 'name', 'dob', 'class', 'school', 'phone1', 'phone2', 'fatherName', 'motherName', 'unit', 'joinedUnder', 'joinedOn', 'notes', 'level', 'status'];
 
 /** Read the form into a record. Returns { data, error }. */
 function readChildForm(previous) {
@@ -129,6 +130,7 @@ function readChildForm(previous) {
     data.heightCm = document.getElementById('cf_heightCm').value;
     const given = document.getElementById('cf_consent').checked, was = previous && previous.consent;
     data.consent = { given: given, date: given ? (was && was.given && was.date ? was.date : fmtDateISO(new Date())) : '' };
+    data.serverId = data.serverId.toUpperCase();
     if (!data.name) return { error: 'Please enter the name' };
     if (!data.phone1) return { error: 'Please enter the parent\'s phone number' };
     if (!/^[+\d][\d\s-]{7,}$/.test(data.phone1)) return { error: 'The phone number does not look right' };
@@ -141,6 +143,7 @@ async function saveChild(editId) {
     const previous = editId ? children.find(c => c.id === editId) : null;
     const result = readChildForm(previous && normalizeChild(previous));
     if (result.error) { toast(result.error, 'error'); return; }
+    if (result.data.serverId && children.some(c => c.id !== editId && normalizeChild(c).serverId === result.data.serverId)) { toast('Server ID ' + result.data.serverId + ' is already used by another child', 'error'); return; }
     const record = normalizeChild(Object.assign({}, previous || { id: uuid(), createdAt: Date.now() }, result.data));
     await dbPut('children', record);                       /* a single put is atomic */
     await auditLog(editId ? 'EDIT_CHILD' : 'ADD_CHILD', (editId ? 'Updated ' : 'Added ') + record.name);
@@ -193,7 +196,7 @@ async function openProfile(id) {
     const phone = esc(c.phone1);
     const body =
         '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-name">' + esc(c.name) + '</div>' +
-        '<div class="profile-hero-chips">' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + ' years</span>' : '') +
+        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + ' years</span>' : '') +
         (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div>' +
         '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass attendance</div></div>' +
         '<div class="psb"><div class="psb-val">' + presentStreak(attendance, id) + '</div><div class="psb-label">In a row</div></div>' +

@@ -119,9 +119,9 @@ async function handleRestore(event) {
     if (!file)
         return;
     event.target.value = '';
-    if (!confirm('⚠️ This will REPLACE all your current data with the backup. A safety copy will be saved first. Continue?'))
+    if (!(await askConfirm('⚠️ This will REPLACE all your current data with the backup. A safety copy will be saved first. Continue?')))
         return;
-    if (!confirm('⚠️ Final confirmation — replace all current data with this backup?'))
+    if (!(await askConfirm('⚠️ Final confirmation — replace all current data with this backup?')))
         return;
     var result = document.getElementById('backupInfo');
     if (result)
@@ -196,7 +196,7 @@ async function handleMerge(event) {
     if (!file)
         return;
     event.target.value = '';
-    if (!confirm('Smart Merge this backup? New records will be added without duplicating existing ones. A safety copy is taken first.'))
+    if (!(await askConfirm('Smart Merge this backup? New records will be added without duplicating existing ones. A safety copy is taken first.')))
         return;
     var result = document.getElementById('backupInfo');
     if (result)

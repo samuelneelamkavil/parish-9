@@ -94,9 +94,9 @@ function wzAddSpecial() {
     wzRender();
 }
 
-function wzDelSpecial() {
+async function wzDelSpecial() {
     var s = WZ.sched[WZ.tab];
-    if (WZ.tab === 0 || !confirm('Delete the schedule "' + (s.name || 'Special') + '"?'))
+    if (WZ.tab === 0 || !(await askConfirm('Delete the schedule "' + (s.name || 'Special') + '"?')))
         return;
     if (WZ.active === s.id)
         WZ.active = 'regular';
@@ -105,8 +105,8 @@ function wzDelSpecial() {
     wzRender();
 }
 
-function wzCopyFromRegular() {
-    if (!confirm('Replace this schedule\u2019s times with the Regular times?'))
+async function wzCopyFromRegular() {
+    if (!(await askConfirm('Replace this schedule\u2019s times with the Regular times?')))
         return;
     WZ.sched[WZ.tab].days = wzClone(WZ.sched[0].days);
     wzRender();
@@ -153,7 +153,7 @@ function wzPalHTML() {
     var h = '<h3>Choose your colours</h3><p class="wz-p">Tap a palette to preview it instantly. It styles the whole app: header, buttons, cards, charts and attendance highlights.</p><div class="wz-pals">';
     PALETTES.forEach(function (P) {
         var m = paletteTokens(P.id, 'light');
-        h += '<button class="wz-pal' + (WZ.palette === P.id ? ' on' : '') + '" style="--pc:' + m['--gold-mid'] + ';--pcg:rgba(' + m['--p-rgb'] + ',.2)" onclick="wzPickPal(\'' + P.id + '\')"><b>' + esc(P.name) + '</b><span class="d">' + esc(P.d) + '</span><div class="wz-sw"><i style="background:' + m['--gold-night'] + '"></i><i style="background:' + m['--gold-mid'] + '"></i><i style="background:' + m['--crimson-mid'] + '"></i><i style="background:' + m['--blue-mid'] + '"></i><i style="background:' + m['--parchment'] + '"></i></div><div class="wz-ind"><em style="background:var(--present-bg);color:var(--present)">P</em><em style="background:var(--absent-bg,var(--absent-bg));color:var(--absent)">A</em><em style="background:' + m['--purple-pale'] + ';color:' + m['--leave-fg'] + '">L</em></div></button>';
+        h += '<button class="wz-pal' + (WZ.palette === P.id ? ' on' : '') + '" style="--pc:' + m['--gold-mid'] + ';--pcg:rgba(' + m['--p-rgb'] + ',.2)" onclick="wzPickPal(\'' + P.id + '\')"><b>' + esc(P.name) + '</b><span class="d">' + esc(P.note || P.d || '') + '</span><div class="wz-sw"><i style="background:' + m['--gold-night'] + '"></i><i style="background:' + m['--gold-mid'] + '"></i><i style="background:' + m['--crimson-mid'] + '"></i><i style="background:' + m['--blue-mid'] + '"></i><i style="background:' + m['--parchment'] + '"></i></div><div class="wz-ind"><em style="background:var(--present-bg);color:var(--present)">P</em><em style="background:var(--absent-bg,var(--absent-bg));color:var(--absent)">A</em><em style="background:' + m['--purple-pale'] + ';color:' + m['--leave-fg'] + '">L</em></div></button>';
     });
     return h + '</div>';
 }
@@ -286,9 +286,9 @@ async function wzFinish() {
                 return t.toLowerCase();
             }).indexOf(p[1]) < 0;
         });
-        if (lost.length && !confirm(lost.length + ' saved Mass slot' + (lost.length > 1 ? 's' : '') + ' (e.g. ' + lost.slice(0, 4).map(function (k) {
+        if (lost.length && !(await askConfirm(lost.length + ' saved Mass slot' + (lost.length > 1 ? 's' : '') + ' (e.g. ' + lost.slice(0, 4).map(function (k) {
             return k.replace('|', ' ');
-        }).join(', ') + ') are not in the schedule you chose.\n\nTheir assignments and attendance are kept safely and reappear if you add that time back.\n\nContinue?'))
+        }).join(', ') + ') are not in the schedule you chose.\n\nTheir assignments and attendance are kept safely and reappear if you add that time back.\n\nContinue?')))
             return;
         btn.disabled = true;
         var parish = {
