@@ -5,8 +5,8 @@
  * js/early-theme.js can paint the right colours before the database is open.
  */
 
-var APPEARANCE = { theme: 'auto', text: 'normal' };
-var THEME_OPTIONS = [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
+var APPEARANCE = { theme: 'light', text: 'normal' };
+var THEME_OPTIONS = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']];
 var TEXT_OPTIONS = [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']];
 
 function systemPrefersDark() {
@@ -42,7 +42,7 @@ function applyAppearance() {
 
 async function loadAppearance() {
     var saved = await getSetting('appearance', null);
-    if (saved) APPEARANCE = Object.assign({ theme: 'auto', text: 'normal' }, saved);
+    if (saved) APPEARANCE = Object.assign({ theme: 'light', text: 'normal' }, saved);
     applyAppearance();
     if (window.matchMedia) {          /* "Auto" follows the phone live */
         var mq = window.matchMedia('(prefers-color-scheme: dark)');

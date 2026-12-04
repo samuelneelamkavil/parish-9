@@ -9,6 +9,10 @@
     "adjustMarginsForEdgeToEdge": "auto"
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 0 }
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": true,
+      "backgroundColor": "#fdf8ef"
+    }
   }
 }

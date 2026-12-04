@@ -86,7 +86,7 @@ async function renderDashboard() {
 
     renderHero(children, events, await getSetting('parishPhoto', ''));
     renderUpcomingReminders(active, events);
-    scheduleUpcomingNotifications(active, events, false);
+    setTimeout(function () { scheduleUpcomingNotifications(active, events, false); }, 1500);
     document.getElementById('dashTodayMasses').innerHTML = todaysMassesHTML(masses, assignments, children, now);
     document.getElementById('heroTiles').innerHTML =
         heroTile('green', 'users', active.length, 'Active servers', "navTo('children')") +

@@ -328,6 +328,7 @@ async function wzFinish() {
         btn.disabled = false;
         navTo('dashboard');
         toast(first ? 'Setup complete \uD83D\uDE4F' : 'Setup saved', 'success');
+        if (first && typeof openTutorial === 'function') setTimeout(function () { openTutorial(false); }, 450);
     } catch (err) {
         btn.disabled = false;
         wzErr('Could not save: ' + err.message);

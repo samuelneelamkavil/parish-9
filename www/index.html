@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
@@ -4470,16 +4470,20 @@ tr {
 .rem-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gold-pale);color:var(--gold-dark)}
 .rem-pill.today{background:var(--present-bg);color:var(--present)}
 .rem-pill.soon{background:var(--late-bg);color:var(--late)}
-.tut-overlay{position:fixed;inset:0;z-index:9990;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
+.tut-overlay{position:fixed;inset:0;z-index:9990;pointer-events:none;display:none;flex-direction:column;justify-content:flex-end;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.38) 60%,rgba(15,23,42,.62) 100%)}
 .tut-overlay.show{display:flex}
-.tut-card{background:var(--surface);color:var(--t1);border:1px solid var(--border);border-radius:18px;width:100%;max-width:410px;padding:22px 20px 18px;box-shadow:0 20px 50px rgba(0,0,0,.28)}
-.tut-ic{width:54px;height:54px;border-radius:15px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--gold-pale)}
-.tut-title{font-family:var(--serif);font-size:19px;font-weight:700;text-align:center;margin-bottom:8px;color:var(--t1)}
-.tut-body{font-size:var(--fs-2);color:var(--t2);line-height:1.6;text-align:center;min-height:76px;margin-bottom:14px}
-.tut-dots{display:flex;justify-content:center;gap:6px;margin-bottom:16px}
-.tut-dot{width:8px;height:8px;border-radius:999px;background:var(--border);transition:all .2s}
-.tut-dot.on{width:22px;background:var(--gold-mid)}
+.tut-card{pointer-events:auto;background:var(--surface);color:var(--t1);border:1.5px solid var(--gold-mid);border-radius:18px;width:100%;max-width:440px;margin:0 auto;padding:16px 18px 15px;box-shadow:0 18px 44px rgba(0,0,0,.32);animation:tutSlideUp .22s ease-out}
+@keyframes tutSlideUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
+.tut-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tut-step-tag{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-dark);background:var(--gold-pale);padding:3px 9px;border-radius:999px}
+.tut-prog-track{height:4px;border-radius:999px;background:var(--border);overflow:hidden;margin-bottom:12px}
+.tut-prog-fill{height:100%;background:var(--gold-mid);border-radius:999px;transition:width .25s ease}
+.tut-head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.tut-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--gold-pale);flex-shrink:0}
+.tut-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--t1);line-height:1.25}
+.tut-body{font-size:var(--fs-2);color:var(--t2);line-height:1.55;margin-bottom:14px}
 .tut-actions{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.tut-spotlight{position:relative;z-index:9991!important;outline:3px solid var(--gold-mid)!important;outline-offset:4px;border-radius:14px;box-shadow:0 0 0 6px rgba(var(--p-rgb),.22),0 10px 28px rgba(0,0,0,.18)!important;transition:box-shadow .25s ease}
 
 </style>
 <script>
@@ -4999,21 +5003,33 @@ try {
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Privacy &amp; Security</div>
       <div id="privacySecurityInfo" class="text-sm text-muted" style="line-height:1.6">Offline-only storage. Zero trackers, zero ads, zero automatic cloud uploads.</div>
     </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> About Altar Boys</div>
+      <div style="font-size:var(--fs-2);font-weight:700;color:var(--t1);margin-bottom:2px">Altar Boys &middot; v9.0</div>
+      <div class="text-sm text-muted mb-12" style="line-height:1.55">Created by <strong>SAMURAI</strong> (Samuel Neelamkavil).<br>Need help, parish customization, or feedback? Reach out anytime.</div>
+      <div class="data-grid-2">
+        <a class="btn btn-secondary" href="mailto:samuelneelamkavil@gmail.com?subject=Altar%20Boys%20App%20Support" style="text-decoration:none;text-align:center">✉ Email</a>
+        <a class="btn btn-primary" href="https://wa.me/919497801457?text=Hi%20SAMURAI%2C%20I%20am%20using%20the%20Altar%20Boys%20app" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">💬 WhatsApp</a>
+      </div>
+    </div>
   </section>
 </main>
 
-<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="false" aria-labelledby="tutTitle">
   <div class="tut-card">
-    <div class="tut-ic" id="tutIc">⛪</div>
-    <div class="tut-title" id="tutTitle">Welcome</div>
+    <div class="tut-top">
+      <span class="tut-step-tag" id="tutStepTag">Step 1 of 6</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="tutSkipBtn" onclick="closeTutorial()" style="padding:3px 8px;font-size:12px">Skip ✕</button>
+    </div>
+    <div class="tut-prog-track"><div class="tut-prog-fill" id="tutProgFill" style="width:16%"></div></div>
+    <div class="tut-head">
+      <div class="tut-ic" id="tutIc">⛪</div>
+      <div class="tut-title" id="tutTitle">Welcome</div>
+    </div>
     <div class="tut-body" id="tutBody"></div>
-    <div class="tut-dots" id="tutDots"></div>
     <div class="tut-actions">
-      <button type="button" class="btn btn-ghost btn-sm" id="tutSkipBtn" onclick="closeTutorial()">Skip</button>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="btn btn-secondary btn-sm" id="tutBackBtn" onclick="tutStep(-1)">Back</button>
-        <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="tutStep(1)">Next</button>
-      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="tutBackBtn" onclick="tutStep(-1)">← Back</button>
+      <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="tutStep(1)">Next →</button>
     </div>
   </div>
 </div>
@@ -5024,7 +5040,7 @@ try {
   <button class="nav-item" data-view="events" onclick="navTo('events')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>Events</span></button>
   <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
 </nav>
-<div class="credit-strip">✝ By Samuel Neelamkavil</div>
+<div class="credit-strip">✝ Crafted by SAMURAI &middot; Samuel Neelamkavil</div>
 <div class="modal-overlay" id="modalOverlay" role="presentation" onclick="closeModalBackdrop(event)">
   <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -5886,6 +5902,10 @@ class PdfDocument {
         objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
         objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
         this.pages.forEach((p, i) => {
+            if (!p._branded) {
+                p.text('Altar Boys  |  by SAMURAI', this.width - 18, this.height - 9, { size: 7, color: [0.55, 0.58, 0.64], align: 'right' });
+                p._branded = true;
+            }
             objs[5 + 2 * i] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + this.width + ' ' + this.height + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + 2 * i) + ' 0 R >>';
             objs[6 + 2 * i] = '<< /Length ' + p.content.length + ' >>\nstream\n' + p.content + 'endstream';
         });
@@ -6443,8 +6463,8 @@ function applyPalette(id) {
  * js/early-theme.js can paint the right colours before the database is open.
  */
 
-var APPEARANCE = { theme: 'auto', text: 'normal' };
-var THEME_OPTIONS = [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
+var APPEARANCE = { theme: 'light', text: 'normal' };
+var THEME_OPTIONS = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']];
 var TEXT_OPTIONS = [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']];
 
 function systemPrefersDark() {
@@ -6480,7 +6500,7 @@ function applyAppearance() {
 
 async function loadAppearance() {
     var saved = await getSetting('appearance', null);
-    if (saved) APPEARANCE = Object.assign({ theme: 'auto', text: 'normal' }, saved);
+    if (saved) APPEARANCE = Object.assign({ theme: 'light', text: 'normal' }, saved);
     applyAppearance();
     if (window.matchMedia) {          /* "Auto" follows the phone live */
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -7371,7 +7391,7 @@ async function renderDashboard() {
 
     renderHero(children, events, await getSetting('parishPhoto', ''));
     renderUpcomingReminders(active, events);
-    scheduleUpcomingNotifications(active, events, false);
+    setTimeout(function () { scheduleUpcomingNotifications(active, events, false); }, 1500);
     document.getElementById('dashTodayMasses').innerHTML = todaysMassesHTML(masses, assignments, children, now);
     document.getElementById('heroTiles').innerHTML =
         heroTile('green', 'users', active.length, 'Active servers', "navTo('children')") +
@@ -13363,6 +13383,7 @@ async function wzFinish() {
         btn.disabled = false;
         navTo('dashboard');
         toast(first ? 'Setup complete \uD83D\uDE4F' : 'Setup saved', 'success');
+        if (first && typeof openTutorial === 'function') setTimeout(function () { openTutorial(false); }, 450);
     } catch (err) {
         btn.disabled = false;
         wzErr('Could not save: ' + err.message);
@@ -13532,34 +13553,91 @@ async function enableRemindersNow() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   STARTUP TUTORIAL (5-CARD WALKTHROUGH)
+   DYNAMIC INTERACTIVE LIVE SPOTLIGHT ONBOARDING TOUR
    ══════════════════════════════════════════════════════════════════════════ */
 
 const TUTORIAL_SLIDES = [
-    { ic: '⛪', title: 'Welcome to Pavaratty Altar Boys', body: 'Manage altar servers, Mass duties, attendance, leave requests, and year plan events — 100% offline on your phone.' },
-    { ic: '🪪', title: 'Children & Server IDs', body: 'Add children in Children or import from Google Form CSV (use Checkboxes for Masses to auto-assign duties!). Tap Settings → Give every child a Server ID (AB01, AB02…).' },
-    { ic: '📋', title: 'Fast Attendance & Duties', body: 'Mark Mass and Meeting attendance in Register with instant Undo & auto-draft. Generate clean A4 Landscape Weekly & Sunday Duty Roster PDFs from Duties / Reports.' },
-    { ic: '📩', title: 'Online Leave Requests', body: 'Parents submit leave via Google Form. Whenever you are online, open Leave and tap "Check now" to review, verify phone number, and Accept or Reject in one tap.' },
-    { ic: '🔔', title: 'Reminders & Offline Backup', body: 'Upcoming Birthdays & Year Plan events appear 7 days ahead on Home (with offline phone alerts in the APK). Take regular backups in Data → Backup!' }
+    {
+        ic: '⛪',
+        view: 'dashboard',
+        target: '#heroCard',
+        title: 'Home Dashboard & 7-Day Alerts',
+        body: 'See active servers, monthly attendance, today\'s Masses, and upcoming Birthdays & Year Plan events 7 days ahead — all 100% offline.'
+    },
+    {
+        ic: '👦',
+        view: 'children',
+        target: '#view-children .btn-primary',
+        title: 'Create Child Profiles & Server IDs',
+        body: 'Tap "+ Add Child" to create profiles with parent phones and consent, or bulk-import from Google Form / SurveyHeart (even Grid Checkboxes!). Each child gets a Server ID (AB01, AB02…).'
+    },
+    {
+        ic: '📋',
+        view: 'assignment',
+        target: '#assignDayPills',
+        title: 'Assign Mass Duties & Rosters',
+        body: 'Pick any weekday or Sunday and assign altar servers to each Holy Qurbana. Export clean A4 Landscape Weekly & Sunday Duty Roster PDFs anytime.'
+    },
+    {
+        ic: '✅',
+        view: 'attendance',
+        target: '#view-attendance .card',
+        title: 'Fast Attendance Register',
+        body: 'Mark Present, Absent, or Leave in One-Date or Whole-Month grid view with 30-step Undo and automatic draft saving so you never lose work.'
+    },
+    {
+        ic: '📩',
+        view: 'leave',
+        target: '#lrCard',
+        title: 'Leave & Online Form Requests',
+        body: 'Parents submit leave via Google Form. Tap "Check now" whenever you are online to verify their phone number and Accept or Reject in one tap.'
+    },
+    {
+        ic: '⚙️',
+        view: 'settings',
+        target: '#view-settings .card',
+        title: 'Themes, PIN Lock & Offline Backup',
+        body: 'Switch Light/Dark theme, set your Parish Photo, configure Online Leave, enable 5–7 day phone alerts, and replay this interactive tour anytime.'
+    }
 ];
-let _tutIdx = 0;
+let _tutIdx = 0, _tutSpotEl = null;
+
+function clearTutorialSpotlight() {
+    if (_tutSpotEl) {
+        _tutSpotEl.classList.remove('tut-spotlight');
+        _tutSpotEl = null;
+    }
+}
 
 function renderTutorialSlide() {
+    clearTutorialSpotlight();
     const s = TUTORIAL_SLIDES[_tutIdx] || TUTORIAL_SLIDES[0];
+    document.getElementById('tutStepTag').textContent = 'Step ' + (_tutIdx + 1) + ' of ' + TUTORIAL_SLIDES.length;
+    document.getElementById('tutProgFill').style.width = Math.round(((_tutIdx + 1) / TUTORIAL_SLIDES.length) * 100) + '%';
     document.getElementById('tutIc').textContent = s.ic;
     document.getElementById('tutTitle').textContent = s.title;
     document.getElementById('tutBody').textContent = s.body;
-    document.getElementById('tutDots').innerHTML = TUTORIAL_SLIDES.map((_, i) =>
-        '<span class="tut-dot' + (i === _tutIdx ? ' on' : '') + '"></span>').join('');
-    document.getElementById('tutBackBtn').style.display = _tutIdx === 0 ? 'none' : '';
-    document.getElementById('tutNextBtn').textContent = _tutIdx === TUTORIAL_SLIDES.length - 1 ? 'Get Started' : 'Next';
+    document.getElementById('tutBackBtn').style.visibility = _tutIdx === 0 ? 'hidden' : 'visible';
+    document.getElementById('tutNextBtn').textContent = _tutIdx === TUTORIAL_SLIDES.length - 1 ? 'Start Using App ✓' : 'Next →';
+
+    if (s.view && typeof navTo === 'function') {
+        navTo(s.view);
+    }
+    setTimeout(function () {
+        const el = s.target ? document.querySelector(s.target) : null;
+        if (el) {
+            _tutSpotEl = el;
+            el.classList.add('tut-spotlight');
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+    }, 120);
 }
 
 function openTutorial(force) {
     if (!force && localStorage.getItem('ab_tutorial_seen_v1')) return;
     _tutIdx = 0;
-    renderTutorialSlide();
     document.getElementById('tutOverlay').classList.add('show');
+    renderTutorialSlide();
 }
 
 function tutStep(dir) {
@@ -13569,9 +13647,13 @@ function tutStep(dir) {
 }
 
 function closeTutorial() {
+    clearTutorialSpotlight();
     localStorage.setItem('ab_tutorial_seen_v1', '1');
     const el = document.getElementById('tutOverlay');
     if (el) el.classList.remove('show');
+    if (typeof navTo === 'function' && currentView !== 'dashboard') {
+        navTo('dashboard');
+    }
 }
 
 /** Android hardware Back: close the top-most layer -> go Home -> leave the app. */

@@ -25,8 +25,7 @@ const origBytes = Buffer.byteLength(original, 'utf8');
 
 const obfOptions = {
     compact: true,
-    controlFlowFlattening: true,
-    controlFlowFlatteningThreshold: 0.4,
+    controlFlowFlattening: false,
     deadCodeInjection: false,
     debugProtection: false,
     disableConsoleOutput: true,
@@ -36,20 +35,18 @@ const obfOptions = {
     renameGlobals: false,
     selfDefending: false,
     simplify: true,
-    splitStrings: true,
-    splitStringsChunkLength: 10,
+    splitStrings: false,
     stringArray: true,
     stringArrayCallsTransform: true,
     stringArrayCallsTransformThreshold: 0.75,
-    stringArrayEncoding: ['rc4'],
+    stringArrayEncoding: ['base64'],
     stringArrayIndexShift: true,
     stringArrayRotate: true,
     stringArrayShuffle: true,
-    stringArrayWrappersCount: 2,
-    stringArrayWrappersChainedCalls: true,
-    stringArrayWrappersParametersMaxCount: 4,
-    stringArrayWrappersType: 'function',
-    stringArrayThreshold: 0.85,
+    stringArrayWrappersCount: 1,
+    stringArrayWrappersChainedCalls: false,
+    stringArrayWrappersType: 'variable',
+    stringArrayThreshold: 0.75,
     unicodeEscapeSequence: false
 };
 

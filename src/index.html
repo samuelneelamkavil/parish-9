@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
@@ -530,21 +530,33 @@ try {
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Privacy &amp; Security</div>
       <div id="privacySecurityInfo" class="text-sm text-muted" style="line-height:1.6">Offline-only storage. Zero trackers, zero ads, zero automatic cloud uploads.</div>
     </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> About Altar Boys</div>
+      <div style="font-size:var(--fs-2);font-weight:700;color:var(--t1);margin-bottom:2px">Altar Boys &middot; v9.0</div>
+      <div class="text-sm text-muted mb-12" style="line-height:1.55">Created by <strong>SAMURAI</strong> (Samuel Neelamkavil).<br>Need help, parish customization, or feedback? Reach out anytime.</div>
+      <div class="data-grid-2">
+        <a class="btn btn-secondary" href="mailto:samuelneelamkavil@gmail.com?subject=Altar%20Boys%20App%20Support" style="text-decoration:none;text-align:center">✉ Email</a>
+        <a class="btn btn-primary" href="https://wa.me/919497801457?text=Hi%20SAMURAI%2C%20I%20am%20using%20the%20Altar%20Boys%20app" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">💬 WhatsApp</a>
+      </div>
+    </div>
   </section>
 </main>
 
-<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+<div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="false" aria-labelledby="tutTitle">
   <div class="tut-card">
-    <div class="tut-ic" id="tutIc">⛪</div>
-    <div class="tut-title" id="tutTitle">Welcome</div>
+    <div class="tut-top">
+      <span class="tut-step-tag" id="tutStepTag">Step 1 of 6</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="tutSkipBtn" onclick="closeTutorial()" style="padding:3px 8px;font-size:12px">Skip ✕</button>
+    </div>
+    <div class="tut-prog-track"><div class="tut-prog-fill" id="tutProgFill" style="width:16%"></div></div>
+    <div class="tut-head">
+      <div class="tut-ic" id="tutIc">⛪</div>
+      <div class="tut-title" id="tutTitle">Welcome</div>
+    </div>
     <div class="tut-body" id="tutBody"></div>
-    <div class="tut-dots" id="tutDots"></div>
     <div class="tut-actions">
-      <button type="button" class="btn btn-ghost btn-sm" id="tutSkipBtn" onclick="closeTutorial()">Skip</button>
-      <div style="display:flex;gap:8px">
-        <button type="button" class="btn btn-secondary btn-sm" id="tutBackBtn" onclick="tutStep(-1)">Back</button>
-        <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="tutStep(1)">Next</button>
-      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="tutBackBtn" onclick="tutStep(-1)">← Back</button>
+      <button type="button" class="btn btn-primary btn-sm" id="tutNextBtn" onclick="tutStep(1)">Next →</button>
     </div>
   </div>
 </div>
@@ -555,7 +567,7 @@ try {
   <button class="nav-item" data-view="events" onclick="navTo('events')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>Events</span></button>
   <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
 </nav>
-<div class="credit-strip">✝ By Samuel Neelamkavil</div>
+<div class="credit-strip">✝ Crafted by SAMURAI &middot; Samuel Neelamkavil</div>
 <div class="modal-overlay" id="modalOverlay" role="presentation" onclick="closeModalBackdrop(event)">
   <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
     <div class="modal-header">

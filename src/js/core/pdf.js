@@ -131,6 +131,10 @@ class PdfDocument {
         objs[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
         objs[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
         this.pages.forEach((p, i) => {
+            if (!p._branded) {
+                p.text('Altar Boys  |  by SAMURAI', this.width - 18, this.height - 9, { size: 7, color: [0.55, 0.58, 0.64], align: 'right' });
+                p._branded = true;
+            }
             objs[5 + 2 * i] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + this.width + ' ' + this.height + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (6 + 2 * i) + ' 0 R >>';
             objs[6 + 2 * i] = '<< /Length ' + p.content.length + ' >>\nstream\n' + p.content + 'endstream';
         });

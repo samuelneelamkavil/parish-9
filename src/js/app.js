@@ -161,34 +161,91 @@ async function enableRemindersNow() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   STARTUP TUTORIAL (5-CARD WALKTHROUGH)
+   DYNAMIC INTERACTIVE LIVE SPOTLIGHT ONBOARDING TOUR
    ══════════════════════════════════════════════════════════════════════════ */
 
 const TUTORIAL_SLIDES = [
-    { ic: '⛪', title: 'Welcome to Pavaratty Altar Boys', body: 'Manage altar servers, Mass duties, attendance, leave requests, and year plan events — 100% offline on your phone.' },
-    { ic: '🪪', title: 'Children & Server IDs', body: 'Add children in Children or import from Google Form CSV (use Checkboxes for Masses to auto-assign duties!). Tap Settings → Give every child a Server ID (AB01, AB02…).' },
-    { ic: '📋', title: 'Fast Attendance & Duties', body: 'Mark Mass and Meeting attendance in Register with instant Undo & auto-draft. Generate clean A4 Landscape Weekly & Sunday Duty Roster PDFs from Duties / Reports.' },
-    { ic: '📩', title: 'Online Leave Requests', body: 'Parents submit leave via Google Form. Whenever you are online, open Leave and tap "Check now" to review, verify phone number, and Accept or Reject in one tap.' },
-    { ic: '🔔', title: 'Reminders & Offline Backup', body: 'Upcoming Birthdays & Year Plan events appear 7 days ahead on Home (with offline phone alerts in the APK). Take regular backups in Data → Backup!' }
+    {
+        ic: '⛪',
+        view: 'dashboard',
+        target: '#heroCard',
+        title: 'Home Dashboard & 7-Day Alerts',
+        body: 'See active servers, monthly attendance, today\'s Masses, and upcoming Birthdays & Year Plan events 7 days ahead — all 100% offline.'
+    },
+    {
+        ic: '👦',
+        view: 'children',
+        target: '#view-children .btn-primary',
+        title: 'Create Child Profiles & Server IDs',
+        body: 'Tap "+ Add Child" to create profiles with parent phones and consent, or bulk-import from Google Form / SurveyHeart (even Grid Checkboxes!). Each child gets a Server ID (AB01, AB02…).'
+    },
+    {
+        ic: '📋',
+        view: 'assignment',
+        target: '#assignDayPills',
+        title: 'Assign Mass Duties & Rosters',
+        body: 'Pick any weekday or Sunday and assign altar servers to each Holy Qurbana. Export clean A4 Landscape Weekly & Sunday Duty Roster PDFs anytime.'
+    },
+    {
+        ic: '✅',
+        view: 'attendance',
+        target: '#view-attendance .card',
+        title: 'Fast Attendance Register',
+        body: 'Mark Present, Absent, or Leave in One-Date or Whole-Month grid view with 30-step Undo and automatic draft saving so you never lose work.'
+    },
+    {
+        ic: '📩',
+        view: 'leave',
+        target: '#lrCard',
+        title: 'Leave & Online Form Requests',
+        body: 'Parents submit leave via Google Form. Tap "Check now" whenever you are online to verify their phone number and Accept or Reject in one tap.'
+    },
+    {
+        ic: '⚙️',
+        view: 'settings',
+        target: '#view-settings .card',
+        title: 'Themes, PIN Lock & Offline Backup',
+        body: 'Switch Light/Dark theme, set your Parish Photo, configure Online Leave, enable 5–7 day phone alerts, and replay this interactive tour anytime.'
+    }
 ];
-let _tutIdx = 0;
+let _tutIdx = 0, _tutSpotEl = null;
+
+function clearTutorialSpotlight() {
+    if (_tutSpotEl) {
+        _tutSpotEl.classList.remove('tut-spotlight');
+        _tutSpotEl = null;
+    }
+}
 
 function renderTutorialSlide() {
+    clearTutorialSpotlight();
     const s = TUTORIAL_SLIDES[_tutIdx] || TUTORIAL_SLIDES[0];
+    document.getElementById('tutStepTag').textContent = 'Step ' + (_tutIdx + 1) + ' of ' + TUTORIAL_SLIDES.length;
+    document.getElementById('tutProgFill').style.width = Math.round(((_tutIdx + 1) / TUTORIAL_SLIDES.length) * 100) + '%';
     document.getElementById('tutIc').textContent = s.ic;
     document.getElementById('tutTitle').textContent = s.title;
     document.getElementById('tutBody').textContent = s.body;
-    document.getElementById('tutDots').innerHTML = TUTORIAL_SLIDES.map((_, i) =>
-        '<span class="tut-dot' + (i === _tutIdx ? ' on' : '') + '"></span>').join('');
-    document.getElementById('tutBackBtn').style.display = _tutIdx === 0 ? 'none' : '';
-    document.getElementById('tutNextBtn').textContent = _tutIdx === TUTORIAL_SLIDES.length - 1 ? 'Get Started' : 'Next';
+    document.getElementById('tutBackBtn').style.visibility = _tutIdx === 0 ? 'hidden' : 'visible';
+    document.getElementById('tutNextBtn').textContent = _tutIdx === TUTORIAL_SLIDES.length - 1 ? 'Start Using App ✓' : 'Next →';
+
+    if (s.view && typeof navTo === 'function') {
+        navTo(s.view);
+    }
+    setTimeout(function () {
+        const el = s.target ? document.querySelector(s.target) : null;
+        if (el) {
+            _tutSpotEl = el;
+            el.classList.add('tut-spotlight');
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+    }, 120);
 }
 
 function openTutorial(force) {
     if (!force && localStorage.getItem('ab_tutorial_seen_v1')) return;
     _tutIdx = 0;
-    renderTutorialSlide();
     document.getElementById('tutOverlay').classList.add('show');
+    renderTutorialSlide();
 }
 
 function tutStep(dir) {
@@ -198,9 +255,13 @@ function tutStep(dir) {
 }
 
 function closeTutorial() {
+    clearTutorialSpotlight();
     localStorage.setItem('ab_tutorial_seen_v1', '1');
     const el = document.getElementById('tutOverlay');
     if (el) el.classList.remove('show');
+    if (typeof navTo === 'function' && currentView !== 'dashboard') {
+        navTo('dashboard');
+    }
 }
 
 /** Android hardware Back: close the top-most layer -> go Home -> leave the app. */
