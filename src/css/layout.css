@@ -135,19 +135,17 @@
 
 .bottom-nav {
   position: fixed;
-  bottom: calc(var(--credit-h) + env(safe-area-inset-bottom, 0px));
+  bottom: 0;
   left: 0;
   right: 0;
   z-index: 200;
-  height: var(--nh);
-  background: var(--surface-glass);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  height: calc(var(--nh) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
   border-top: 1px solid var(--border);
   display: flex;
   align-items: stretch;
-  box-shadow: 0 -8px 24px -8px rgba(15,23,42,.08);
-  padding: 0 2px;
+  box-shadow: 0 -4px 16px -6px rgba(15,23,42,.08);
+  padding: 0 2px env(safe-area-inset-bottom, 0px);
 }
 
 .nav-item {

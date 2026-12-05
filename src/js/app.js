@@ -118,6 +118,16 @@ async function scheduleUpcomingNotifications(children, events, interactive) {
                 return;
             }
         }
+        if (LocalNotif.createChannel) {
+            await LocalNotif.createChannel({
+                id: 'altar_boys_reminders',
+                name: 'Birthdays & Year Plan',
+                description: '5–7 day advance reminders for birthdays and parish events',
+                importance: 4,
+                visibility: 1,
+                vibration: true
+            });
+        }
         const pending = await LocalNotif.getPending();
         if (pending && pending.notifications && pending.notifications.length) {
             await LocalNotif.cancel({ notifications: pending.notifications.map(n => ({ id: n.id })) });
@@ -129,24 +139,36 @@ async function scheduleUpcomingNotifications(children, events, interactive) {
         let nid = 1001;
         upcoming.forEach(it => {
             leadDays.forEach(lead => {
-                if (toSchedule.length >= 48) return;
+                if (toSchedule.length >= 46) return;
                 const fire = new Date(it.date.getTime() - lead * 86400000);
                 fire.setHours(8, 0, 0, 0);
                 if (fire.getTime() <= now + 60000) return;
                 const whenTxt = lead === 0 ? 'Today!' : (lead === 1 ? 'Tomorrow' : 'In ' + lead + ' days');
                 toSchedule.push({
                     id: nid++,
+                    channelId: 'altar_boys_reminders',
                     title: (it.kind === 'birthday' ? '🎂 ' : '📅 ') + it.title,
                     body: whenTxt + ' — ' + it.sub,
-                    schedule: { at: fire, allowWhileIdle: true }
+                    schedule: { at: fire }
                 });
             });
         });
+        if (interactive) {
+            toSchedule.push({
+                id: 9999,
+                channelId: 'altar_boys_reminders',
+                title: '🔔 Altar Boys Alerts Active!',
+                body: toSchedule.length
+                    ? (toSchedule.length + ' upcoming Birthday / Year Plan reminders scheduled (5–7 days ahead).')
+                    : 'Notifications are working! Add child birthdays or Year Plan events to get 5–7 day reminders.',
+                schedule: { at: new Date(Date.now() + 3000) }
+            });
+        }
         if (toSchedule.length) {
             await LocalNotif.schedule({ notifications: toSchedule });
         }
         if (interactive) {
-            toast(toSchedule.length ? toSchedule.length + ' offline alerts scheduled (5–7 days ahead)!' : 'Notifications enabled! No events in the next 45 days yet.', 'success');
+            toast('Test alert arriving in 3 seconds! (' + Math.max(0, toSchedule.length - 1) + ' reminders scheduled)', 'success');
         }
     } catch (e) {
         if (interactive) toast('Could not schedule alerts: ' + e.message, 'warning');
