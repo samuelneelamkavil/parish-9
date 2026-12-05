@@ -62,7 +62,9 @@ function toggleReportExports(forceOpen) {
     panel.style.display = willOpen ? 'block' : 'none';
     if (btn) {
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        btn.textContent = willOpen ? '✕ Close PDFs' : '📄 PDFs & Share ▾';
+        btn.innerHTML = willOpen
+            ? '✕ Close PDFs'
+            : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> PDFs &amp; Share ▾';
     }
 }
 
@@ -313,10 +315,10 @@ async function generateWeeklyReport() {
     if (parishEl) {
         parishEl.innerHTML =
             '<div class="data-grid-2 mb-8">' +
-            '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass</button>' +
-            '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg> Mass</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg> Meeting</button>' +
             '</div>' +
-            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Summary (PDF)</button>';
+            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Priest Summary (PDF)</button>';
     }
 
     let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
@@ -334,10 +336,10 @@ async function generateReport() {
     if (parishEl) {
         parishEl.innerHTML =
             '<div class="data-grid-2 mb-8">' +
-            '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass</button>' +
-            '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg> Mass</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg> Meeting</button>' +
             '</div>' +
-            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Summary (PDF)</button>';
+            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Priest Summary (PDF)</button>';
     }
 
     let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);

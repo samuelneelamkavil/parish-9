@@ -46,7 +46,7 @@ try {
   <button class="hdr-gear" onclick="openGearMenu()" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg></button>
 </header>
 <div class="backup-banner" id="backupBanner" onclick="openDataTab('backup')">
-  <span>⚠️</span><span>Backup overdue — Tap to back up now</span>
+  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px"><use href="#i-alert"/></svg><span>Backup overdue — Tap to back up now</span>
   <button type="button" class="bk-dismiss" onclick="dismissBackupBanner(event)" aria-label="Dismiss">✕</button>
 </div>
 <div class="toast-container" id="toastContainer"></div>
@@ -94,7 +94,7 @@ try {
     <div class="card" id="dashRemindersCard" style="display:none">
       <div class="flex-between mb-8">
         <div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Upcoming (Next 7 Days)</div>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="enableRemindersNow()" id="dashRemBtn" style="font-size:11px;padding:4px 8px">🔔 Alerts</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="enableRemindersNow()" id="dashRemBtn" style="font-size:11px;padding:4px 10px">Alerts</button>
       </div>
       <div id="dashReminders"></div>
     </div>
@@ -195,21 +195,21 @@ try {
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Year plan tools</div>
       <div class="tool-grid">
-        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()">🔁 Repeating</button>
-        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')">📥 Import CSV</button>
-        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())">📄 Year Plan PDF</button>
-        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()">📤 Export CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> Repeating</button>
+        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg> Import CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Year Plan PDF</button>
+        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg> Export CSV</button>
       </div>
     </div>
   </section>
     <section class="view" id="view-assignment">
     <div class="flex-between mb-10">
       <div class="section-title" style="margin:0"><span class="sec-icon sec-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Mass Assignment</div>
-      <button type="button" class="btn btn-sm btn-secondary" onclick="openAssignRulesModal()" style="min-height:34px;padding:4px 10px">⚙ Rules</button>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="openAssignRulesModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg> Rules</button>
     </div>
     <div class="data-grid-2" style="margin-bottom:14px">
-      <button type="button" class="btn btn-sm btn-primary" onclick="runSmartAssign('fill')">✨ Smart Auto-Assign</button>
-      <button type="button" class="btn btn-sm btn-secondary" onclick="runSmartAssign('rotate')">🔄 Rotate Duties</button>
+      <button type="button" class="btn btn-sm btn-primary" onclick="runSmartAssign('fill')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg> Smart Auto-Assign</button>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="runSmartAssign('rotate')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> Rotate Duties</button>
     </div>
     <div class="form-group">
       <label class="form-label">Select Weekday</label>
@@ -247,7 +247,7 @@ try {
         <label class="form-label">③ Select Mass</label>
         <div class="selector-group selector-grid-3" id="attTimePills"></div>
       </div>
-      <button class="btn btn-primary btn-block mt-8" id="attOpenBtn" onclick="loadMassAttendance()">📖 Open Register</button>
+      <button class="btn btn-primary btn-block mt-8" id="attOpenBtn" onclick="loadMassAttendance()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg> Open Register</button>
     </div>
     <div id="massAttContent" class="mt-16"></div>
     <div class="att-undo-bar" id="attUndoBar" role="status" aria-live="polite">
@@ -259,24 +259,24 @@ try {
     <section class="view" id="view-reports">
     <div class="flex-between rep-gap">
       <div class="section-title" style="margin:0"><span class="sec-icon sec-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</div>
-      <button type="button" class="btn btn-ghost btn-sm" id="repExportsToggleBtn" onclick="toggleReportExports()" aria-expanded="false">📄 PDFs &amp; Share ▾</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="repExportsToggleBtn" onclick="toggleReportExports()" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> PDFs &amp; Share ▾</button>
     </div>
 
     <div class="rep-exports-panel rep-gap" id="reportExportsPanel" style="display:none">
       <div id="reportWeeklyActions" style="display:none">
         <div class="rep-exp-lbl">Duty Roster Form</div>
-        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="generateWeeklyRoster()">📄 Duty Roster PDF</button>
+        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="generateWeeklyRoster()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Duty Roster PDF</button>
       </div>
       <div id="reportMonthlyActions">
         <div class="rep-exp-lbl">Duty Roster Form</div>
         <div id="rosterMassOptions" class="mb-12">
           <div style="display:flex;flex-direction:column;gap:8px">
             <button type="button" class="rep-exp-row" onclick="rosChooseMonSat()">
-              <span>📅 Monday to Saturday</span><span class="rep-exp-hint">Select Mass ▾</span>
+              <span class="flex gap-8" style="align-items:center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg> Monday to Saturday</span><span class="rep-exp-hint">Select Mass ▾</span>
             </button>
             <div id="rosterMonSatMasses" style="display:none"></div>
             <button type="button" class="rep-exp-row rep-exp-sun" onclick="generateSundayRoster()">
-              <span>⭐ Sunday (All Masses)</span><span class="rep-exp-badge">1 Page PDF</span>
+              <span class="flex gap-8" style="align-items:center"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg> Sunday (All Masses)</span><span class="rep-exp-badge">1 Page PDF</span>
             </button>
           </div>
         </div>
@@ -320,10 +320,10 @@ try {
     <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg></span> Data Centre</div>
 
     <div class="tabs" id="dataTabs">
-      <button type="button" class="tab-btn active" onclick="switchDataTab('import')">📥 Import</button>
-      <button type="button" class="tab-btn" onclick="switchDataTab('export')">📤 Export</button>
-      <button type="button" class="tab-btn" onclick="switchDataTab('blog')">📰 Blog</button>
-      <button type="button" class="tab-btn" onclick="switchDataTab('backup')">💾 Backup</button>
+      <button type="button" class="tab-btn active" onclick="switchDataTab('import')">Import</button>
+      <button type="button" class="tab-btn" onclick="switchDataTab('export')">Export</button>
+      <button type="button" class="tab-btn" onclick="switchDataTab('blog')">Blog</button>
+      <button type="button" class="tab-btn" onclick="switchDataTab('backup')">Backup</button>
     </div>
 
     <!-- ══ TAB: IMPORT ══ -->
@@ -333,8 +333,8 @@ try {
         <p class="data-card-sub">Preview every row, auto-match columns, assign Masses automatically, and undo the last import anytime.</p>
         <button type="button" class="btn btn-primary btn-block mb-8" onclick="openImportHub()">Open Smart Import Centre</button>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">⬇️ Children CSV</button>
-          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">⬇️ Year Plan CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">Children CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">Year Plan CSV</button>
         </div>
         <details class="data-guide">
           <summary>SurveyHeart &amp; Google Forms Guide</summary>
@@ -350,8 +350,8 @@ try {
         <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Attendance CSV Sync (Phone to Phone)</div>
         <p class="data-card-sub">Import the exact Attendance CSV exported from another device — updates the register immediately with zero editing.</p>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-primary" onclick="document.getElementById('fAttCSV').click()">📂 Import CSV</button>
-          <button type="button" class="btn btn-secondary" onclick="dlAttendanceTemplate()">⬇️ Template</button>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('fAttCSV').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg> Import CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="dlAttendanceTemplate()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Template</button>
         </div>
         <input type="file" id="fAttCSV" accept=".csv" style="display:none" onchange="importAttendanceCSV(event)">
         <div id="attImportResult" class="mt-8"></div>
@@ -400,10 +400,10 @@ try {
         <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-box"/></svg></span> Complete Parish Data (CSV)</div>
         <p class="data-card-sub">Export every core dataset cleanly for spreadsheets or future online migration.</p>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-secondary" onclick="exportChildrenCSV()">👥 Children CSV</button>
-          <button type="button" class="btn btn-secondary" onclick="exportAssignmentsCSV()">⛪ Duties CSV</button>
-          <button type="button" class="btn btn-secondary" onclick="exportEventsCSV()">📅 Year Plan CSV</button>
-          <button type="button" class="btn btn-secondary" onclick="exportAttendanceCSV()">✅ All Attendance</button>
+          <button type="button" class="btn btn-secondary" onclick="exportChildrenCSV()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> Children CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAssignmentsCSV()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg> Duties CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportEventsCSV()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg> Year Plan CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="exportAttendanceCSV()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg> All Attendance</button>
         </div>
       </div>
     </div>
@@ -418,17 +418,17 @@ try {
           <div class="form-group" style="margin:0"><label class="form-label">Year</label><select class="form-select" id="blogYear"></select></div>
         </div>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-secondary" onclick="generateBlogPost('download')">⬇️ Download HTML</button>
-          <button type="button" class="btn btn-primary" onclick="generateBlogPost('blogger')">📋 Copy for Blogger</button>
+          <button type="button" class="btn btn-secondary" onclick="generateBlogPost('download')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Download HTML</button>
+          <button type="button" class="btn btn-primary" onclick="generateBlogPost('blogger')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg> Copy for Blogger</button>
         </div>
         <div id="blogStatus" class="mt-8"></div>
         <div id="bloggerGuide" style="display:none" class="data-guide">
-          <div style="font-weight:700;color:var(--late-mid);margin-bottom:6px">📋 How to paste into Blogger</div>
+          <div style="font-weight:700;color:var(--late-mid);margin-bottom:6px">How to paste into Blogger</div>
           <div class="text-sm" style="line-height:1.7">
             1. Open <b>blogger.com</b> → New Post<br>
             2. Switch editor to <b>HTML view</b><br>
             3. Select All → Delete → <b>Paste</b><br>
-            4. Add your title → <b>Publish ✅</b>
+            4. Add your title → <b>Publish</b>
           </div>
         </div>
       </div>
@@ -446,10 +446,10 @@ try {
       <div class="card">
         <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg></span> Full Backup &amp; Device Sync (JSON)</div>
         <p class="data-card-sub">Transfers all children, duties, attendance, events, schedules, and settings losslessly between devices.</p>
-        <button type="button" class="btn btn-primary btn-block mb-8" onclick="downloadBackup()">⬇️ Download Full Backup (JSON)</button>
+        <button type="button" class="btn btn-primary btn-block mb-8" onclick="downloadBackup()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-archive"/></svg> Download Full Backup (JSON)</button>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('fRestore').click()">⬆️ Restore Backup</button>
-          <button type="button" class="btn btn-secondary" onclick="document.getElementById('fMerge').click()">🔄 Smart Merge</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('fRestore').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"/></svg> Restore Backup</button>
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('fMerge').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-refresh"/></svg> Smart Merge</button>
         </div>
         <input type="file" id="fRestore" accept=".json" style="display:none" onchange="handleRestore(event)">
         <input type="file" id="fMerge" accept=".json" style="display:none" onchange="handleMerge(event)">
@@ -463,7 +463,7 @@ try {
       <div class="card">
         <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></span> Compliance &amp; Data Retention</div>
         <p class="data-card-sub">Track guardian consent forms for Play Store &amp; parish compliance, or prune old logs safely.</p>
-        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="openConsentReport()">📋 Guardian Consent Records Report</button>
+        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="openConsentReport()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg> Guardian Consent Records Report</button>
         <div class="form-group mb-8">
           <label class="form-label" for="retentionPolicy">Data Retention Policy</label>
           <select class="form-select" id="retentionPolicy">
@@ -473,12 +473,12 @@ try {
             <option value="archive-old-att">Prune attendance records older than 3 years</option>
           </select>
         </div>
-        <button type="button" class="btn btn-ghost btn-block" onclick="runRetentionCleanup()">🧹 Run Retention Cleanup</button>
+        <button type="button" class="btn btn-ghost btn-block" onclick="runRetentionCleanup()">Run Retention Cleanup</button>
       </div>
 
       <div class="card">
         <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></span> Danger Zone</div>
-        <button type="button" class="btn btn-danger btn-block" onclick="clearAllData()">🗑️ Clear All Data</button>
+        <button type="button" class="btn btn-danger btn-block" onclick="clearAllData()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg> Clear All Data</button>
       </div>
     </div>
   </section>
@@ -513,11 +513,11 @@ try {
         <div class="form-group" style="margin:0"><label class="form-label">Month</label><select class="form-select" id="lvMonth"></select></div>
         <div class="form-group" style="margin:0"><label class="form-label">Year</label><select class="form-select" id="lvYear"></select></div>
       </div>
-      <button type="button" class="btn btn-primary" id="lvBtnLoad" onclick="lvLoadMasses()">📋 Load Mass Dates</button>
+      <button type="button" class="btn btn-primary" id="lvBtnLoad" onclick="lvLoadMasses()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg> Load Mass Dates</button>
     </div>
     <div class="card" id="lvCardSlots" style="display:none">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Step 3 — Tick Masses to Miss</div>
-      <div id="lvNoAssign" class="result-box result-warn" style="display:none">⚠️ No mass assignments found. Go to ⛪ Duties first.</div>
+      <div id="lvNoAssign" class="result-box result-warn" style="display:none">No mass assignments found. Go to Duties first.</div>
       <div class="lv-summary" id="lvSummary" style="display:none">
         <div class="lv-chip lv-chip-leave"><div class="lv-chip-val" id="lvCntLv">0</div><div class="lv-chip-lbl">Leave</div></div>
         <div class="lv-chip lv-chip-present"><div class="lv-chip-val" id="lvCntPr">0</div><div class="lv-chip-lbl">Present</div></div>
@@ -525,11 +525,11 @@ try {
         <div class="lv-chip lv-chip-total"><div class="lv-chip-val" id="lvCntTo">0</div><div class="lv-chip-lbl">Total</div></div>
       </div>
       <div class="bulk-bar" id="lvBulkBar" style="display:none">
-        <button type="button" class="bulk-btn all-leave" onclick="lvBulkLeave(true)">🏖️ All Leave</button>
-        <button type="button" class="bulk-btn clear-all" onclick="lvBulkLeave(false)">✖ Clear Leave</button>
+        <button type="button" class="bulk-btn all-leave" onclick="lvBulkLeave(true)">All Leave</button>
+        <button type="button" class="bulk-btn clear-all" onclick="lvBulkLeave(false)">Clear Leave</button>
       </div>
       <div id="lvSlotList"></div>
-      <button type="button" class="btn btn-primary mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none">💾 Save Leave Records</button>
+      <button type="button" class="btn btn-primary mt-8" id="lvSaveBtn" onclick="lvSaveLeave()" style="display:none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg> Save Leave Records</button>
       <div id="lvResult"></div>
     </div>
   </section>
