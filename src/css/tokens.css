@@ -34,23 +34,23 @@
   --sp-6: 32px;
 
   /* ── Shape ──────────────────────────────────────────────── */
-  --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 28px;
-  --r-card: 20px;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-card: 14px;
   --r-pill: 100px;
 
   /* ── Touch targets ──────────────────────────────────────── */
-  --target: 44px;       /* minimum for any tappable control */
-  --target-lg: 48px;    /* primary buttons and inputs */
+  --target: 38px;       /* sleek thumb-friendly minimum */
+  --target-lg: 42px;    /* primary buttons and inputs */
 
   /* ── Layout ─────────────────────────────────────────────── */
   --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
-  --hh: calc(62px + var(--sat));   /* header height */
-  --nh: 68px;                      /* bottom navigation height */
-  --credit-h: 20px;                /* author line under the bottom navigation */
+  --hh: calc(52px + var(--sat));   /* slim header height */
+  --nh: 56px;                      /* slim bottom navigation height */
+  --credit-h: 0px;                 /* compact scrollable footer inside main; never overlaps Android nav bar */
 
   /* ── Motion ─────────────────────────────────────────────── */
   --ease: cubic-bezier(.4, 0, .2, 1);

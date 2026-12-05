@@ -59,23 +59,23 @@
   --sp-6: 32px;
 
   /* ── Shape ──────────────────────────────────────────────── */
-  --r-xs: 8px;
-  --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 22px;
-  --r-xl: 28px;
-  --r-card: 20px;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-card: 14px;
   --r-pill: 100px;
 
   /* ── Touch targets ──────────────────────────────────────── */
-  --target: 44px;       /* minimum for any tappable control */
-  --target-lg: 48px;    /* primary buttons and inputs */
+  --target: 38px;       /* sleek thumb-friendly minimum */
+  --target-lg: 42px;    /* primary buttons and inputs */
 
   /* ── Layout ─────────────────────────────────────────────── */
   --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
-  --hh: calc(62px + var(--sat));   /* header height */
-  --nh: 68px;                      /* bottom navigation height */
-  --credit-h: 20px;                /* author line under the bottom navigation */
+  --hh: calc(52px + var(--sat));   /* slim header height */
+  --nh: 56px;                      /* slim bottom navigation height */
+  --credit-h: 0px;                 /* compact scrollable footer inside main; never overlaps Android nav bar */
 
   /* ── Motion ─────────────────────────────────────────────── */
   --ease: cubic-bezier(.4, 0, .2, 1);
@@ -242,9 +242,10 @@
 }
 
 html {
-  font-size: 15px;      /* "Normal" text size; see html[data-text] below */
+  font-size: 14px;      /* "Normal" mobile-first size; see html[data-text] below */
   -webkit-tap-highlight-color: transparent;
   scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
   font-feature-settings: 'kern','liga','calt';
 }
 
@@ -255,9 +256,9 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
+  overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(ellipse 80% 50% at 0% 0%,rgba(var(--p-rgb),.08) 0%,transparent 60%), radial-gradient(ellipse 60% 60% at 100% 100%,rgba(var(--s-rgb),.07) 0%,transparent 60%), radial-gradient(ellipse 50% 40% at 50% 100%,rgba(14,165,233,.05) 0%,transparent 60%);
-  background-attachment: fixed;
+  background-image: radial-gradient(ellipse 80% 50% at 0% 0%,rgba(var(--p-rgb),.06) 0%,transparent 60%), radial-gradient(ellipse 60% 60% at 100% 100%,rgba(var(--s-rgb),.05) 0%,transparent 60%);
   font-weight: 400;
   letter-spacing: -.005em;
 }
@@ -272,8 +273,10 @@ body {
   border-radius: 4px;
 }
 
-/* Text-size setting (Settings > Appearance): every size in the app is rem-based, so the whole UI scales. */
-html[data-text="large"] { font-size: 17px; }
+/* Text-size setting (Settings > Appearance): Light (compact), Normal, Large */
+html[data-text="light"] { font-size: 13px; }
+html[data-text="normal"] { font-size: 14px; }
+html[data-text="large"] { font-size: 16px; }
 html[data-text="xlarge"] { font-size: 19px; }
 
 /**
@@ -487,25 +490,30 @@ html[data-text="xlarge"] { font-size: 19px; }
 
 .section-title {
   font-family: var(--serif);
-  font-size: var(--fs-6);
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--t1);
-  margin-bottom: var(--sp-4);
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   letter-spacing: -.01em;
 }
 
 .sec-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-4);
+  font-size: var(--fs-3);
   flex-shrink: 0;
+}
+
+.app-header, .bottom-nav, .tab-btn, .segmented, .hero-tile, .action-btn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .sec-gold {
@@ -669,10 +677,10 @@ html[data-text="xlarge"] { font-size: 19px; }
 .gear-item {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
+  gap: 10px;
   width: 100%;
-  padding: var(--sp-3);
-  margin-bottom: var(--sp-2);
+  padding: 10px 11px;
+  margin-bottom: 7px;
   text-align: left;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -681,27 +689,21 @@ html[data-text="xlarge"] { font-size: 19px; }
   font-family: var(--sans);
 }
 
-.gear-ic { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-sm); background: var(--gold-pale); color: var(--ink-p); }
+.gear-ic { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: var(--gold-pale); color: var(--ink-p); }
 .gear-item b { display: block; font-size: var(--fs-3); }
 .gear-item small { display: block; margin-top: 2px; font-size: var(--fs-2); color: var(--t3); }
 
-/* Author line: its own strip under the navigation, so it never covers the tab labels */
+/* Compact professional studio footer — sits cleanly at bottom of scrollable content, zero overlap with Android nav */
 .credit-strip {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 201;
-  height: calc(var(--credit-h) + env(safe-area-inset-bottom, 0px));
-  padding-top: 3px;
+  margin-top: 22px;
+  padding: 14px 12px 6px;
+  border-top: 1px solid var(--border-lt);
   text-align: center;
-  font-size: var(--fs-1);
-  font-weight: 700;
-  letter-spacing: .8px;
-  text-transform: uppercase;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
   color: var(--t3);
-  background: var(--surface-glass);
-  pointer-events: none;
+  opacity: .78;
 }
 
 /**
@@ -714,8 +716,8 @@ html[data-text="xlarge"] { font-size: 19px; }
   -webkit-backdrop-filter: none;
   border: 1px solid var(--border);
   border-radius: var(--r-card);
-  padding: 18px;
-  margin-bottom: 14px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
   box-shadow: var(--sh-card);
   transition: var(--tm);
   position: relative;
@@ -737,9 +739,9 @@ html[data-text="xlarge"] { font-size: 19px; }
 .card-solid {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  padding: 20px;
-  margin-bottom: 14px;
+  border-radius: var(--r-card);
+  padding: 13px 14px;
+  margin-bottom: 10px;
   box-shadow: var(--sh-sm);
 }
 
@@ -837,16 +839,18 @@ textarea:focus-visible,
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 12px 24px;
+  padding: 9px 16px;
   border: none;
-  border-radius: 14px;
+  border-radius: 11px;
   font-family: var(--sans);
-  font-size: var(--fs-1);
+  font-size: var(--fs-2);
   font-weight: 600;
   cursor: pointer;
-  transition: var(--ts);
+  transition: var(--tf);
   letter-spacing: .1px;
   white-space: nowrap;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .btn:active {
@@ -951,7 +955,7 @@ textarea:focus-visible,
 .form-select,
 .form-textarea {
   width: 100%;
-  padding: 12px 16px;
+  padding: 9px 12px;
   background: var(--surface);
   border: 1.5px solid rgba(0,0,0,.09);
   border-radius: var(--r-sm);
@@ -1224,12 +1228,11 @@ tr {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 22px 16px;
+  padding: 13px 16px 11px;
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: var(--surface-glass);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
   z-index: 2;
 }
 
@@ -1261,11 +1264,11 @@ tr {
 }
 
 .modal-body {
-  padding: 22px;
+  padding: 14px 16px;
 }
 
 .modal-footer {
-  padding: 16px 22px;
+  padding: 11px 16px;
   border-top: 1px solid var(--border);
   display: flex;
   gap: 10px;
@@ -1640,10 +1643,11 @@ tr {
   transition: var(--tm);
 }
 
-.segmented button.on {
-  background: var(--surface);
-  color: var(--ink-p);
-  box-shadow: var(--sh-sm);
+.segmented button.on,
+.segmented button.active {
+  background: linear-gradient(135deg, var(--gold-mid), var(--gold));
+  color: var(--on-accent);
+  box-shadow: 0 3px 10px rgba(var(--p-rgb), .26);
 }
 
 /* Message picker */
@@ -1993,7 +1997,7 @@ tr {
 
 .hero-banner {
   position: relative;
-  min-height: 128px;
+  min-height: 112px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2003,7 +2007,7 @@ tr {
 }
 
 .hero-card.has-photo .hero-banner {
-  min-height: 196px;
+  min-height: 150px;
 }
 
 .hero-art {
@@ -2182,7 +2186,7 @@ tr {
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: var(--sp-3);
+  padding: 10px 10px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--surface-2);
@@ -2199,35 +2203,35 @@ tr {
 .tile-amber .tile-ic { background: var(--late-bg); color: var(--late); }
 
 .tile-ic {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 4px;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
-.tile-ic .ic { width: 16px; height: 16px; }
-.tile-val { font-family: var(--serif); font-size: var(--fs-6); font-weight: 700; line-height: 1.1; color: var(--t1); }
-.tile-label { font-size: var(--fs-1); font-weight: 600; color: var(--t3); line-height: 1.25; }
+.tile-ic .ic { width: 15px; height: 15px; }
+.tile-val { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.1; color: var(--t1); }
+.tile-label { font-size: 11px; font-weight: 600; color: var(--t3); line-height: 1.2; }
 
 /* ── Home: four main actions ── */
 .action-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-4);
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .action-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-1) var(--sp-3);
+  gap: 6px;
+  padding: 10px 4px;
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   background: var(--surface);
   box-shadow: var(--sh-card);
   color: var(--t1);
@@ -2238,12 +2242,12 @@ tr {
 .action-btn:active { transform: scale(.97); }
 
 .action-ic {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 15px;
+  border-radius: 12px;
 }
 
 .action-ic .ic { width: 24px; height: 24px; }
@@ -4585,7 +4589,6 @@ try {
     <div class="flex-between mb-12">
       <div class="section-title" style="margin:0"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Children</div>
       <div class="flex gap-6">
-        <button type="button" class="btn btn-sm btn-secondary" onclick="openConsentReport()">📋 Consents</button>
         <button type="button" class="btn btn-sm btn-primary" onclick="openChildModal()">+ Add</button>
       </div>
     </div>
@@ -4729,12 +4732,12 @@ try {
       <div id="rosterMassOptions" style="display:none;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:8px">
         <div style="font-size:var(--fs-1);font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px">Duty Roster &mdash; month &amp; year from above</div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <button type="button" onclick="rosChooseMonSat()" style="padding:13px 12px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
-            Monday to Saturday
+          <button type="button" onclick="rosChooseMonSat()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
+            <span>📅 Monday to Saturday</span><span style="font-size:11px;font-weight:600;color:var(--t3)">Select Mass ▾</span>
           </button>
           <div id="rosterMonSatMasses" style="display:none"></div>
-          <button type="button" onclick="generateSundayRoster()" style="padding:13px 12px;border-radius:10px;border:1.5px solid rgba(180,90,0,.25);background:rgba(255,200,50,.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
-            &#9728; Sunday Roster &mdash; All Masses<br><span style="font-size:var(--fs-1);font-weight:500;color:var(--t3)">One page &middot; every Sunday &middot; every Mass</span>
+          <button type="button" onclick="generateSundayRoster()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(180,90,0,.28);background:rgba(255,200,50,.08);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
+            <span>⭐ Sunday</span><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(180,90,0,.12);color:var(--late)">★ All Masses · 1 Page</span>
           </button>
         </div>
       </div>
@@ -5013,6 +5016,7 @@ try {
       </div>
     </div>
   </section>
+  <div class="credit-strip">✝ Crafted by SAMURAI &middot; Samuel Neelamkavil</div>
 </main>
 
 <div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="false" aria-labelledby="tutTitle">
@@ -5040,7 +5044,6 @@ try {
   <button class="nav-item" data-view="events" onclick="navTo('events')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>Events</span></button>
   <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
 </nav>
-<div class="credit-strip">✝ Crafted by SAMURAI &middot; Samuel Neelamkavil</div>
 <div class="modal-overlay" id="modalOverlay" role="presentation" onclick="closeModalBackdrop(event)">
   <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
     <div class="modal-header">
@@ -6465,7 +6468,7 @@ function applyPalette(id) {
 
 var APPEARANCE = { theme: 'light', text: 'normal' };
 var THEME_OPTIONS = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']];
-var TEXT_OPTIONS = [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']];
+var TEXT_OPTIONS = [['light', 'Light'], ['normal', 'Normal'], ['large', 'Large']];
 
 function systemPrefersDark() {
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -6500,7 +6503,10 @@ function applyAppearance() {
 
 async function loadAppearance() {
     var saved = await getSetting('appearance', null);
-    if (saved) APPEARANCE = Object.assign({ theme: 'light', text: 'normal' }, saved);
+    if (saved) {
+        APPEARANCE = Object.assign({ theme: 'light', text: 'normal' }, saved);
+        if (APPEARANCE.text === 'xlarge') APPEARANCE.text = 'large';
+    }
     applyAppearance();
     if (window.matchMedia) {          /* "Auto" follows the phone live */
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -7414,8 +7420,14 @@ async function renderDashboard() {
 }
 
 async function checkBackupBanner() {
-    const last = await getSetting('lastBackup', null);
+    const children = await dbGetAll('children');
     const banner = document.getElementById('backupBanner'), main = document.getElementById('appMain');
+    if (!children.length) {
+        banner.classList.remove('show');
+        main.classList.remove('has-banner');
+        return;
+    }
+    const last = await getSetting('lastBackup', null);
     const overdue = !last || (Date.now() - last) > 7 * 24 * 60 * 60 * 1000;
     banner.classList.toggle('show', overdue);
     main.classList.toggle('has-banner', overdue);
@@ -7527,10 +7539,8 @@ function childFormBody(c) {
         formGroup('cf_level', 'Level', '<select class="form-select" id="cf_level">' + levelOptions + '</select>', 'Each Mass should have at least one Experienced or Senior server.') +
         formGroup('cf_heightCm', 'Height (cm)', '<div class="flex gap-8" style="align-items:center">' + textInput('cf_heightCm', v.heightCm, 'type="number" inputmode="decimal" min="50" max="220" oninput="updateSizePreview()" style="flex:1"') + '<span class="size-pill" id="cf_sizePreview">' + esc(sizeFromHeight(v.heightCm) || '—') + '</span></div>', 'The uniform size (XS, S, M, L) is worked out from the height.') +
         formGroup('cf_status', 'Status', '<select class="form-select" id="cf_status">' + statusOptions + '</select>') +
-        '<div class="form-section">Consent and notes</div>' +
-        '<label class="check-row"><input type="checkbox" id="cf_consent"' + (v.consent && v.consent.given ? ' checked' : '') + '> Parent / guardian has agreed to the parish keeping these details' +
-        (v.consent && v.consent.date ? ' <span class="text-muted">(' + esc(v.consent.date) + ')</span>' : '') + '</label>' +
-        formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Please do not write medical or other sensitive details here.');
+        '<div class="form-section">Notes</div>' +
+        formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Optional notes.');
 }
 
 function updateSizePreview() {
@@ -7551,8 +7561,7 @@ function readChildForm(previous) {
     FORM_TEXT_FIELDS.forEach(f => { data[f] = document.getElementById('cf_' + f).value.trim(); });
     data.nearUnits = document.getElementById('cf_nearUnits').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3);
     data.heightCm = document.getElementById('cf_heightCm').value;
-    const given = document.getElementById('cf_consent').checked, was = previous && previous.consent;
-    data.consent = { given: given, date: given ? (was && was.given && was.date ? was.date : fmtDateISO(new Date())) : '' };
+    if (previous && previous.consent) data.consent = previous.consent;
     data.serverId = data.serverId.toUpperCase();
     if (!data.name) return { error: 'Please enter the name' };
     if (!data.phone1) return { error: 'Please enter the parent\'s phone number' };
@@ -7631,7 +7640,6 @@ async function openProfile(id) {
         profileSection('Personal', [profileRow('Date of birth', formatDate(c.dob)), birthday ? profileRow('Next birthday', daysLabel(birthday.days) + ' (turns ' + birthday.turning + ')') : '', profileRow('School', c.school)]) +
         profileSection('Parish', [profileRow('Unit', c.unit), profileRow('Nearby units', c.nearUnits.join(', ')), profileRow('Joined during', c.joinedUnder), profileRow('Joined on', formatDate(c.joinedOn)), profileRow('Level', (LEVELS.find(l => l[0] === c.level) || [])[1])]) +
         profileSection('Uniform', [profileRow('Height', c.heightCm ? c.heightCm + ' cm' : ''), profileRow('Size', size)]) +
-        profileSection('Consent', [profileRow('Guardian consent', c.consent.given ? 'Yes' + (c.consent.date ? ' (' + c.consent.date + ')' : '') : 'Not recorded')]) +
         profileSection('Notes', [profileRow('', c.notes)]) +
         '<div class="divider"></div><button type="button" class="hold-delete-btn" id="holdDelBtn" onpointerdown="startHoldDel(event,\'' + id + '\')" onpointerup="cancelHoldDel()" onpointerleave="cancelHoldDel()" onpointercancel="cancelHoldDel()" oncontextmenu="return false"><span class="hold-prog"></span><span class="hold-label" id="holdDelLbl">Hold 3s to delete</span></button>';
     openModal('Child profile', body);
@@ -9138,10 +9146,9 @@ async function generateWeeklyReport() {
     const d = await computeWeeklyMetrics(mon);
 
     let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass Att.</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meet Att.</div></div>' +
-        '<div class="stat-card sc-green"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></div><div class="sv">' + d.perfect.length + '</div><div class="sl">100% Att.</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low Att.</div></div>' +
+        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
+        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
+        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
@@ -9162,10 +9169,9 @@ async function generateReport() {
     const d = await computeMonthlyMetrics(month, year);
 
     let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass Att.</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meet Att.</div></div>' +
-        '<div class="stat-card sc-green"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></div><div class="sv">' + d.perfect.length + '</div><div class="sl">100% Att.</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low Att.</div></div>' +
+        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
+        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
+        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
@@ -9190,10 +9196,9 @@ async function generateYearlyReport() {
     const d = buildMetricsFromRecords(active, massA, meetA);
 
     let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">' + year + ' Mass</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">' + year + ' Meet</div></div>' +
-        '<div class="stat-card sc-green"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></div><div class="sv">' + d.perfect.length + '</div><div class="sl">100% Year</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low Att.</div></div>' +
+        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">' + year + ' Mass %</div></div>' +
+        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">' + year + ' Meeting %</div></div>' +
+        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Attendance — ' + year + '</div><div class="rep-trend-grid">';

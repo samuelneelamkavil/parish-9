@@ -249,10 +249,9 @@ async function generateWeeklyReport() {
     const d = await computeWeeklyMetrics(mon);
 
     let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass Att.</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meet Att.</div></div>' +
-        '<div class="stat-card sc-green"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></div><div class="sv">' + d.perfect.length + '</div><div class="sl">100% Att.</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low Att.</div></div>' +
+        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
+        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
+        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
@@ -273,10 +272,9 @@ async function generateReport() {
     const d = await computeMonthlyMetrics(month, year);
 
     let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass Att.</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meet Att.</div></div>' +
-        '<div class="stat-card sc-green"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></div><div class="sv">' + d.perfect.length + '</div><div class="sl">100% Att.</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low Att.</div></div>' +
+        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
+        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
+        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
@@ -301,10 +299,9 @@ async function generateYearlyReport() {
     const d = buildMetricsFromRecords(active, massA, meetA);
 
     let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">' + year + ' Mass</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">' + year + ' Meet</div></div>' +
-        '<div class="stat-card sc-green"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></div><div class="sv">' + d.perfect.length + '</div><div class="sl">100% Year</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low Att.</div></div>' +
+        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">' + year + ' Mass %</div></div>' +
+        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">' + year + ' Meeting %</div></div>' +
+        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Attendance — ' + year + '</div><div class="rep-trend-grid">';

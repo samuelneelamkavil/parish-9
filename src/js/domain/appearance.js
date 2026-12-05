@@ -7,7 +7,7 @@
 
 var APPEARANCE = { theme: 'light', text: 'normal' };
 var THEME_OPTIONS = [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Auto']];
-var TEXT_OPTIONS = [['normal', 'Normal'], ['large', 'Large'], ['xlarge', 'Extra large']];
+var TEXT_OPTIONS = [['light', 'Light'], ['normal', 'Normal'], ['large', 'Large']];
 
 function systemPrefersDark() {
     return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -42,7 +42,10 @@ function applyAppearance() {
 
 async function loadAppearance() {
     var saved = await getSetting('appearance', null);
-    if (saved) APPEARANCE = Object.assign({ theme: 'light', text: 'normal' }, saved);
+    if (saved) {
+        APPEARANCE = Object.assign({ theme: 'light', text: 'normal' }, saved);
+        if (APPEARANCE.text === 'xlarge') APPEARANCE.text = 'large';
+    }
     applyAppearance();
     if (window.matchMedia) {          /* "Auto" follows the phone live */
         var mq = window.matchMedia('(prefers-color-scheme: dark)');

@@ -109,8 +109,14 @@ async function renderDashboard() {
 }
 
 async function checkBackupBanner() {
-    const last = await getSetting('lastBackup', null);
+    const children = await dbGetAll('children');
     const banner = document.getElementById('backupBanner'), main = document.getElementById('appMain');
+    if (!children.length) {
+        banner.classList.remove('show');
+        main.classList.remove('has-banner');
+        return;
+    }
+    const last = await getSetting('lastBackup', null);
     const overdue = !last || (Date.now() - last) > 7 * 24 * 60 * 60 * 1000;
     banner.classList.toggle('show', overdue);
     main.classList.toggle('has-banner', overdue);

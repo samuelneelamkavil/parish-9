@@ -320,7 +320,7 @@
 
 .hero-banner {
   position: relative;
-  min-height: 128px;
+  min-height: 112px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -330,7 +330,7 @@
 }
 
 .hero-card.has-photo .hero-banner {
-  min-height: 196px;
+  min-height: 150px;
 }
 
 .hero-art {
@@ -509,7 +509,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: var(--sp-3);
+  padding: 10px 10px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--surface-2);
@@ -526,35 +526,35 @@
 .tile-amber .tile-ic { background: var(--late-bg); color: var(--late); }
 
 .tile-ic {
-  width: 30px;
-  height: 30px;
-  margin-bottom: 4px;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
-.tile-ic .ic { width: 16px; height: 16px; }
-.tile-val { font-family: var(--serif); font-size: var(--fs-6); font-weight: 700; line-height: 1.1; color: var(--t1); }
-.tile-label { font-size: var(--fs-1); font-weight: 600; color: var(--t3); line-height: 1.25; }
+.tile-ic .ic { width: 15px; height: 15px; }
+.tile-val { font-family: var(--serif); font-size: 21px; font-weight: 700; line-height: 1.1; color: var(--t1); }
+.tile-label { font-size: 11px; font-weight: 600; color: var(--t3); line-height: 1.2; }
 
 /* ── Home: four main actions ── */
 .action-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-4);
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .action-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-1) var(--sp-3);
+  gap: 6px;
+  padding: 10px 4px;
   border: 1px solid var(--border);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-md);
   background: var(--surface);
   box-shadow: var(--sh-card);
   color: var(--t1);
@@ -565,12 +565,12 @@
 .action-btn:active { transform: scale(.97); }
 
 .action-ic {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 15px;
+  border-radius: 12px;
 }
 
 .action-ic .ic { width: 24px; height: 24px; }

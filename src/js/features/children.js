@@ -104,10 +104,8 @@ function childFormBody(c) {
         formGroup('cf_level', 'Level', '<select class="form-select" id="cf_level">' + levelOptions + '</select>', 'Each Mass should have at least one Experienced or Senior server.') +
         formGroup('cf_heightCm', 'Height (cm)', '<div class="flex gap-8" style="align-items:center">' + textInput('cf_heightCm', v.heightCm, 'type="number" inputmode="decimal" min="50" max="220" oninput="updateSizePreview()" style="flex:1"') + '<span class="size-pill" id="cf_sizePreview">' + esc(sizeFromHeight(v.heightCm) || '—') + '</span></div>', 'The uniform size (XS, S, M, L) is worked out from the height.') +
         formGroup('cf_status', 'Status', '<select class="form-select" id="cf_status">' + statusOptions + '</select>') +
-        '<div class="form-section">Consent and notes</div>' +
-        '<label class="check-row"><input type="checkbox" id="cf_consent"' + (v.consent && v.consent.given ? ' checked' : '') + '> Parent / guardian has agreed to the parish keeping these details' +
-        (v.consent && v.consent.date ? ' <span class="text-muted">(' + esc(v.consent.date) + ')</span>' : '') + '</label>' +
-        formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Please do not write medical or other sensitive details here.');
+        '<div class="form-section">Notes</div>' +
+        formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Optional notes.');
 }
 
 function updateSizePreview() {
@@ -128,8 +126,7 @@ function readChildForm(previous) {
     FORM_TEXT_FIELDS.forEach(f => { data[f] = document.getElementById('cf_' + f).value.trim(); });
     data.nearUnits = document.getElementById('cf_nearUnits').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3);
     data.heightCm = document.getElementById('cf_heightCm').value;
-    const given = document.getElementById('cf_consent').checked, was = previous && previous.consent;
-    data.consent = { given: given, date: given ? (was && was.given && was.date ? was.date : fmtDateISO(new Date())) : '' };
+    if (previous && previous.consent) data.consent = previous.consent;
     data.serverId = data.serverId.toUpperCase();
     if (!data.name) return { error: 'Please enter the name' };
     if (!data.phone1) return { error: 'Please enter the parent\'s phone number' };
@@ -208,7 +205,6 @@ async function openProfile(id) {
         profileSection('Personal', [profileRow('Date of birth', formatDate(c.dob)), birthday ? profileRow('Next birthday', daysLabel(birthday.days) + ' (turns ' + birthday.turning + ')') : '', profileRow('School', c.school)]) +
         profileSection('Parish', [profileRow('Unit', c.unit), profileRow('Nearby units', c.nearUnits.join(', ')), profileRow('Joined during', c.joinedUnder), profileRow('Joined on', formatDate(c.joinedOn)), profileRow('Level', (LEVELS.find(l => l[0] === c.level) || [])[1])]) +
         profileSection('Uniform', [profileRow('Height', c.heightCm ? c.heightCm + ' cm' : ''), profileRow('Size', size)]) +
-        profileSection('Consent', [profileRow('Guardian consent', c.consent.given ? 'Yes' + (c.consent.date ? ' (' + c.consent.date + ')' : '') : 'Not recorded')]) +
         profileSection('Notes', [profileRow('', c.notes)]) +
         '<div class="divider"></div><button type="button" class="hold-delete-btn" id="holdDelBtn" onpointerdown="startHoldDel(event,\'' + id + '\')" onpointerup="cancelHoldDel()" onpointerleave="cancelHoldDel()" onpointercancel="cancelHoldDel()" oncontextmenu="return false"><span class="hold-prog"></span><span class="hold-label" id="holdDelLbl">Hold 3s to delete</span></button>';
     openModal('Child profile', body);

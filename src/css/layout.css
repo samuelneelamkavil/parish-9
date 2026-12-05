@@ -209,25 +209,30 @@
 
 .section-title {
   font-family: var(--serif);
-  font-size: var(--fs-6);
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--t1);
-  margin-bottom: var(--sp-4);
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   letter-spacing: -.01em;
 }
 
 .sec-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-4);
+  font-size: var(--fs-3);
   flex-shrink: 0;
+}
+
+.app-header, .bottom-nav, .tab-btn, .segmented, .hero-tile, .action-btn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .sec-gold {
@@ -391,10 +396,10 @@
 .gear-item {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
+  gap: 10px;
   width: 100%;
-  padding: var(--sp-3);
-  margin-bottom: var(--sp-2);
+  padding: 10px 11px;
+  margin-bottom: 7px;
   text-align: left;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
@@ -403,26 +408,20 @@
   font-family: var(--sans);
 }
 
-.gear-ic { flex: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-sm); background: var(--gold-pale); color: var(--ink-p); }
+.gear-ic { flex: none; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: var(--gold-pale); color: var(--ink-p); }
 .gear-item b { display: block; font-size: var(--fs-3); }
 .gear-item small { display: block; margin-top: 2px; font-size: var(--fs-2); color: var(--t3); }
 
-/* Author line: its own strip under the navigation, so it never covers the tab labels */
+/* Compact professional studio footer — sits cleanly at bottom of scrollable content, zero overlap with Android nav */
 .credit-strip {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 201;
-  height: calc(var(--credit-h) + env(safe-area-inset-bottom, 0px));
-  padding-top: 3px;
+  margin-top: 22px;
+  padding: 14px 12px 6px;
+  border-top: 1px solid var(--border-lt);
   text-align: center;
-  font-size: var(--fs-1);
-  font-weight: 700;
-  letter-spacing: .8px;
-  text-transform: uppercase;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
   color: var(--t3);
-  background: var(--surface-glass);
-  pointer-events: none;
+  opacity: .78;
 }
 

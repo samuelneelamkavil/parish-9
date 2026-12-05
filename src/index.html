@@ -112,7 +112,6 @@ try {
     <div class="flex-between mb-12">
       <div class="section-title" style="margin:0"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Children</div>
       <div class="flex gap-6">
-        <button type="button" class="btn btn-sm btn-secondary" onclick="openConsentReport()">📋 Consents</button>
         <button type="button" class="btn btn-sm btn-primary" onclick="openChildModal()">+ Add</button>
       </div>
     </div>
@@ -256,12 +255,12 @@ try {
       <div id="rosterMassOptions" style="display:none;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:8px">
         <div style="font-size:var(--fs-1);font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px">Duty Roster &mdash; month &amp; year from above</div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <button type="button" onclick="rosChooseMonSat()" style="padding:13px 12px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
-            Monday to Saturday
+          <button type="button" onclick="rosChooseMonSat()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
+            <span>📅 Monday to Saturday</span><span style="font-size:11px;font-weight:600;color:var(--t3)">Select Mass ▾</span>
           </button>
           <div id="rosterMonSatMasses" style="display:none"></div>
-          <button type="button" onclick="generateSundayRoster()" style="padding:13px 12px;border-radius:10px;border:1.5px solid rgba(180,90,0,.25);background:rgba(255,200,50,.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
-            &#9728; Sunday Roster &mdash; All Masses<br><span style="font-size:var(--fs-1);font-weight:500;color:var(--t3)">One page &middot; every Sunday &middot; every Mass</span>
+          <button type="button" onclick="generateSundayRoster()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(180,90,0,.28);background:rgba(255,200,50,.08);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
+            <span>⭐ Sunday</span><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(180,90,0,.12);color:var(--late)">★ All Masses · 1 Page</span>
           </button>
         </div>
       </div>
@@ -540,6 +539,7 @@ try {
       </div>
     </div>
   </section>
+  <div class="credit-strip">✝ Crafted by SAMURAI &middot; Samuel Neelamkavil</div>
 </main>
 
 <div class="tut-overlay" id="tutOverlay" role="dialog" aria-modal="false" aria-labelledby="tutTitle">
@@ -567,7 +567,6 @@ try {
   <button class="nav-item" data-view="events" onclick="navTo('events')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>Events</span></button>
   <button class="nav-item" data-view="reports" onclick="navTo('reports')"><span class="nav-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span><span>Reports</span></button>
 </nav>
-<div class="credit-strip">✝ Crafted by SAMURAI &middot; Samuel Neelamkavil</div>
 <div class="modal-overlay" id="modalOverlay" role="presentation" onclick="closeModalBackdrop(event)">
   <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="event.stopPropagation()">
     <div class="modal-header">
