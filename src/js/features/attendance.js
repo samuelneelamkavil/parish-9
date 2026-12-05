@@ -418,7 +418,24 @@ function renderDateView() {
     document.getElementById('massAttContent').innerHTML = h;
 }
 
+/** Collapses ONLY Month & Year + Weekday; Select Mass (③) ALWAYS stays separate and visible below. */
+function setAttSelectorCollapsed(collapsed) {
+    const wrap = document.getElementById('attPeriodDayWrap');
+    const bar = document.getElementById('attOpenSummaryBar');
+    if (!wrap || !bar) return;
+    if (collapsed && regState && regState.day) {
+        wrap.style.display = 'none';
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span>📅 ' + MONTHS[regState.month - 1] + ' ' + regState.year + ' · ' + esc(regState.day) + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="setAttSelectorCollapsed(false)" style="min-height:28px;padding:2px 10px">Change</button>';
+    } else {
+        wrap.style.display = '';
+        bar.style.display = 'none';
+    }
+}
+
 function renderRegister() {
+    setAttSelectorCollapsed(true);
     if (attViewMode === 'date') {
         renderDateView();
         return;
@@ -426,7 +443,20 @@ function renderRegister() {
     const { day, mt, month, year, dates, children, attMap } = regState;
     let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
     h += renderDraftBannerHTML() + attViewToggleHTML();
-    h += '<div class="flex gap-6 mb-10"><span class="chip" style="background:var(--gold-pale);color:var(--ink-p)">P = Prayer</span><span class="chip" style="background:var(--teal-pale);color:var(--teal)">L = Lekhanam</span><span class="chip" style="background:var(--purple-pale);color:var(--ink-t)">D = Dhoopam</span></div>';
+    let totP = 0, totA = 0, totL = 0, totN = 0;
+    const perDateCounts = dates.map(d => {
+        const ds = fmtDateISO(d);
+        let p = 0, a = 0, l = 0;
+        children.forEach(c => {
+            const s = attMap[c.id + '_' + ds] || '';
+            if (s === 'present') { p++; totP++; }
+            else if (s === 'absent') { a++; totA++; }
+            else if (s === 'leave') { l++; totL++; }
+            else totN++;
+        });
+        return { p, a, l };
+    });
+    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + totP + '</span><span class="s-absent">Absent ' + totA + '</span><span class="s-leave">Leave ' + totL + '</span><span class="s-none">Unmarked ' + totN + '</span></div>';
     // Bulk mark bar
     h += '<div class="bulk-mark-bar">';
     h += '<span class="bulk-mark-label">⚡ Bulk Mark</span>';
@@ -460,7 +490,11 @@ function renderRegister() {
         });
         h += '</tr>';
     });
-    h += '</tbody></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    h += '</tbody><tfoot><tr style="background:var(--surface-2);font-size:10.5px;font-weight:700"><td class="name-col" style="background:var(--surface-2);color:var(--t2)">Daily Count</td>';
+    perDateCounts.forEach(c => {
+        h += '<td style="text-align:center;padding:5px 2px;line-height:1.35"><span style="color:var(--present)">P:' + c.p + '</span><br><span style="color:var(--absent)">A:' + c.a + '</span>' + (c.l ? '<br><span style="color:var(--leave-fg)">L:' + c.l + '</span>' : '') + '</td>';
+    });
+    h += '</tr></tfoot></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 

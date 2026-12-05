@@ -47,6 +47,7 @@ try {
 </header>
 <div class="backup-banner" id="backupBanner" onclick="openDataTab('backup')">
   <span>⚠️</span><span>Backup overdue — Tap to back up now</span>
+  <button type="button" class="bk-dismiss" onclick="dismissBackupBanner(event)" aria-label="Dismiss">✕</button>
 </div>
 <div class="toast-container" id="toastContainer"></div>
 <main class="app-main" id="appMain">
@@ -109,31 +110,47 @@ try {
     </div>
   </section>
     <section class="view" id="view-children">
-    <div class="flex-between mb-12">
+    <div class="ch-hdr mb-10">
       <div class="section-title" style="margin:0"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Children</div>
-      <div class="flex gap-6">
+      <div class="flex gap-6" style="align-items:center">
+        <span class="ch-active-pill" id="childActivePill">0 Active</span>
         <button type="button" class="btn btn-sm btn-primary" onclick="openChildModal()">+ Add</button>
       </div>
     </div>
-    <input class="form-input mb-8" id="childSearch" type="search" placeholder="Search name, parent, school, phone…" oninput="renderChildrenTable()">
-    <div class="filter-bar mb-12">
-      <select class="form-select" id="childStatusFilter" onchange="renderChildrenTable()" aria-label="Status">
-        <option value="all">All status</option>
-        <option value="active" selected>Active</option>
-        <option value="inactive">Inactive</option>
-        <option value="retired">Alumni</option>
-        <option value="archived">Archived</option>
-      </select>
-      <select class="form-select" id="childUnitFilter" onchange="renderChildrenTable()" aria-label="Unit"><option value="all">All units</option></select>
-      <select class="form-select" id="childClassFilter" onchange="renderChildrenTable()" aria-label="Class"><option value="all">All classes</option></select>
-      <select class="form-select" id="childSort" onchange="renderChildrenTable()" aria-label="Sort">
-        <option value="name">Sort: Name</option>
-        <option value="age">Sort: Age</option>
-        <option value="seniority">Sort: Seniority</option>
-        <option value="attendance">Sort: Attendance (low first)</option>
-      </select>
+    <div class="ch-search-pill mb-8">
+      <svg class="ic ch-search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="childSearch" type="search" placeholder="Search name, parent, school…" oninput="renderChildrenTable()" autocomplete="off">
+      <button type="button" class="ch-sliders-btn" id="childFilterToggleBtn" onclick="toggleChildFilters()" aria-label="Filters" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>
+        <span class="cf-badge" id="childFilterBadge" style="display:none">0</span>
+      </button>
     </div>
-    <div class="text-sm text-muted mb-8" id="childCount"></div>
+    <div class="child-filter-drawer" id="childFilterDrawer">
+      <div class="filter-bar mb-8">
+        <select class="form-select" id="childUnitFilter" onchange="renderChildrenTable()" aria-label="Unit"><option value="all">All units</option></select>
+        <select class="form-select" id="childClassFilter" onchange="renderChildrenTable()" aria-label="Class"><option value="all">All classes</option></select>
+        <select class="form-select" id="childPriestFilter" onchange="renderChildrenTable()" aria-label="Priest time"><option value="all">All priest times</option></select>
+        <select class="form-select" id="childHeightFilter" onchange="renderChildrenTable()" aria-label="Height">
+          <option value="all">All heights</option>
+          <option value="xs">XS (&lt;135 cm)</option>
+          <option value="s">S (135–149 cm)</option>
+          <option value="m">M (150–164 cm)</option>
+          <option value="l">L (165+ cm)</option>
+          <option value="unknown">No height</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="resetChildFilters()" style="min-height:30px;padding:3px 10px;font-size:11.5px">Reset Filters</button>
+      </div>
+    </div>
+    <div class="ch-controls-bar mb-10">
+      <div class="ch-status-chips" id="childStatusChips">
+        <button type="button" class="on" data-st="active" onclick="setChildStatusChip('active')">Active</button>
+        <button type="button" data-st="inactive" onclick="setChildStatusChip('inactive')">Inactive</button>
+        <button type="button" data-st="all" onclick="setChildStatusChip('all')">All</button>
+      </div>
+      <button type="button" class="ch-sort-btn" id="childSortBtn" onclick="cycleChildSort()" title="Tap to change sort order">⇅ Name</button>
+    </div>
     <div id="childrenList"></div>
   </section>
     <section class="view" id="view-events">
@@ -142,73 +159,93 @@ try {
       <button class="btn btn-sm btn-primary" onclick="openEventModal()">+ Add</button>
     </div>
 
-    <div class="segmented mb-8" id="eventsMode" role="radiogroup" aria-label="Period">
+    <div class="ev-mode-pills mb-8" id="eventsMode" role="radiogroup" aria-label="Period">
       <button type="button" data-mode="week" onclick="setEventsMode('week')">Week</button>
       <button type="button" data-mode="month" onclick="setEventsMode('month')">Month</button>
       <button type="button" data-mode="year" onclick="setEventsMode('year')">Year</button>
     </div>
-    <div class="range-bar mb-12">
-      <button class="icon-btn" aria-label="Previous" onclick="stepEvents(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="range-label" id="eventsLabel" onclick="eventsToday()" title="Back to today"></button>
-      <button class="icon-btn" aria-label="Next" onclick="stepEvents(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+
+    <div class="card ev-cal-card" id="eventsCalendarCard">
+      <div class="ev-cal-hdr">
+        <button type="button" class="ev-cal-nav" aria-label="Previous" onclick="stepEvents(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="ev-cal-label" id="eventsLabel" onclick="eventsToday()" title="Jump to today"></button>
+        <button type="button" class="ev-cal-nav" aria-label="Next" onclick="stepEvents(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div id="eventsCalGrid"></div>
     </div>
 
-    <div id="eventsList"></div>
+    <button class="btn btn-primary btn-block" style="margin-bottom:18px" onclick="openQuickAttendance()">✓ Take Attendance for New Event</button>
 
-    <button class="btn btn-secondary btn-block mb-12" onclick="openQuickAttendance()">Take attendance for a new event</button>
+    <div class="card" style="padding:11px 12px">
+      <div class="flex-between mb-8">
+        <div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Upcoming Events</div>
+        <span class="ev-bday-cnt" id="eventsListCount">0</span>
+      </div>
+      <div id="eventsList" class="ev-scroll-list"></div>
+    </div>
+
+    <details class="card ev-bday-acc" id="eventsBirthdaysAcc">
+      <summary class="ev-bday-sum">
+        <span style="display:flex;align-items:center;gap:8px"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Upcoming Birthdays</span>
+        <span class="ev-bday-cnt" id="eventsBdayCount">0</span>
+      </summary>
+      <div id="eventsBirthdays" class="ev-scroll-list mt-8"></div>
+    </details>
 
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Year plan tools</div>
       <div class="tool-grid">
-        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()">Repeating event</button>
-        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')">Import CSV</button>
-        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())">Year plan PDF</button>
-        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()">Export CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()">🔁 Repeating</button>
+        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')">📥 Import CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())">📄 Year Plan PDF</button>
+        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()">📤 Export CSV</button>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Birthdays</div>
-      <div id="eventsBirthdays"></div>
     </div>
   </section>
     <section class="view" id="view-assignment">
-    <div class="section-title"><span class="sec-icon sec-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Mass Assignment</div>
+    <div class="flex-between mb-10">
+      <div class="section-title" style="margin:0"><span class="sec-icon sec-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Mass Assignment</div>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="openAssignRulesModal()" style="min-height:34px;padding:4px 10px">⚙ Rules</button>
+    </div>
+    <div class="data-grid-2" style="margin-bottom:14px">
+      <button type="button" class="btn btn-sm btn-primary" onclick="runSmartAssign('fill')">✨ Smart Auto-Assign</button>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="runSmartAssign('rotate')">🔄 Rotate Duties</button>
+    </div>
     <div class="form-group">
       <label class="form-label">Select Weekday</label>
       <div class="selector-group" id="assignDayPills"></div>
     </div>
     <div class="form-group">
       <label class="form-label">Select Mass Time</label>
-      <div class="selector-group" id="assignTimePills"></div>
+      <div class="selector-group selector-grid-3" id="assignTimePills"></div>
     </div>
     <div id="assignmentContent"></div>
   </section>
     <section class="view" id="view-attendance">
     <div class="section-title"><span class="sec-icon sec-crimson"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass Attendance</div>
-    <div class="card">
+    <div class="card" id="attOpenCard">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span> Open Register</div>
-      <div class="form-group">
-        <label class="form-label">① Select Weekday</label>
-        <div class="selector-group" id="attDayPills"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">② Select Mass Time</label>
-        <div class="selector-group" id="attTimePills"></div>
-      </div>
-      <div class="period-step-row">
-        <button type="button" class="period-step-btn" onclick="stepAttMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="form-row">
-          <div class="form-group" style="margin:0">
-            <label class="form-label">③ Month</label>
-            <select class="form-select" id="attMonthSel" onchange="onAttPeriodChange()"></select>
-          </div>
-          <div class="form-group" style="margin:0">
-            <label class="form-label">④ Year</label>
-            <select class="form-select" id="attYearSel" onchange="onAttPeriodChange()"></select>
+      <div id="attOpenSummaryBar" class="lv-picked-bar mb-8" style="display:none"></div>
+      <div id="attPeriodDayWrap">
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label">① Month &amp; Year</label>
+          <div class="period-step-row">
+            <button type="button" class="period-step-btn" onclick="stepAttMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="my-combo">
+              <select class="form-select" id="attMonthSel" onchange="onAttPeriodChange()" aria-label="Month"></select>
+              <select class="form-select" id="attYearSel" onchange="onAttPeriodChange()" aria-label="Year"></select>
+            </div>
+            <button type="button" class="period-step-btn" onclick="stepAttMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
-        <button type="button" class="period-step-btn" onclick="stepAttMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="form-group">
+          <label class="form-label">② Select Weekday</label>
+          <div class="selector-group" id="attDayPills"></div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:8px">
+        <label class="form-label">③ Select Mass</label>
+        <div class="selector-group selector-grid-3" id="attTimePills"></div>
       </div>
       <button class="btn btn-primary btn-block mt-8" id="attOpenBtn" onclick="loadMassAttendance()">📖 Open Register</button>
     </div>
@@ -220,52 +257,64 @@ try {
     </div>
   </section>
     <section class="view" id="view-reports">
-    <div class="section-title"><span class="sec-icon sec-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</div>
-    <div class="segmented mb-12" id="reportModeSeg" role="radiogroup" aria-label="Report type">
+    <div class="flex-between rep-gap">
+      <div class="section-title" style="margin:0"><span class="sec-icon sec-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</div>
+      <button type="button" class="btn btn-ghost btn-sm" id="repExportsToggleBtn" onclick="toggleReportExports()" aria-expanded="false">📄 PDFs &amp; Share ▾</button>
+    </div>
+
+    <div class="rep-exports-panel rep-gap" id="reportExportsPanel" style="display:none">
+      <div id="reportWeeklyActions" style="display:none">
+        <div class="rep-exp-lbl">Duty Roster Form</div>
+        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="generateWeeklyRoster()">📄 Duty Roster PDF</button>
+      </div>
+      <div id="reportMonthlyActions">
+        <div class="rep-exp-lbl">Duty Roster Form</div>
+        <div id="rosterMassOptions" class="mb-12">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button type="button" class="rep-exp-row" onclick="rosChooseMonSat()">
+              <span>📅 Monday to Saturday</span><span class="rep-exp-hint">Select Mass ▾</span>
+            </button>
+            <div id="rosterMonSatMasses" style="display:none"></div>
+            <button type="button" class="rep-exp-row rep-exp-sun" onclick="generateSundayRoster()">
+              <span>⭐ Sunday (All Masses)</span><span class="rep-exp-badge">1 Page PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="reportParishSection">
+        <div class="rep-exp-lbl">Mass, Meeting</div>
+        <div id="reportParishActions"></div>
+      </div>
+    </div>
+
+    <div class="segmented rep-gap" id="reportModeSeg" role="radiogroup" aria-label="Report type">
       <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
       <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
       <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
     </div>
-    <div class="range-bar mb-12" id="reportWeekBar" style="display:none">
-      <button type="button" class="icon-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
-      <button type="button" class="icon-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="period-step-row mb-12" id="reportPeriodRow">
-      <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="form-row">
-        <div class="form-group" id="reportMonthWrap" style="margin:0">
-          <label class="form-label">Month</label>
-          <select class="form-select" id="reportMonth" onchange="onReportPeriodChange()"></select>
-        </div>
-        <div class="form-group" style="margin:0">
-          <label class="form-label">Year</label>
-          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()"></select>
-        </div>
+
+    <div class="rep-period-action-row rep-gap" id="reportWeekBar" style="display:none">
+      <div class="range-bar" style="flex:1;min-width:0">
+        <button type="button" class="period-step-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
+        <button type="button" class="period-step-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="btn btn-primary rep-view-btn" onclick="generateWeeklyReport()">View</button>
     </div>
-    <div id="reportWeeklyActions" style="display:none">
-      <button type="button" class="btn btn-primary btn-block mb-8" onclick="generateWeeklyReport()">📊 Generate Weekly Report</button>
-      <button type="button" class="btn btn-ghost btn-block mb-8" onclick="generateWeeklyRoster()" style="border:1.5px solid rgba(var(--p2-rgb),.3);color:var(--ink-b);font-weight:700">📄 Weekly Duty Roster PDF (A4 Landscape)</button>
-    </div>
-    <div id="reportMonthlyActions">
-      <button type="button" class="btn btn-primary btn-block mb-8" onclick="generateReport()">📊 Generate Report</button>
-      <button type="button" class="btn btn-ghost btn-block mb-8" onclick="showRosterOptions()" id="rosterBtn" style="border:1.5px solid rgba(var(--p2-rgb),.3);color:var(--ink-b);font-weight:700">📄 Duty Roster PDF</button>
-      <div id="rosterMassOptions" style="display:none;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:8px">
-        <div style="font-size:var(--fs-1);font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px">Duty Roster &mdash; month &amp; year from above</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <button type="button" onclick="rosChooseMonSat()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
-            <span>📅 Monday to Saturday</span><span style="font-size:11px;font-weight:600;color:var(--t3)">Select Mass ▾</span>
-          </button>
-          <div id="rosterMonSatMasses" style="display:none"></div>
-          <button type="button" onclick="generateSundayRoster()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(180,90,0,.28);background:rgba(255,200,50,.08);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
-            <span>⭐ Sunday</span><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(180,90,0,.12);color:var(--late)">★ All Masses · 1 Page</span>
-          </button>
+
+    <div class="rep-period-action-row rep-gap" id="reportPeriodRow">
+      <div class="period-step-row" style="flex:1;min-width:0">
+        <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="my-combo rep-my-center">
+          <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
+          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
         </div>
+        <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <button type="button" class="btn btn-primary rep-view-btn" onclick="renderCurrentReport()">View</button>
     </div>
-    <div id="reportContent"></div>
+
+    <div id="reportContent" class="rep-content-stack"></div>
   </section>
     <section class="view" id="view-data">
     <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg></span> Data Centre</div>
@@ -284,8 +333,8 @@ try {
         <p class="data-card-sub">Preview every row, auto-match columns, assign Masses automatically, and undo the last import anytime.</p>
         <button type="button" class="btn btn-primary btn-block mb-8" onclick="openImportHub()">Open Smart Import Centre</button>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">⬇️ Children Template</button>
-          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">⬇️ Year Plan Template</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">⬇️ Children CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">⬇️ Year Plan CSV</button>
         </div>
         <details class="data-guide">
           <summary>SurveyHeart &amp; Google Forms Guide</summary>
@@ -509,11 +558,16 @@ try {
     </div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Online Leave Requests</div>
-      <p class="data-card-sub">Parents fill a Google Form using the child's Server ID; tap "Check now" on the Leave screen whenever you want to fetch new requests. See Pavaratty_LeaveRequests_AppsScript.gs for the one-time setup.</p>
+      <p class="data-card-sub">Parents submit leave via Google Form; tap "Check now" on the Leave screen whenever you want to fetch.</p>
       <button type="button" class="btn btn-secondary btn-block mb-8" onclick="lrAssignIdsNow()">Give every child a Server ID</button>
-      <div class="form-group"><label class="form-label">Web app URL (ends in /exec)</label><input class="form-input" id="lrUrlInput" placeholder="https://script.google.com/macros/s/.../exec"></div>
-      <div class="form-group"><label class="form-label">Secret key</label><input class="form-input" id="lrKeyInput" placeholder="the SECRET_KEY you set in the script"></div>
-      <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
+      <details class="data-guide">
+        <summary>Configure Google Sheet Bridge</summary>
+        <div class="data-guide-body">
+          <div class="form-group"><label class="form-label">Web app URL (ends in /exec)</label><input class="form-input" id="lrUrlInput" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <div class="form-group"><label class="form-label">Secret key</label><input class="form-input" id="lrKeyInput" placeholder="the SECRET_KEY you set in the script"></div>
+          <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
+        </div>
+      </details>
       <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
     </div>
     <div class="settings-group-lbl">Security &amp; About</div>
@@ -537,7 +591,7 @@ try {
     </div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> About Altar Boys</div>
-      <div style="font-size:var(--fs-2);font-weight:700;color:var(--t1);margin-bottom:2px">Altar Boys &middot; v9.0</div>
+      <div style="font-size:var(--fs-2);font-weight:700;color:var(--t1);margin-bottom:2px">Altar Boys &middot; v10.0</div>
       <div class="text-sm text-muted mb-12" style="line-height:1.55">Created by <strong>SAMURAI</strong> (Samuel Neelamkavil).<br>Need help, parish customization, or feedback? Reach out anytime.</div>
       <div class="data-grid-2">
         <a class="btn btn-secondary" href="mailto:samuelneelamkavil@gmail.com?subject=Altar%20Boys%20App%20Support" style="text-decoration:none;text-align:center">✉ Email</a>

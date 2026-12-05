@@ -47,11 +47,15 @@
   background: var(--surface);
   text-align: left;
   font-weight: 700;
-  min-width: 120px;
-  max-width: 150px;
-  border-right: 2px solid rgba(var(--p-rgb),.25);
+  width: 124px;
+  min-width: 112px;
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-right: 1.5px solid rgba(var(--p-rgb),.22);
   font-size: var(--fs-1);
-  padding-left: 10px;
+  padding: 6px 8px 6px 10px;
 }
 
 .register-table thead .name-col {
@@ -204,25 +208,25 @@
 }
 
 .bulk-mark-btn {
-  flex: 1;
-  min-height: var(--target);
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 0 12px;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 7px;
   border: none;
-  border-radius: 11px;
+  border-radius: 10px;
   font-family: var(--sans);
-  font-size: var(--fs-1);
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
   cursor: pointer;
-  transition: var(--ts);
-  letter-spacing: .3px;
+  transition: var(--tf);
+  letter-spacing: .1px;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  will-change: transform;
-  min-height: var(--target);
   box-shadow: none;
 }
 
@@ -375,10 +379,10 @@
 
 .att-undo-bar {
   position: fixed;
-  left: var(--sp-4);
-  right: var(--sp-4);
-  bottom: calc(var(--nh) + var(--credit-h) + var(--sp-3));
-  z-index: 40;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: calc(var(--nh) + max(env(safe-area-inset-bottom, 0px), 32px) + 10px);
+  z-index: 250;
   display: none;
   align-items: center;
   gap: var(--sp-2);

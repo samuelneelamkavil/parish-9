@@ -41,9 +41,11 @@ function childRowHTML(c, stat) {
     const age = getAge(c.dob);
     const size = sizeFromHeight(c.heightCm);
     const sub = [c.class ? 'Class ' + c.class : '', c.unit, size ? 'Size ' + size : ''].filter(Boolean).join(' · ');
+    const sidHtml = c.serverId ? '<span class="chip chip-id">' + esc(c.serverId) + '</span>' : '';
+    const ageHtml = age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '';
     return '<div class="child-row" onclick="openProfile(\'' + c.id + '\')">' +
         '<div class="avatar">' + esc(childInitials(c.name)) + '</div>' +
-        '<div class="child-main"><div class="child-name">' + esc(c.name) + ' <span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? ' <span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') + '</div>' +
+        '<div class="child-main"><div class="child-name"><span class="child-name-txt">' + esc(c.name) + '</span>' + sidHtml + ageHtml + '</div>' +
         '<div class="child-sub">' + esc(sub || '—') + '</div></div>' +
         '<span class="att-dot ' + attendanceDotClass(stat && stat.pct) + '" title="' + (stat ? stat.pct + '% Mass attendance' : 'No attendance yet') + '"></span>' +
         '<button class="icon-btn" aria-label="Mark leave for ' + esc(c.name) + '" onclick="event.stopPropagation();openLeaveFor(\'' + c.id + '\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leave"/></svg></button></div>';
@@ -52,21 +54,15 @@ function childRowHTML(c, stat) {
 async function renderChildrenTable() {
     const children = (await dbGetAll('children')).map(normalizeChild);
     const stats = massAttendanceByChild(await dbGetAll('attendance'));
-    fillFilterOptions('childUnitFilter', [...new Set(children.map(c => c.unit).filter(Boolean))].sort(), 'All units');
-    fillFilterOptions('childClassFilter', [...new Set(children.map(c => c.class).filter(Boolean))].sort((a, b) => (parseInt(a) || 0) - (parseInt(b) || 0)), 'All classes');
-    const q = document.getElementById('childSearch').value.toLowerCase().trim();
-    const status = document.getElementById('childStatusFilter').value, unit = document.getElementById('childUnitFilter').value;
-    const klass = document.getElementById('childClassFilter').value, mode = document.getElementById('childSort').value;
-    const list = children.filter(c =>
-        (status === 'all' || c.status === status) && (unit === 'all' || c.unit === unit) && (klass === 'all' || c.class === klass) &&
-        (!q || [c.name, c.fatherName, c.motherName, c.phone1, c.phone2, c.school, c.unit, c.class].join(' ').toLowerCase().includes(q)));
-    list.sort((a, b) => childSortValue(a, mode, stats) < childSortValue(b, mode, stats) ? -1 : 1);
-    document.getElementById('childCount').textContent = list.length + (list.length === 1 ? ' child' : ' children');
+    populateChildFilterDropdowns(children);
+    const st = readChildFilterState();
+    const list = applyChildrenFilters(children, stats, st);
+    syncChildrenFilterUI(children, list.length, st);
     document.getElementById('childrenList').innerHTML = list.length
         ? list.map(c => childRowHTML(c, stats[c.id])).join('')
         : '<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></div>' +
           '<div>' + (children.length ? 'No child matches these filters' : 'No children yet') + '</div>' +
-          (children.length ? '' : '<button class="btn btn-sm btn-primary mt-12" onclick="openChildModal()">+ Add the first child</button>' +
+          (children.length ? '<button class="btn btn-sm btn-secondary mt-12" onclick="resetChildFilters()">Reset Filters</button>' : '<button class="btn btn-sm btn-primary mt-12" onclick="openChildModal()">+ Add the first child</button>' +
           '<button class="btn btn-sm btn-secondary mt-12" onclick="openImportHub()">Import from CSV</button>') + '</div>';
 }
 
@@ -104,7 +100,6 @@ function childFormBody(c) {
         formGroup('cf_level', 'Level', '<select class="form-select" id="cf_level">' + levelOptions + '</select>', 'Each Mass should have at least one Experienced or Senior server.') +
         formGroup('cf_heightCm', 'Height (cm)', '<div class="flex gap-8" style="align-items:center">' + textInput('cf_heightCm', v.heightCm, 'type="number" inputmode="decimal" min="50" max="220" oninput="updateSizePreview()" style="flex:1"') + '<span class="size-pill" id="cf_sizePreview">' + esc(sizeFromHeight(v.heightCm) || '—') + '</span></div>', 'The uniform size (XS, S, M, L) is worked out from the height.') +
         formGroup('cf_status', 'Status', '<select class="form-select" id="cf_status">' + statusOptions + '</select>') +
-        '<div class="form-section">Notes</div>' +
         formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Optional notes.');
 }
 

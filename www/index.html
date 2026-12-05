@@ -58,23 +58,23 @@
   --sp-5: 24px;
   --sp-6: 32px;
 
-  /* ── Shape ──────────────────────────────────────────────── */
+  /* ── Shape (strict 3-tier simplicity: 8px controls, 14px cards, 999px pills) ── */
   --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 20px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
   --r-card: 14px;
-  --r-pill: 100px;
+  --r-pill: 999px;
 
-  /* ── Touch targets ──────────────────────────────────────── */
-  --target: 38px;       /* sleek thumb-friendly minimum */
-  --target-lg: 42px;    /* primary buttons and inputs */
+  /* ── Touch targets (sleek, non-bulky mobile rhythm) ──────── */
+  --target: 34px;       /* compact controls & pills */
+  --target-lg: 38px;    /* primary buttons & inputs */
 
   /* ── Layout ─────────────────────────────────────────────── */
   --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
-  --hh: calc(52px + var(--sat));   /* slim header height */
-  --nh: 56px;                      /* slim bottom navigation height */
+  --hh: calc(50px + var(--sat));   /* slim header height */
+  --nh: 54px;                      /* slim floating bottom navigation */
   --credit-h: 0px;                 /* compact scrollable footer inside main; never overlaps Android nav bar */
 
   /* ── Motion ─────────────────────────────────────────────── */
@@ -89,8 +89,8 @@
   --p2-rgb: 27, 54, 93;
   --s-rgb: 166, 124, 55;
   --s2-rgb: 133, 94, 34;
-  --ivory: #f6f7f9;           /* page background */
-  --parchment: #eceff4;       /* secondary page background */
+  --ivory: #f8f7f4;           /* warm calm ivory canvas (C + Simplicity Mix) */
+  --parchment: #efeee9;       /* secondary warm surface */
   --row-alt: #f8fafc;         /* zebra rows */
   --gold-night: #10203a;
   --gold-deep: #1b365d;
@@ -139,15 +139,15 @@
   --t2: #334155;                          /* secondary text */
   --t3: #56657b;                          /* muted text      (>= 4.9:1 on every light surface) */
   --t4: #62718a;                          /* placeholders */
-  --border: rgba(15, 23, 42, .09);
-  --border-strong: #e2e8f0;
-  --divider: #f1f5f9;
-  --sh-xs: 0 1px 2px rgba(15, 23, 42, .05);
-  --sh-sm: 0 2px 8px rgba(15, 23, 42, .06);
-  --sh-md: 0 6px 20px -4px rgba(15, 23, 42, .10);
-  --sh-lg: 0 12px 40px rgba(15, 23, 42, .13);
-  --sh-xl: 0 20px 60px rgba(15, 23, 42, .18);
-  --sh-card: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px -10px rgba(15, 23, 42, .10);
+  --border: rgba(15, 23, 42, .08);
+  --border-strong: #dde3ec;
+  --divider: #f1f3f6;
+  --sh-xs: 0 1px 2px rgba(15, 23, 42, .04);
+  --sh-sm: 0 1px 3px rgba(15, 23, 42, .05);
+  --sh-md: 0 4px 12px -2px rgba(15, 23, 42, .08);
+  --sh-lg: 0 8px 24px -4px rgba(15, 23, 42, .10);
+  --sh-xl: 0 16px 40px rgba(15, 23, 42, .14);
+  --sh-card: 0 1px 2px rgba(15, 23, 42, .04);
   --scrim: rgba(15, 23, 42, .45);
 
   /* ── Attendance status colours (meaning never changes between palettes) ── */
@@ -258,7 +258,6 @@ body {
   overflow-x: hidden;
   overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(ellipse 80% 50% at 0% 0%,rgba(var(--p-rgb),.06) 0%,transparent 60%), radial-gradient(ellipse 60% 60% at 100% 100%,rgba(var(--s-rgb),.05) 0%,transparent 60%);
   font-weight: 400;
   letter-spacing: -.005em;
 }
@@ -291,13 +290,13 @@ html[data-text="xlarge"] { font-size: 19px; }
   z-index: 200;
   height: var(--hh);
   background: var(--surface-glass);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--sat) 18px 0;
+  padding: var(--sat) 14px 0;
   box-sizing: border-box;
   box-shadow: none;
 }
@@ -305,19 +304,19 @@ html[data-text="xlarge"] { font-size: 19px; }
 .hdr-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .hdr-ring {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(150deg,var(--gold-mid),var(--gold));
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--gold-deep);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-4);
-  box-shadow: 0 4px 12px rgba(var(--p-rgb),.28);
+  font-size: var(--fs-3);
+  box-shadow: none;
   flex-shrink: 0;
   color: var(--on-accent);
 }
@@ -395,7 +394,7 @@ html[data-text="xlarge"] { font-size: 19px; }
 
 .app-main {
   padding-top: calc(var(--hh) + 10px);
-  padding-bottom: calc(var(--nh) + var(--credit-h) + 24px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--nh) + max(env(safe-area-inset-bottom, 0px), 34px) + 56px);
   min-height: 100vh;
   min-height: 100dvh;
 }
@@ -416,17 +415,28 @@ html[data-text="xlarge"] { font-size: 19px; }
 
 .bottom-nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), 10px));
+  left: 14px;
+  right: 14px;
+  max-width: 440px;
+  margin: 0 auto;
   z-index: 200;
-  height: calc(var(--nh) + env(safe-area-inset-bottom, 0px));
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  height: var(--nh);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(10px) saturate(160%);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, .75);
   display: flex;
   align-items: stretch;
-  box-shadow: 0 -4px 16px -6px rgba(15,23,42,.08);
-  padding: 0 2px env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, .18), 0 2px 6px rgba(15, 23, 42, .06);
+  padding: 0 6px;
+}
+
+[data-theme="dark"] .bottom-nav {
+  background: rgba(22, 30, 46, .86);
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, .48);
 }
 
 .nav-item {
@@ -466,10 +476,27 @@ html[data-text="xlarge"] { font-size: 19px; }
 }
 
 .nav-item.active .nav-icon {
-  transform: none;
-  background: var(--gold-pale);
+  transform: translateY(-1px);
+  background: rgba(var(--p-rgb), .14);
   border-radius: 999px;
-  padding: 2px 14px;
+  padding: 3px 13px;
+  transition: background-color .22s var(--ease), transform .22s var(--ease);
+}
+
+.nav-item.active::before {
+  display: none;
+}
+
+.bk-dismiss {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 2px 6px;
+  cursor: pointer;
+  opacity: .75;
 }
 
 .settings-group-lbl {
@@ -500,25 +527,28 @@ html[data-text="xlarge"] { font-size: 19px; }
 
 .section-title {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--t1);
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  letter-spacing: -.01em;
+  gap: 7px;
+  letter-spacing: -.015em;
 }
 
 .sec-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--ink-p);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: var(--fs-3);
   flex-shrink: 0;
+  opacity: .85;
 }
 
 .app-header, .bottom-nav, .tab-btn, .segmented, .hero-tile, .action-btn {
@@ -722,49 +752,35 @@ html[data-text="xlarge"] { font-size: 19px; }
 
 .card {
   background: var(--surface);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   border: 1px solid var(--border);
   border-radius: var(--r-card);
-  padding: 13px 14px;
+  padding: 12px 14px;
   margin-bottom: 10px;
   box-shadow: var(--sh-card);
-  transition: var(--tm);
+  transition: var(--tf);
   position: relative;
   overflow: hidden;
-}
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
-  pointer-events: none;
-  display: none;
 }
 
 .card-solid {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
-  padding: 13px 14px;
+  padding: 12px 14px;
   margin-bottom: 10px;
-  box-shadow: var(--sh-sm);
+  box-shadow: var(--sh-card);
 }
 
 .card-title {
-  font-family: var(--serif);
-  font-size: var(--fs-4);
+  font-family: var(--sans);
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--t1);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  letter-spacing: -.005em;
+  gap: 7px;
+  letter-spacing: -.01em;
 }
 
 .qa-gold {
@@ -848,41 +864,41 @@ textarea:focus-visible,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 9px 16px;
+  gap: 6px;
+  padding: 7px 14px;
   border: none;
-  border-radius: 11px;
+  border-radius: var(--r-md);
   font-family: var(--sans);
-  font-size: var(--fs-2);
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--tf);
-  letter-spacing: .1px;
+  letter-spacing: -.005em;
   white-space: nowrap;
   -webkit-user-select: none;
   user-select: none;
 }
 
 .btn:active {
-  transform: scale(.92);
+  transform: scale(.96);
 }
 
 .btn-primary {
-  background: linear-gradient(180deg,var(--gold),var(--gold-deep));
+  background: var(--gold-deep);
   color: var(--on-accent);
-  box-shadow: var(--sh-xs);
+  box-shadow: none;
   text-decoration: none;
 }
 
 .btn-primary:hover {
-  filter: brightness(1.06);
+  background: var(--gold);
 }
 
 .btn-secondary {
   background: var(--surface);
   color: var(--t1);
-  border: 1.5px solid var(--border-strong);
-  box-shadow: var(--sh-xs);
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
   text-decoration: none;
 }
 
@@ -892,42 +908,43 @@ textarea:focus-visible,
 }
 
 .btn-ghost {
-  background: var(--gold-wash);
+  background: var(--gold-pale);
   color: var(--ink-p);
-  border: 1.5px solid var(--border-gold);
+  border: 1px solid transparent;
   box-shadow: none;
   text-decoration: none;
 }
 
 .btn-ghost:hover {
-  background: var(--gold-pale);
+  background: var(--gold-soft);
 }
 
 .btn-danger {
-  background: linear-gradient(180deg,var(--absent-mid),var(--absent-deep));
+  background: var(--absent-deep);
   color: var(--on-accent);
-  box-shadow: var(--sh-xs);
+  box-shadow: none;
   text-decoration: none;
 }
 
 .btn-success {
-  background: linear-gradient(180deg,var(--present-mid),var(--present-deep));
+  background: var(--present-deep);
   color: var(--on-accent);
-  box-shadow: var(--sh-xs);
+  box-shadow: none;
   text-decoration: none;
 }
 
 .btn-sm {
-  padding: 9px 18px;
-  font-size: var(--fs-1);
-  border-radius: 12px;
-  min-height: var(--target);
+  padding: 5px 12px;
+  font-size: 12px;
+  border-radius: var(--r-pill);
+  min-height: 32px;
 }
 
 .btn-xs {
-  min-height: var(--target);
-  padding: 6px 12px;
-  font-size: var(--fs-1);
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  border-radius: var(--r-pill);
 }
 
 .btn-icon {
@@ -948,7 +965,7 @@ textarea:focus-visible,
 }
 
 .form-group {
-  margin-bottom: 16px;
+  margin-bottom: 11px;
 }
 
 .form-label {
@@ -1274,15 +1291,67 @@ tr {
 }
 
 .modal-body {
-  padding: 14px 16px;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
 }
 
 .modal-footer {
-  padding: 11px 16px;
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--surface);
+  padding: 12px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), 34px));
   border-top: 1px solid var(--border);
   display: flex;
   gap: 10px;
   justify-content: flex-end;
+}
+
+/* 3-column equal grid for Mass times (Open Register & Duties) */
+.selector-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.selector-grid-3 .selector-pill {
+  width: 100%;
+  justify-content: center;
+  padding: 8px 4px;
+  font-size: var(--fs-2);
+  text-align: center;
+}
+
+/* Combined compact Month & Year picker */
+.my-combo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.my-combo .form-select {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent;
+  padding: 8px 10px;
+  min-height: 38px;
+  font-weight: 600;
+}
+.my-combo .form-select:first-child { flex: 1.35; border-right: 1px solid var(--border) !important; }
+.my-combo .form-select:last-child { flex: .95; }
+
+/* Sticky top search + Assign bar inside Add Servers modal */
+.bulk-top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  padding: 2px 0 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 .ph-chip {
@@ -1422,10 +1491,10 @@ tr {
 }
 
 .tab-btn.active {
-  background: linear-gradient(135deg,var(--gold),var(--gold-bright));
+  background: var(--gold-deep);
   color: var(--on-accent);
-  border-color: var(--gold);
-  box-shadow: 0 4px 16px rgba(var(--p-rgb),.3);
+  border-color: var(--gold-deep);
+  box-shadow: none;
 }
 
 .tab-content {
@@ -1590,20 +1659,21 @@ tr {
 }
 
 .card-title .ci {
-  width: 30px;
-  height: 30px;
-  border-radius: 10px;
-  background: var(--gold-pale);
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: transparent;
   color: var(--ink-p);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
+  opacity: .85;
 }
 
 .card-title .ci .ic {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 
@@ -1616,14 +1686,14 @@ tr {
 
 .form-input,
 .form-select {
-  min-height: 48px;
-  border-radius: 14px;
-  font-size: var(--fs-3);
+  min-height: 38px;
+  border-radius: var(--r-md);
+  font-size: 13.5px;
   box-shadow: none;
-  border-color: var(--border);
+  border-color: var(--border-strong);
 }
 
-/* Segmented control (theme / text size) */
+/* Segmented control (clean Simplicity Mix pill bar) */
 .field-label {
   font-size: var(--fs-1);
   font-weight: 700;
@@ -1635,29 +1705,31 @@ tr {
 
 .segmented {
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--surface-2);
+  gap: 3px;
+  padding: 3px;
+  background: var(--parchment);
   border: 1px solid var(--border);
-  border-radius: var(--r-md);
+  border-radius: var(--r-pill);
 }
 
 .segmented button {
   flex: 1;
-  min-height: var(--target);
+  min-height: 30px;
   border: none;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   background: transparent;
-  color: var(--t2);
-  font: 600 var(--fs-2) var(--sans);
-  transition: var(--tm);
+  color: var(--t3);
+  font: 600 12.5px var(--sans);
+  cursor: pointer;
+  transition: var(--tf);
 }
 
 .segmented button.on,
 .segmented button.active {
-  background: linear-gradient(135deg, var(--gold-mid), var(--gold));
-  color: var(--on-accent);
-  box-shadow: 0 3px 10px rgba(var(--p-rgb), .26);
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
 }
 
 /* Message picker */
@@ -1684,6 +1756,163 @@ tr {
 .chip-blue { background: var(--purple-pale); color: var(--leave-fg); }
 .chip-gray { background: var(--surface-2); color: var(--t2); }
 .chip-id { background: var(--gold-wash, var(--surface-2)); color: var(--gold-deep, var(--t1)); font-family: var(--mono, monospace); letter-spacing: .5px; }
+
+/* Reports: Simplicity Mix — 1-row Period + View, Flat Metrics Strip, Dedicated PDFs Drawer */
+.rep-period-action-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rep-view-btn {
+  flex: none;
+  padding: 0 15px;
+  min-height: 38px;
+}
+.rep-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--sh-card);
+}
+.rep-m-col {
+  padding: 10px 6px;
+  text-align: center;
+  border-right: 1px solid var(--divider);
+}
+.rep-m-col:last-child { border-right: none; }
+.rep-m-val {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-p);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.rep-m-val.is-green { color: var(--present); }
+.rep-m-val.is-red { color: var(--absent); }
+.rep-m-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t3);
+  margin-top: 2px;
+}
+.rep-exports-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  padding: 12px 13px;
+  margin-bottom: 10px;
+  box-shadow: var(--sh-sm);
+}
+.rep-exp-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--t3);
+  margin-bottom: 7px;
+}
+.rep-exp-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-p);
+  cursor: pointer;
+  text-align: left;
+}
+.rep-exp-row.rep-exp-sun {
+  background: var(--crimson-wash);
+  border-color: var(--crimson-soft);
+  color: var(--ink-s);
+}
+.rep-exp-hint { font-size: 11px; font-weight: 600; color: var(--t3); }
+.rep-exp-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--crimson-pale);
+  color: var(--ink-s);
+}
+
+/* Reports breathing spacing, centered Year/Month picker, & collapsible dropdown cards */
+.rep-gap { margin-bottom: 14px; }
+.rep-content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.rep-content-stack > .rep-metrics-strip,
+.rep-content-stack > .card {
+  margin-bottom: 0;
+}
+.rep-my-center .form-select {
+  text-align: center;
+  text-align-last: center;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.rep-acc {
+  padding: 0 !important;
+}
+.rep-acc-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rep-acc-sum::-webkit-details-marker { display: none; }
+.rep-acc-title {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--t1);
+  letter-spacing: -.01em;
+}
+.rep-acc-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.rep-acc-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  font-variant-numeric: tabular-nums;
+}
+.rep-acc-chev {
+  font-size: 13px;
+  color: var(--t3);
+  transition: transform .18s var(--ease);
+}
+.rep-acc[open] .rep-acc-chev {
+  transform: rotate(180deg);
+}
+.rep-acc-body {
+  padding: 2px 14px 14px;
+  border-top: 1px solid var(--divider);
+}
 
 /**
  * Dashboard: summary tiles, quick actions, today list.
@@ -2263,9 +2492,9 @@ tr {
 .action-ic .ic { width: 24px; height: 24px; }
 .action-label { font-size: var(--fs-1); font-weight: 700; text-align: center; line-height: 1.2; }
 .act-leave .action-ic { background: var(--crimson-pale); color: var(--ink-s); }
-.act-assign .action-ic { background: linear-gradient(150deg, var(--gold-mid), var(--gold)); color: #fff; box-shadow: 0 6px 14px -4px rgba(var(--p-rgb), .45); }
+.act-assign .action-ic { background: var(--gold-pale); color: var(--ink-p); box-shadow: none; }
 .act-roster .action-ic { background: var(--teal-pale); color: var(--teal); }
-.act-blog .action-ic { background: var(--gold-pale); color: var(--ink-p); }
+.act-blog .action-ic { background: var(--purple-pale); color: var(--ink-t); }
 
 /**
  * Children list, profile card, hold-to-delete.
@@ -2310,6 +2539,125 @@ tr {
 .profile-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
 .phone-quick-links { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: middle; }
 .phone-quick-links a { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: var(--gold-pale); color: var(--ink-p); text-decoration: none; font-size: 13px; }
+
+/* Children Header, Unified Search Pill (sliders inside), Quick Status Chips & Meta Row */
+.ch-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ch-hdr-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 800; color: var(--t1); line-height: 1.15; }
+.ch-hdr-sub { font-size: var(--fs-1); color: var(--t3); margin-top: 1px; }
+.ch-active-pill { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--present-bg); color: var(--present); white-space: nowrap; }
+
+.ch-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--sh-xs);
+}
+.ch-search-pill:focus-within { border-color: var(--gold-mid); }
+.ch-search-ic { width: 17px; height: 17px; color: var(--t3); flex-shrink: 0; }
+.ch-search-pill input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--t1);
+  font-family: var(--sans);
+  font-size: var(--fs-2);
+  padding: 6px 0;
+}
+.ch-sliders-btn {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--t2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ch-sliders-btn.open, .ch-sliders-btn.has-active {
+  background: var(--gold-pale);
+  color: var(--ink-p);
+}
+.cf-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gold-mid);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.child-filter-drawer {
+  display: none;
+  margin-bottom: 10px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.child-filter-drawer.open { display: block; }
+.ch-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ch-status-chips { display: flex; gap: 6px; align-items: center; }
+.ch-status-chips button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--t2);
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ch-status-chips button.on {
+  border-color: transparent;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+}
+.ch-sort-btn {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--t2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--tf);
+}
+.ch-sort-btn.active {
+  border-color: var(--gold-mid);
+  background: var(--gold-pale);
+  color: var(--ink-p);
+}
+.child-name { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.child-name-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.child-name .chip { flex-shrink: 0; }
 
 .profile-avatar {
   width: 72px;
@@ -2613,11 +2961,15 @@ tr {
   background: var(--surface);
   text-align: left;
   font-weight: 700;
-  min-width: 120px;
-  max-width: 150px;
-  border-right: 2px solid rgba(var(--p-rgb),.25);
+  width: 124px;
+  min-width: 112px;
+  max-width: 128px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-right: 1.5px solid rgba(var(--p-rgb),.22);
   font-size: var(--fs-1);
-  padding-left: 10px;
+  padding: 6px 8px 6px 10px;
 }
 
 .register-table thead .name-col {
@@ -2770,25 +3122,25 @@ tr {
 }
 
 .bulk-mark-btn {
-  flex: 1;
-  min-height: var(--target);
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 0 12px;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 7px;
   border: none;
-  border-radius: 11px;
+  border-radius: 10px;
   font-family: var(--sans);
-  font-size: var(--fs-1);
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
   cursor: pointer;
-  transition: var(--ts);
-  letter-spacing: .3px;
+  transition: var(--tf);
+  letter-spacing: .1px;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  will-change: transform;
-  min-height: var(--target);
   box-shadow: none;
 }
 
@@ -2941,10 +3293,10 @@ tr {
 
 .att-undo-bar {
   position: fixed;
-  left: var(--sp-4);
-  right: var(--sp-4);
-  bottom: calc(var(--nh) + var(--credit-h) + var(--sp-3));
-  z-index: 40;
+  left: var(--sp-3);
+  right: var(--sp-3);
+  bottom: calc(var(--nh) + max(env(safe-area-inset-bottom, 0px), 32px) + 10px);
+  z-index: 250;
   display: none;
   align-items: center;
   gap: var(--sp-2);
@@ -3163,6 +3515,235 @@ tr {
 .ev-card.ev-retreat, .ev-card.ev-camp { border-left-color: var(--present); }
 .ev-card.ev-exam, .ev-card.ev-practice { border-left-color: var(--leave-fg); }
 
+/* Sleek Compact Pill Mode Switcher (Week | Month | Year) */
+.ev-mode-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+}
+.ev-mode-pills button {
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--t3);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ev-mode-pills button.on {
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
+}
+
+/* Unified Calendar Card with Clean Hairlines */
+.ev-cal-card { padding: 10px 10px 10px !important; }
+.ev-cal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.ev-cal-nav {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--t2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ev-cal-nav .ic { width: 15px; height: 15px; }
+.ev-cal-label {
+  border: none;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--t1);
+  cursor: pointer;
+  padding: 2px 10px;
+}
+
+/* Interactive Month Calendar Grid with Event Dots */
+.ev-cal-dows {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--t3);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.ev-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ev-cal-cell {
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  min-height: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--t1);
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ev-cal-cell.blank { pointer-events: none; }
+.ev-cal-cell.today { background: var(--gold-pale); color: var(--ink-p); font-weight: 800; }
+.ev-cal-cell.sel { background: var(--gold-mid); color: var(--on-accent); font-weight: 800; }
+.ev-cal-dots { display: flex; gap: 2px; height: 5px; align-items: center; }
+.ev-cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-mid); }
+.ev-cal-cell.sel .ev-cal-dot { background: #fff; }
+.ev-cal-dot.feast { background: #d97706; }
+.ev-cal-dot.retreat, .ev-cal-dot.camp { background: var(--present); }
+.ev-cal-filter-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-lt); font-size: 12px; color: var(--ink-p); font-weight: 700; }
+
+/* Compact Scrollable Event & Birthday Boxes */
+.ev-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 295px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.ev-slim-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--gold-mid);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ev-slim-box.ev-feast { border-left-color: #d97706; }
+.ev-slim-box.ev-retreat, .ev-slim-box.ev-camp { border-left-color: var(--present); }
+.ev-slim-box.ev-exam, .ev-slim-box.ev-practice { border-left-color: var(--leave-fg); }
+.ev-slim-date {
+  width: 42px;
+  flex-shrink: 0;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 2px;
+  line-height: 1.1;
+}
+.ev-slim-date b { display: block; font-size: 14px; font-weight: 800; color: var(--t1); }
+.ev-slim-date span { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--t3); }
+.ev-slim-mid { flex: 1; min-width: 0; }
+.ev-slim-title { font-size: 13px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-slim-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; color: var(--t3); }
+.ev-slim-when { font-weight: 700; color: var(--ink-p); }
+.ev-att-badge {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 7px 14px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Redesigned Single-Row Smart-Toggle Event Attendance */
+.ea-row.ea-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.ea-row.ea-inline:last-child { border-bottom: none; }
+.ea-inline-who { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ea-toggles { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.ea-tbtn {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--t2);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ea-tbtn.s-present.on { background: var(--present-bg); color: var(--present); border-color: var(--present); }
+.ea-tbtn.s-late.on { background: var(--late-bg); color: var(--late); border-color: var(--late); }
+.ea-tbtn.s-absent.on { background: var(--absent-bg); color: var(--absent); border-color: var(--absent); }
+.ea-tbtn.s-leave.on { background: var(--purple-pale); color: var(--leave-fg); border-color: var(--leave-fg); }
+.ev-att-badge.done { background: var(--present-bg); color: var(--present); }
+.ev-att-badge.pending { background: var(--late-bg); color: var(--late); }
+.ev-att-badge.holiday { background: var(--gold-pale); color: var(--ink-p); cursor: default; }
+
+.ev-bday-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid #d97706;
+  border-radius: 11px;
+}
+
+/* Collapsible Upcoming Birthdays Accordion */
+.ev-bday-acc { padding: 11px 14px !important; }
+.ev-bday-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: var(--fs-4);
+  font-weight: 700;
+  color: var(--t1);
+}
+.ev-bday-sum::-webkit-details-marker { display: none; }
+.ev-bday-cnt {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+}
+
 .ev-main { flex: 1; min-width: 0; }
 .ev-title { font-weight: 700; color: var(--t1); font-size: var(--fs-4); }
 .ev-sub { margin-top: 2px; font-size: var(--fs-2); color: var(--t3); }
@@ -3260,6 +3841,34 @@ tr {
   font-size: var(--fs-2);
   font-weight: 700;
 }
+
+/* Styled 2-column All Leave / Clear Leave buttons & Tinted Summary Chips */
+.bulk-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.bulk-btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: var(--tf);
+}
+.bulk-btn.all-leave { background: var(--purple-pale); color: var(--leave-fg); border-color: rgba(109,40,217,.22); }
+.bulk-btn.clear-all { background: var(--surface-2); color: var(--t2); }
+.lv-chip-leave { background: var(--purple-pale) !important; }
+.lv-chip-present { background: var(--present-bg) !important; }
+.lv-chip-absent { background: var(--absent-bg) !important; }
 
 .leave-hero::before {
   content: '🏖️';
@@ -3679,6 +4288,29 @@ tr {
   max-height: 400px;
   overflow-y: auto;
   color: var(--present);
+}
+
+/* Data Centre 4-column equal fit tabs (zero horizontal cut-off) */
+#dataTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  overflow: visible;
+}
+#dataTabs .tab-btn {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 4px;
+  font-size: 11.5px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.data-grid-2 .btn {
+  min-width: 0;
+  padding: 8px 8px;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .storage-bar-bg {
@@ -4418,7 +5050,7 @@ tr {
 .wz-foot {
   display: flex;
   gap: 10px;
-  padding: 12px 18px calc(12px + env(safe-area-inset-bottom,0px));
+  padding: 12px 16px calc(16px + max(env(safe-area-inset-bottom, 0px), 34px));
   border-top: 1px solid var(--border);
   background: var(--surface-glass);
 }
@@ -4520,7 +5152,7 @@ tr {
 .rem-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gold-pale);color:var(--gold-dark)}
 .rem-pill.today{background:var(--present-bg);color:var(--present)}
 .rem-pill.soon{background:var(--late-bg);color:var(--late)}
-.tut-overlay{position:fixed;inset:0;z-index:9990;pointer-events:none;display:none;flex-direction:column;justify-content:flex-end;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.38) 60%,rgba(15,23,42,.62) 100%)}
+.tut-overlay{position:fixed;inset:0;z-index:9990;pointer-events:none;display:none;flex-direction:column;justify-content:flex-end;padding:12px 14px calc(18px + max(env(safe-area-inset-bottom,0px),36px));background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.38) 60%,rgba(15,23,42,.62) 100%)}
 .tut-overlay.show{display:flex}
 .tut-card{pointer-events:auto;background:var(--surface);color:var(--t1);border:1.5px solid var(--gold-mid);border-radius:18px;width:100%;max-width:440px;margin:0 auto;padding:16px 18px 15px;box-shadow:0 18px 44px rgba(0,0,0,.32);animation:tutSlideUp .22s ease-out}
 @keyframes tutSlideUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}
@@ -4570,6 +5202,7 @@ try {
 </header>
 <div class="backup-banner" id="backupBanner" onclick="openDataTab('backup')">
   <span>⚠️</span><span>Backup overdue — Tap to back up now</span>
+  <button type="button" class="bk-dismiss" onclick="dismissBackupBanner(event)" aria-label="Dismiss">✕</button>
 </div>
 <div class="toast-container" id="toastContainer"></div>
 <main class="app-main" id="appMain">
@@ -4632,31 +5265,47 @@ try {
     </div>
   </section>
     <section class="view" id="view-children">
-    <div class="flex-between mb-12">
+    <div class="ch-hdr mb-10">
       <div class="section-title" style="margin:0"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Children</div>
-      <div class="flex gap-6">
+      <div class="flex gap-6" style="align-items:center">
+        <span class="ch-active-pill" id="childActivePill">0 Active</span>
         <button type="button" class="btn btn-sm btn-primary" onclick="openChildModal()">+ Add</button>
       </div>
     </div>
-    <input class="form-input mb-8" id="childSearch" type="search" placeholder="Search name, parent, school, phone…" oninput="renderChildrenTable()">
-    <div class="filter-bar mb-12">
-      <select class="form-select" id="childStatusFilter" onchange="renderChildrenTable()" aria-label="Status">
-        <option value="all">All status</option>
-        <option value="active" selected>Active</option>
-        <option value="inactive">Inactive</option>
-        <option value="retired">Alumni</option>
-        <option value="archived">Archived</option>
-      </select>
-      <select class="form-select" id="childUnitFilter" onchange="renderChildrenTable()" aria-label="Unit"><option value="all">All units</option></select>
-      <select class="form-select" id="childClassFilter" onchange="renderChildrenTable()" aria-label="Class"><option value="all">All classes</option></select>
-      <select class="form-select" id="childSort" onchange="renderChildrenTable()" aria-label="Sort">
-        <option value="name">Sort: Name</option>
-        <option value="age">Sort: Age</option>
-        <option value="seniority">Sort: Seniority</option>
-        <option value="attendance">Sort: Attendance (low first)</option>
-      </select>
+    <div class="ch-search-pill mb-8">
+      <svg class="ic ch-search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="childSearch" type="search" placeholder="Search name, parent, school…" oninput="renderChildrenTable()" autocomplete="off">
+      <button type="button" class="ch-sliders-btn" id="childFilterToggleBtn" onclick="toggleChildFilters()" aria-label="Filters" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/></svg>
+        <span class="cf-badge" id="childFilterBadge" style="display:none">0</span>
+      </button>
     </div>
-    <div class="text-sm text-muted mb-8" id="childCount"></div>
+    <div class="child-filter-drawer" id="childFilterDrawer">
+      <div class="filter-bar mb-8">
+        <select class="form-select" id="childUnitFilter" onchange="renderChildrenTable()" aria-label="Unit"><option value="all">All units</option></select>
+        <select class="form-select" id="childClassFilter" onchange="renderChildrenTable()" aria-label="Class"><option value="all">All classes</option></select>
+        <select class="form-select" id="childPriestFilter" onchange="renderChildrenTable()" aria-label="Priest time"><option value="all">All priest times</option></select>
+        <select class="form-select" id="childHeightFilter" onchange="renderChildrenTable()" aria-label="Height">
+          <option value="all">All heights</option>
+          <option value="xs">XS (&lt;135 cm)</option>
+          <option value="s">S (135–149 cm)</option>
+          <option value="m">M (150–164 cm)</option>
+          <option value="l">L (165+ cm)</option>
+          <option value="unknown">No height</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="resetChildFilters()" style="min-height:30px;padding:3px 10px;font-size:11.5px">Reset Filters</button>
+      </div>
+    </div>
+    <div class="ch-controls-bar mb-10">
+      <div class="ch-status-chips" id="childStatusChips">
+        <button type="button" class="on" data-st="active" onclick="setChildStatusChip('active')">Active</button>
+        <button type="button" data-st="inactive" onclick="setChildStatusChip('inactive')">Inactive</button>
+        <button type="button" data-st="all" onclick="setChildStatusChip('all')">All</button>
+      </div>
+      <button type="button" class="ch-sort-btn" id="childSortBtn" onclick="cycleChildSort()" title="Tap to change sort order">⇅ Name</button>
+    </div>
     <div id="childrenList"></div>
   </section>
     <section class="view" id="view-events">
@@ -4665,73 +5314,93 @@ try {
       <button class="btn btn-sm btn-primary" onclick="openEventModal()">+ Add</button>
     </div>
 
-    <div class="segmented mb-8" id="eventsMode" role="radiogroup" aria-label="Period">
+    <div class="ev-mode-pills mb-8" id="eventsMode" role="radiogroup" aria-label="Period">
       <button type="button" data-mode="week" onclick="setEventsMode('week')">Week</button>
       <button type="button" data-mode="month" onclick="setEventsMode('month')">Month</button>
       <button type="button" data-mode="year" onclick="setEventsMode('year')">Year</button>
     </div>
-    <div class="range-bar mb-12">
-      <button class="icon-btn" aria-label="Previous" onclick="stepEvents(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="range-label" id="eventsLabel" onclick="eventsToday()" title="Back to today"></button>
-      <button class="icon-btn" aria-label="Next" onclick="stepEvents(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+
+    <div class="card ev-cal-card" id="eventsCalendarCard">
+      <div class="ev-cal-hdr">
+        <button type="button" class="ev-cal-nav" aria-label="Previous" onclick="stepEvents(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="ev-cal-label" id="eventsLabel" onclick="eventsToday()" title="Jump to today"></button>
+        <button type="button" class="ev-cal-nav" aria-label="Next" onclick="stepEvents(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div id="eventsCalGrid"></div>
     </div>
 
-    <div id="eventsList"></div>
+    <button class="btn btn-primary btn-block" style="margin-bottom:18px" onclick="openQuickAttendance()">✓ Take Attendance for New Event</button>
 
-    <button class="btn btn-secondary btn-block mb-12" onclick="openQuickAttendance()">Take attendance for a new event</button>
+    <div class="card" style="padding:11px 12px">
+      <div class="flex-between mb-8">
+        <div class="card-title" style="margin:0"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Upcoming Events</div>
+        <span class="ev-bday-cnt" id="eventsListCount">0</span>
+      </div>
+      <div id="eventsList" class="ev-scroll-list"></div>
+    </div>
+
+    <details class="card ev-bday-acc" id="eventsBirthdaysAcc">
+      <summary class="ev-bday-sum">
+        <span style="display:flex;align-items:center;gap:8px"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Upcoming Birthdays</span>
+        <span class="ev-bday-cnt" id="eventsBdayCount">0</span>
+      </summary>
+      <div id="eventsBirthdays" class="ev-scroll-list mt-8"></div>
+    </details>
 
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Year plan tools</div>
       <div class="tool-grid">
-        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()">Repeating event</button>
-        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')">Import CSV</button>
-        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())">Year plan PDF</button>
-        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()">Export CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="openRepeatingEvent()">🔁 Repeating</button>
+        <button class="btn btn-sm btn-secondary" onclick="openImportHub('events')">📥 Import CSV</button>
+        <button class="btn btn-sm btn-secondary" onclick="downloadYearPlanPdf(eventsView.anchor.getFullYear())">📄 Year Plan PDF</button>
+        <button class="btn btn-sm btn-secondary" onclick="exportEventsCSV()">📤 Export CSV</button>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span> Birthdays</div>
-      <div id="eventsBirthdays"></div>
     </div>
   </section>
     <section class="view" id="view-assignment">
-    <div class="section-title"><span class="sec-icon sec-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Mass Assignment</div>
+    <div class="flex-between mb-10">
+      <div class="section-title" style="margin:0"><span class="sec-icon sec-green"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Mass Assignment</div>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="openAssignRulesModal()" style="min-height:34px;padding:4px 10px">⚙ Rules</button>
+    </div>
+    <div class="data-grid-2" style="margin-bottom:14px">
+      <button type="button" class="btn btn-sm btn-primary" onclick="runSmartAssign('fill')">✨ Smart Auto-Assign</button>
+      <button type="button" class="btn btn-sm btn-secondary" onclick="runSmartAssign('rotate')">🔄 Rotate Duties</button>
+    </div>
     <div class="form-group">
       <label class="form-label">Select Weekday</label>
       <div class="selector-group" id="assignDayPills"></div>
     </div>
     <div class="form-group">
       <label class="form-label">Select Mass Time</label>
-      <div class="selector-group" id="assignTimePills"></div>
+      <div class="selector-group selector-grid-3" id="assignTimePills"></div>
     </div>
     <div id="assignmentContent"></div>
   </section>
     <section class="view" id="view-attendance">
     <div class="section-title"><span class="sec-icon sec-crimson"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass Attendance</div>
-    <div class="card">
+    <div class="card" id="attOpenCard">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span> Open Register</div>
-      <div class="form-group">
-        <label class="form-label">① Select Weekday</label>
-        <div class="selector-group" id="attDayPills"></div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">② Select Mass Time</label>
-        <div class="selector-group" id="attTimePills"></div>
-      </div>
-      <div class="period-step-row">
-        <button type="button" class="period-step-btn" onclick="stepAttMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="form-row">
-          <div class="form-group" style="margin:0">
-            <label class="form-label">③ Month</label>
-            <select class="form-select" id="attMonthSel" onchange="onAttPeriodChange()"></select>
-          </div>
-          <div class="form-group" style="margin:0">
-            <label class="form-label">④ Year</label>
-            <select class="form-select" id="attYearSel" onchange="onAttPeriodChange()"></select>
+      <div id="attOpenSummaryBar" class="lv-picked-bar mb-8" style="display:none"></div>
+      <div id="attPeriodDayWrap">
+        <div class="form-group" style="margin-bottom:10px">
+          <label class="form-label">① Month &amp; Year</label>
+          <div class="period-step-row">
+            <button type="button" class="period-step-btn" onclick="stepAttMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="my-combo">
+              <select class="form-select" id="attMonthSel" onchange="onAttPeriodChange()" aria-label="Month"></select>
+              <select class="form-select" id="attYearSel" onchange="onAttPeriodChange()" aria-label="Year"></select>
+            </div>
+            <button type="button" class="period-step-btn" onclick="stepAttMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
-        <button type="button" class="period-step-btn" onclick="stepAttMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="form-group">
+          <label class="form-label">② Select Weekday</label>
+          <div class="selector-group" id="attDayPills"></div>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:8px">
+        <label class="form-label">③ Select Mass</label>
+        <div class="selector-group selector-grid-3" id="attTimePills"></div>
       </div>
       <button class="btn btn-primary btn-block mt-8" id="attOpenBtn" onclick="loadMassAttendance()">📖 Open Register</button>
     </div>
@@ -4743,52 +5412,64 @@ try {
     </div>
   </section>
     <section class="view" id="view-reports">
-    <div class="section-title"><span class="sec-icon sec-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</div>
-    <div class="segmented mb-12" id="reportModeSeg" role="radiogroup" aria-label="Report type">
+    <div class="flex-between rep-gap">
+      <div class="section-title" style="margin:0"><span class="sec-icon sec-gold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Reports</div>
+      <button type="button" class="btn btn-ghost btn-sm" id="repExportsToggleBtn" onclick="toggleReportExports()" aria-expanded="false">📄 PDFs &amp; Share ▾</button>
+    </div>
+
+    <div class="rep-exports-panel rep-gap" id="reportExportsPanel" style="display:none">
+      <div id="reportWeeklyActions" style="display:none">
+        <div class="rep-exp-lbl">Duty Roster Form</div>
+        <button type="button" class="btn btn-secondary btn-block mb-12" onclick="generateWeeklyRoster()">📄 Duty Roster PDF</button>
+      </div>
+      <div id="reportMonthlyActions">
+        <div class="rep-exp-lbl">Duty Roster Form</div>
+        <div id="rosterMassOptions" class="mb-12">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button type="button" class="rep-exp-row" onclick="rosChooseMonSat()">
+              <span>📅 Monday to Saturday</span><span class="rep-exp-hint">Select Mass ▾</span>
+            </button>
+            <div id="rosterMonSatMasses" style="display:none"></div>
+            <button type="button" class="rep-exp-row rep-exp-sun" onclick="generateSundayRoster()">
+              <span>⭐ Sunday (All Masses)</span><span class="rep-exp-badge">1 Page PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="reportParishSection">
+        <div class="rep-exp-lbl">Mass, Meeting</div>
+        <div id="reportParishActions"></div>
+      </div>
+    </div>
+
+    <div class="segmented rep-gap" id="reportModeSeg" role="radiogroup" aria-label="Report type">
       <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
       <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
       <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
     </div>
-    <div class="range-bar mb-12" id="reportWeekBar" style="display:none">
-      <button type="button" class="icon-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
-      <button type="button" class="icon-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="period-step-row mb-12" id="reportPeriodRow">
-      <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportMonth(-1)" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="form-row">
-        <div class="form-group" id="reportMonthWrap" style="margin:0">
-          <label class="form-label">Month</label>
-          <select class="form-select" id="reportMonth" onchange="onReportPeriodChange()"></select>
-        </div>
-        <div class="form-group" style="margin:0">
-          <label class="form-label">Year</label>
-          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()"></select>
-        </div>
+
+    <div class="rep-period-action-row rep-gap" id="reportWeekBar" style="display:none">
+      <div class="range-bar" style="flex:1;min-width:0">
+        <button type="button" class="period-step-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
+        <button type="button" class="period-step-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
-      <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportMonth(1)" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="btn btn-primary rep-view-btn" onclick="generateWeeklyReport()">View</button>
     </div>
-    <div id="reportWeeklyActions" style="display:none">
-      <button type="button" class="btn btn-primary btn-block mb-8" onclick="generateWeeklyReport()">📊 Generate Weekly Report</button>
-      <button type="button" class="btn btn-ghost btn-block mb-8" onclick="generateWeeklyRoster()" style="border:1.5px solid rgba(var(--p2-rgb),.3);color:var(--ink-b);font-weight:700">📄 Weekly Duty Roster PDF (A4 Landscape)</button>
-    </div>
-    <div id="reportMonthlyActions">
-      <button type="button" class="btn btn-primary btn-block mb-8" onclick="generateReport()">📊 Generate Report</button>
-      <button type="button" class="btn btn-ghost btn-block mb-8" onclick="showRosterOptions()" id="rosterBtn" style="border:1.5px solid rgba(var(--p2-rgb),.3);color:var(--ink-b);font-weight:700">📄 Duty Roster PDF</button>
-      <div id="rosterMassOptions" style="display:none;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--r-md);padding:14px;margin-bottom:8px">
-        <div style="font-size:var(--fs-1);font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.9px;margin-bottom:10px">Duty Roster &mdash; month &amp; year from above</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <button type="button" onclick="rosChooseMonSat()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(var(--p2-rgb),.25);background:rgba(var(--p2-rgb),.06);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--ink-p);text-align:left">
-            <span>📅 Monday to Saturday</span><span style="font-size:11px;font-weight:600;color:var(--t3)">Select Mass ▾</span>
-          </button>
-          <div id="rosterMonSatMasses" style="display:none"></div>
-          <button type="button" onclick="generateSundayRoster()" style="display:flex;align-items:center;justify-content:space-between;padding:12px 13px;border-radius:10px;border:1.5px solid rgba(180,90,0,.28);background:rgba(255,200,50,.08);font-size:var(--fs-2);font-weight:700;cursor:pointer;font-family:var(--sans);color:var(--late);text-align:left">
-            <span>⭐ Sunday</span><span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(180,90,0,.12);color:var(--late)">★ All Masses · 1 Page</span>
-          </button>
+
+    <div class="rep-period-action-row rep-gap" id="reportPeriodRow">
+      <div class="period-step-row" style="flex:1;min-width:0">
+        <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="my-combo rep-my-center">
+          <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
+          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
         </div>
+        <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
+      <button type="button" class="btn btn-primary rep-view-btn" onclick="renderCurrentReport()">View</button>
     </div>
-    <div id="reportContent"></div>
+
+    <div id="reportContent" class="rep-content-stack"></div>
   </section>
     <section class="view" id="view-data">
     <div class="section-title"><span class="sec-icon sec-purple"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"/></svg></span> Data Centre</div>
@@ -4807,8 +5488,8 @@ try {
         <p class="data-card-sub">Preview every row, auto-match columns, assign Masses automatically, and undo the last import anytime.</p>
         <button type="button" class="btn btn-primary btn-block mb-8" onclick="openImportHub()">Open Smart Import Centre</button>
         <div class="data-grid-2">
-          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">⬇️ Children Template</button>
-          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">⬇️ Year Plan Template</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('children')">⬇️ Children CSV</button>
+          <button type="button" class="btn btn-secondary" onclick="downloadImportTemplate('events')">⬇️ Year Plan CSV</button>
         </div>
         <details class="data-guide">
           <summary>SurveyHeart &amp; Google Forms Guide</summary>
@@ -5032,11 +5713,16 @@ try {
     </div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leave"/></svg></span> Online Leave Requests</div>
-      <p class="data-card-sub">Parents fill a Google Form using the child's Server ID; tap "Check now" on the Leave screen whenever you want to fetch new requests. See Pavaratty_LeaveRequests_AppsScript.gs for the one-time setup.</p>
+      <p class="data-card-sub">Parents submit leave via Google Form; tap "Check now" on the Leave screen whenever you want to fetch.</p>
       <button type="button" class="btn btn-secondary btn-block mb-8" onclick="lrAssignIdsNow()">Give every child a Server ID</button>
-      <div class="form-group"><label class="form-label">Web app URL (ends in /exec)</label><input class="form-input" id="lrUrlInput" placeholder="https://script.google.com/macros/s/.../exec"></div>
-      <div class="form-group"><label class="form-label">Secret key</label><input class="form-input" id="lrKeyInput" placeholder="the SECRET_KEY you set in the script"></div>
-      <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
+      <details class="data-guide">
+        <summary>Configure Google Sheet Bridge</summary>
+        <div class="data-guide-body">
+          <div class="form-group"><label class="form-label">Web app URL (ends in /exec)</label><input class="form-input" id="lrUrlInput" placeholder="https://script.google.com/macros/s/.../exec"></div>
+          <div class="form-group"><label class="form-label">Secret key</label><input class="form-input" id="lrKeyInput" placeholder="the SECRET_KEY you set in the script"></div>
+          <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
+        </div>
+      </details>
       <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
     </div>
     <div class="settings-group-lbl">Security &amp; About</div>
@@ -5060,7 +5746,7 @@ try {
     </div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> About Altar Boys</div>
-      <div style="font-size:var(--fs-2);font-weight:700;color:var(--t1);margin-bottom:2px">Altar Boys &middot; v9.0</div>
+      <div style="font-size:var(--fs-2);font-weight:700;color:var(--t1);margin-bottom:2px">Altar Boys &middot; v10.0</div>
       <div class="text-sm text-muted mb-12" style="line-height:1.55">Created by <strong>SAMURAI</strong> (Samuel Neelamkavil).<br>Need help, parish customization, or feedback? Reach out anytime.</div>
       <div class="data-grid-2">
         <a class="btn btn-secondary" href="mailto:samuelneelamkavil@gmail.com?subject=Altar%20Boys%20App%20Support" style="text-decoration:none;text-align:center">✉ Email</a>
@@ -6940,6 +7626,268 @@ function attendanceStats(rows) {
     return s;
 }
 
+/* ===== domain/auto-assign.js ===== */
+/**
+ * SMART AUTO-ASSIGN & ROTATION ENGINE (Pure Domain Module — Zero DOM Coupling)
+ *
+ * Rules stored in settings under 'assignRules':
+ *   - defaultCapacity: minimum servers required per Mass (3; having more is allowed)
+ *   - massCapacities:  { "Sunday|10:00 am": 5, "Monday|05:30 am": 4 }
+ *   - classQuotas:     { "10": { max: 3, minMorning: 1, minNight: 1 }, ... } (also accepts legacy number)
+ *   - mandatoryRules:  [{ day, mt, cid }]
+ *   - defaultQuota:    default max Masses/week for classes without a custom rule (3)
+ *   - rotationMode:    'weekly' | 'monthly'
+ *
+ * Time Buckets (auto-detected from Mass clock time):
+ *   - 'morning': before 12:00 PM (AM Masses, e.g. 5:30 am, 7:30 am, 10:00 am)
+ *   - 'night':   4:00 PM or later (Evening/Night Masses, e.g. 5:00 pm, 7:00 pm)
+ */
+
+const DEFAULT_ASSIGN_RULES = {
+    defaultCapacity: 3,
+    massCapacities: {},
+    classQuotas: {},
+    mandatoryRules: [],
+    defaultQuota: 3,
+    rotationMode: 'weekly'
+};
+
+function normalizeClassRule(raw, defaultMax) {
+    const defM = Math.max(1, Math.min(14, parseInt(defaultMax, 10) || 3));
+    if (typeof raw === 'number' || typeof raw === 'string') {
+        const m = parseInt(raw, 10);
+        return { max: isFinite(m) ? Math.max(0, Math.min(14, m)) : defM, minMorning: 0, minNight: 0 };
+    }
+    if (raw && typeof raw === 'object') {
+        const m = parseInt(raw.max, 10);
+        const am = parseInt(raw.minMorning, 10);
+        const pm = parseInt(raw.minNight, 10);
+        return {
+            max: isFinite(m) ? Math.max(0, Math.min(14, m)) : defM,
+            minMorning: isFinite(am) ? Math.max(0, Math.min(7, am)) : 0,
+            minNight: isFinite(pm) ? Math.max(0, Math.min(7, pm)) : 0
+        };
+    }
+    return { max: defM, minMorning: 0, minNight: 0 };
+}
+
+function normalizeAssignRules(raw) {
+    const r = Object.assign({}, DEFAULT_ASSIGN_RULES, raw || {});
+    r.defaultCapacity = Math.max(1, Math.min(12, parseInt(r.defaultCapacity, 10) || 3));
+    r.defaultQuota = Math.max(1, Math.min(14, parseInt(r.defaultQuota, 10) || 3));
+    r.rotationMode = r.rotationMode === 'monthly' ? 'monthly' : 'weekly';
+    r.massCapacities = (r.massCapacities && typeof r.massCapacities === 'object') ? Object.assign({}, r.massCapacities) : {};
+    const normCQ = {};
+    if (r.classQuotas && typeof r.classQuotas === 'object') {
+        Object.keys(r.classQuotas).forEach(k => {
+            const ck = String(k || '').replace(/[^0-9a-z]/gi, '').trim();
+            if (ck) normCQ[ck] = normalizeClassRule(r.classQuotas[k], r.defaultQuota);
+        });
+    }
+    r.classQuotas = normCQ;
+    r.mandatoryRules = Array.isArray(r.mandatoryRules)
+        ? r.mandatoryRules.filter(x => x && x.day && x.mt && x.cid).map(x => ({ day: String(x.day), mt: String(x.mt), cid: String(x.cid) }))
+        : [];
+    return r;
+}
+
+function massSlotKey(day, mt) {
+    return String(day || '') + '|' + String(mt || '').trim().toLowerCase();
+}
+
+function getMassCapacity(day, mt, rules) {
+    const r = normalizeAssignRules(rules);
+    const custom = parseInt(r.massCapacities[massSlotKey(day, mt)], 10);
+    return (custom >= 1 && custom <= 12) ? custom : r.defaultCapacity;
+}
+
+function getClassRule(klass, rules) {
+    const r = normalizeAssignRules(rules);
+    const k = String(klass || '').replace(/[^0-9a-z]/gi, '').trim();
+    if (k && r.classQuotas[k]) return r.classQuotas[k];
+    return { max: r.defaultQuota, minMorning: 0, minNight: 0 };
+}
+
+function getClassWeeklyQuota(klass, rules) {
+    return getClassRule(klass, rules).max;
+}
+
+/** Auto-detects 'morning' (<12:00 PM) vs 'night' (>=4:00 PM) from Mass time string. */
+function getMassTimeBucket(mt) {
+    const m = String(mt || '').trim().toLowerCase().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/);
+    if (!m) return 'morning';
+    let h = parseInt(m[1], 10);
+    const ap = m[3] || '';
+    if (ap === 'pm' && h < 12) h += 12;
+    if (ap === 'am' && h === 12) h = 0;
+    if (h < 12) return 'morning';
+    if (h >= 16) return 'night';
+    return 'afternoon';
+}
+
+function nextDateISOForWeekday(dayName, fromDate) {
+    const di = DAYS.indexOf(dayName);
+    if (di < 0) return '';
+    const d = fromDate ? new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate()) : new Date();
+    d.setHours(0, 0, 0, 0);
+    while (d.getDay() !== di) d.setDate(d.getDate() + 1);
+    return fmtDateISO(d);
+}
+
+function isSeniorOrExperienced(child) {
+    return child && (child.level === 'senior' || child.level === 'experienced');
+}
+
+function computeSmartAssignments(opts) {
+    const rules = normalizeAssignRules(opts.rules);
+    const mode = opts.mode === 'rotate' ? 'rotate' : 'fill';
+    const active = (opts.children || []).filter(c => c.status === 'active');
+    const masses = opts.masses || {};
+    const existing = Array.isArray(opts.existing) ? opts.existing : [];
+    const attendance = Array.isArray(opts.attendance) ? opts.attendance : [];
+    const fromDate = opts.fromDate || new Date();
+
+    const leaveSet = new Set();
+    massDays(masses).forEach(day => {
+        const ds = nextDateISOForWeekday(day, fromDate);
+        attendance.forEach(a => {
+            if (a.type === 'mass' && a.status === 'leave' && a.date === ds) {
+                leaveSet.add(a.cid + '|' + day + '|' + String(a.mt || '').trim().toLowerCase());
+            }
+        });
+    });
+
+    const prevSlotOwners = new Set();
+    existing.forEach(a => prevSlotOwners.add(a.cid + '|' + massSlotKey(a.day, a.mt)));
+
+    const result = mode === 'fill' ? existing.map(a => Object.assign({}, a)) : [];
+    const dutyCounts = {}, morningCounts = {}, nightCounts = {};
+    const dayBusy = new Set();
+    active.forEach(c => { dutyCounts[c.id] = 0; morningCounts[c.id] = 0; nightCounts[c.id] = 0; });
+
+    const trackAdd = (cid, day, mt) => {
+        if (dutyCounts[cid] !== undefined) dutyCounts[cid]++;
+        const b = getMassTimeBucket(mt);
+        if (b === 'morning' && morningCounts[cid] !== undefined) morningCounts[cid]++;
+        if (b === 'night' && nightCounts[cid] !== undefined) nightCounts[cid]++;
+        dayBusy.add(cid + '|' + day);
+    };
+    result.forEach(a => trackAdd(a.cid, a.day, a.mt));
+
+    let addedCount = 0, leaveExcluded = 0, seniorCovered = 0, totalSlots = 0, quotaCapped = 0, mandatoryApplied = 0;
+    const warnings = [];
+
+    /* Step 1: Apply Mandatory Child-to-Mass Rules FIRST (compulsory unless on Leave) */
+    rules.mandatoryRules.forEach(mr => {
+        const child = active.find(c => c.id === mr.cid);
+        if (!child) return;
+        const slotNorm = String(mr.mt || '').trim().toLowerCase();
+        if (leaveSet.has(child.id + '|' + mr.day + '|' + slotNorm)) { leaveExcluded++; return; }
+        if (result.some(a => a.day === mr.day && a.mt === mr.mt && a.cid === child.id)) { mandatoryApplied++; return; }
+        result.push({ id: uuid(), day: mr.day, mt: mr.mt, cid: child.id, isHeadBoy: false });
+        trackAdd(child.id, mr.day, mr.mt);
+        addedCount++;
+        mandatoryApplied++;
+    });
+
+    /* Step 2: Fill every Mass up to at least its MINIMUM server count, prioritizing Senior + AM/PM class timing goals */
+    massDays(masses).forEach(day => {
+        (masses[day] || []).forEach(mt => {
+            totalSlots++;
+            const cap = getMassCapacity(day, mt, rules);
+            const bucket = getMassTimeBucket(mt);
+            const slotNorm = String(mt || '').trim().toLowerCase();
+            const current = result.filter(a => a.day === day && a.mt === mt);
+            let hasSenior = current.some(a => isSeniorOrExperienced(active.find(x => x.id === a.cid)));
+
+            while (current.length < cap) {
+                const needSeniorNow = !hasSenior;
+                const candidates = active.filter(c => {
+                    if (current.some(a => a.cid === c.id)) return false;
+                    if (dayBusy.has(c.id + '|' + day)) return false;
+                    if (leaveSet.has(c.id + '|' + day + '|' + slotNorm)) { leaveExcluded++; return false; }
+                    const cr = getClassRule(c.class, rules);
+                    if ((dutyCounts[c.id] || 0) >= cr.max) { quotaCapped++; return false; }
+                    return true;
+                });
+                if (!candidates.length) {
+                    warnings.push(day.slice(0, 3) + ' ' + mt + ': only ' + current.length + '/' + cap + ' servers available');
+                    break;
+                }
+
+                /* Soft-priority bucket score:
+                   0 = child needs this time bucket (AM/PM) -> boost to front
+                   1 = neutral (no unmet timing conflict)
+                   2 = child still needs the OTHER time bucket -> save for that bucket
+                   3 = child's remaining weekly quota is strictly needed for the OTHER bucket -> hold back */
+                const needsBucket = c => {
+                    const cr = getClassRule(c.class, rules);
+                    const rem = cr.max - (dutyCounts[c.id] || 0);
+                    const needAM = Math.max(0, cr.minMorning - (morningCounts[c.id] || 0));
+                    const needPM = Math.max(0, cr.minNight - (nightCounts[c.id] || 0));
+                    if (bucket === 'morning' && needAM > 0) return 0;
+                    if (bucket === 'night' && needPM > 0) return 0;
+                    if (bucket !== 'night' && needPM > 0) return rem <= needPM ? 3 : 2;
+                    if (bucket !== 'morning' && needAM > 0) return rem <= needAM ? 3 : 2;
+                    return 1;
+                };
+
+                candidates.sort((a, b) => {
+                    if (needSeniorNow) {
+                        const sa = isSeniorOrExperienced(a) ? 0 : 1, sb = isSeniorOrExperienced(b) ? 0 : 1;
+                        if (sa !== sb) return sa - sb;
+                    }
+                    const ba = needsBucket(a), bb = needsBucket(b);
+                    if (ba !== bb) return ba - bb;
+                    if (mode === 'rotate') {
+                        const ra = prevSlotOwners.has(a.id + '|' + massSlotKey(day, mt)) ? 1 : 0;
+                        const rb = prevSlotOwners.has(b.id + '|' + massSlotKey(day, mt)) ? 1 : 0;
+                        if (ra !== rb) return ra - rb;
+                    }
+                    const ca = dutyCounts[a.id] || 0, cb = dutyCounts[b.id] || 0;
+                    if (ca !== cb) return ca - cb;
+                    return a.name.localeCompare(b.name);
+                });
+
+                const pick = candidates[0];
+                const rec = { id: uuid(), day: day, mt: mt, cid: pick.id, isHeadBoy: false };
+                result.push(rec);
+                current.push(rec);
+                trackAdd(pick.id, day, mt);
+                if (isSeniorOrExperienced(pick)) hasSenior = true;
+                addedCount++;
+            }
+
+            if (hasSenior) seniorCovered++;
+        });
+    });
+
+    /* Step 3: Soft validation report for any unmet Morning/Night class timing goals */
+    let unmetTiming = 0;
+    active.forEach(c => {
+        const cr = getClassRule(c.class, rules);
+        if ((cr.minMorning > 0 && (morningCounts[c.id] || 0) < cr.minMorning) ||
+            (cr.minNight > 0 && (nightCounts[c.id] || 0) < cr.minNight)) {
+            unmetTiming++;
+        }
+    });
+    if (unmetTiming > 0) {
+        warnings.push(unmetTiming + ' server(s) could not meet all Morning/Night class timing goals due to limited parish slots.');
+    }
+
+    return {
+        assignments: result,
+        addedCount,
+        mandatoryApplied,
+        seniorCovered,
+        totalSlots,
+        leaveExcluded,
+        quotaCapped,
+        unmetTiming,
+        rotationMode: rules.rotationMode,
+        warnings
+    };
+}
 /* ===== domain/messages.js ===== */
 /**
  * WHATSAPP MESSAGES (no screen code)
@@ -7418,6 +8366,12 @@ function openDutyRoster() {
     navTo('reports');
 }
 
+function openAssignForMass(day, time) {
+    assignDay = day;
+    assignTime = time;
+    navTo('assignment');
+}
+
 function todaysMassesHTML(masses, assignments, children, now) {
     const day = DAYS[now.getDay()], times = masses[day] || [];
     if (!times.length) return '<div class="text-muted text-sm">No Mass scheduled today.</div>';
@@ -7427,8 +8381,10 @@ function todaysMassesHTML(masses, assignments, children, now) {
             return c ? (a.isHeadBoy ? '<span title="Head boy">👑</span> ' : '') + esc(c.name) : '';
         }).filter(Boolean);
         const hasServers = names.length > 0;
-        return '<div class="tmr"><span class="tmr-time">' + esc(time) + '</span><span class="tmr-names">' + (hasServers ? names.join(', ') : '<span class="text-muted">No one assigned</span>') + '</span>' +
-            (hasServers ? '<button class="tmr-go" onclick="takeAttendance(\'' + day + '\',\'' + esc(time) + '\')">Take attendance</button>' : '') + '</div>';
+        const clickFn = hasServers
+            ? 'takeAttendance(\'' + day + '\',\'' + esc(time) + '\')'
+            : 'openAssignForMass(\'' + day + '\',\'' + esc(time) + '\')';
+        return '<div class="tmr" onclick="' + clickFn + '" style="cursor:pointer"><span class="tmr-time">' + esc(time) + '</span><span class="tmr-names">' + (hasServers ? names.join(', ') : '<span style="color:var(--ink-p);font-weight:600;font-size:var(--fs-1)">+ Assign servers</span>') + '</span><span style="color:var(--t3);font-weight:700;margin-left:auto">›</span></div>';
     }).join('');
 }
 
@@ -7478,10 +8434,20 @@ async function renderDashboard() {
     checkBackupBanner();
 }
 
+function dismissBackupBanner(e) {
+    if (e) e.stopPropagation();
+    try { sessionStorage.setItem('ab_bk_dismissed', '1'); } catch (_) {}
+    const banner = document.getElementById('backupBanner'), main = document.getElementById('appMain');
+    if (banner) banner.classList.remove('show');
+    if (main) main.classList.remove('has-banner');
+}
+
 async function checkBackupBanner() {
     const children = await dbGetAll('children');
     const banner = document.getElementById('backupBanner'), main = document.getElementById('appMain');
-    if (!children.length) {
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem('ab_bk_dismissed') === '1'; } catch (_) {}
+    if (!children.length || dismissed) {
         banner.classList.remove('show');
         main.classList.remove('has-banner');
         return;
@@ -7492,6 +8458,132 @@ async function checkBackupBanner() {
     main.classList.toggle('has-banner', overdue);
 }
 
+/* ===== features/children-filters.js ===== */
+/**
+ * Modular Children Directory Filter & Sort Engine:
+ *   - Streamlined Status Pills: Active | Inactive | All
+ *   - 1-Tap Header Sort Cycle: Name -> Age -> Height -> Attendance -> Seniority
+ *   - Collapsible Filter Drawer: Unit, Class, Priest Time (joinedUnder), Height
+ */
+
+const CHILD_SORT_CYCLE = [
+    { key: 'name', label: 'Name' },
+    { key: 'age', label: 'Age' },
+    { key: 'height', label: 'Height' },
+    { key: 'attendance', label: 'Attendance' },
+    { key: 'seniority', label: 'Seniority' }
+];
+let childStatusMode = 'active';
+let childSortMode = 'name';
+
+function toggleChildFilters() {
+    const dr = document.getElementById('childFilterDrawer');
+    const btn = document.getElementById('childFilterToggleBtn');
+    if (!dr || !btn) return;
+    const isOpen = dr.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function setChildStatusChip(statusVal) {
+    childStatusMode = statusVal || 'active';
+    renderChildrenTable();
+}
+
+function cycleChildSort() {
+    const idx = CHILD_SORT_CYCLE.findIndex(x => x.key === childSortMode);
+    childSortMode = CHILD_SORT_CYCLE[(idx + 1) % CHILD_SORT_CYCLE.length].key;
+    renderChildrenTable();
+}
+
+function resetChildFilters() {
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+    setVal('childSearch', '');
+    setVal('childUnitFilter', 'all');
+    setVal('childClassFilter', 'all');
+    setVal('childPriestFilter', 'all');
+    setVal('childHeightFilter', 'all');
+    childStatusMode = 'active';
+    childSortMode = 'name';
+    renderChildrenTable();
+}
+
+function matchesHeightFilter(heightCm, filterVal) {
+    if (!filterVal || filterVal === 'all') return true;
+    const h = parseFloat(heightCm);
+    if (!isFinite(h) || h <= 0) return filterVal === 'unknown';
+    if (filterVal === 'xs') return h < 135;
+    if (filterVal === 's') return h >= 135 && h < 150;
+    if (filterVal === 'm') return h >= 150 && h < 165;
+    if (filterVal === 'l') return h >= 165;
+    return true;
+}
+
+function populateChildFilterDropdowns(children) {
+    fillFilterOptions('childUnitFilter', [...new Set(children.map(c => c.unit).filter(Boolean))].sort(), 'All units');
+    fillFilterOptions('childClassFilter', [...new Set(children.map(c => c.class).filter(Boolean))].sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0)), 'All classes');
+    fillFilterOptions('childPriestFilter', [...new Set(children.map(c => c.joinedUnder).filter(Boolean))].sort(), 'All priest times');
+}
+
+function readChildFilterState() {
+    const val = (id, fb) => { const el = document.getElementById(id); return el ? el.value : fb; };
+    return {
+        q: val('childSearch', '').toLowerCase().trim(),
+        status: childStatusMode,
+        unit: val('childUnitFilter', 'all'),
+        klass: val('childClassFilter', 'all'),
+        priest: val('childPriestFilter', 'all'),
+        height: val('childHeightFilter', 'all'),
+        sort: childSortMode
+    };
+}
+
+function applyChildrenFilters(children, stats, st) {
+    const list = children.filter(c =>
+        (st.status === 'all' || (st.status === 'inactive' ? c.status !== 'active' : c.status === st.status)) &&
+        (st.unit === 'all' || c.unit === st.unit) &&
+        (st.klass === 'all' || c.class === st.klass) &&
+        (st.priest === 'all' || c.joinedUnder === st.priest) &&
+        matchesHeightFilter(c.heightCm, st.height) &&
+        (!st.q || [c.name, c.serverId, c.fatherName, c.motherName, c.phone1, c.phone2, c.school, c.unit, c.class, c.joinedUnder].join(' ').toLowerCase().includes(st.q))
+    );
+    list.sort((a, b) => {
+        if (st.sort === 'height') return (b.heightCm || 0) - (a.heightCm || 0);
+        const va = childSortValue(a, st.sort, stats), vb = childSortValue(b, st.sort, stats);
+        return va < vb ? -1 : va > vb ? 1 : 0;
+    });
+    return list;
+}
+
+function syncChildrenFilterUI(allChildren, filteredCount, st) {
+    const pill = document.getElementById('childActivePill');
+    if (pill) {
+        const lbl = st.status === 'active' ? 'Active' : (st.status === 'inactive' ? 'Inactive' : 'Total');
+        pill.textContent = filteredCount + ' ' + lbl;
+    }
+
+    document.querySelectorAll('#childStatusChips button').forEach(b => {
+        b.classList.toggle('on', b.dataset.st === st.status);
+    });
+
+    const sortBtn = document.getElementById('childSortBtn');
+    const sortObj = CHILD_SORT_CYCLE.find(x => x.key === st.sort) || CHILD_SORT_CYCLE[0];
+    if (sortBtn) {
+        sortBtn.textContent = '⇅ ' + sortObj.label;
+        sortBtn.classList.toggle('active', st.sort !== 'name');
+    }
+
+    let activeFilters = 0;
+    if (st.unit !== 'all') activeFilters++;
+    if (st.klass !== 'all') activeFilters++;
+    if (st.priest !== 'all') activeFilters++;
+    if (st.height !== 'all') activeFilters++;
+
+    const badge = document.getElementById('childFilterBadge');
+    const btn = document.getElementById('childFilterToggleBtn');
+    if (badge) { badge.style.display = activeFilters ? 'inline-flex' : 'none'; badge.textContent = String(activeFilters); }
+    if (btn) btn.classList.toggle('has-active', activeFilters > 0);
+}
 /* ===== features/children.js ===== */
 /**
  * CHILDREN: list, add/edit form and profile card.
@@ -7535,9 +8627,11 @@ function childRowHTML(c, stat) {
     const age = getAge(c.dob);
     const size = sizeFromHeight(c.heightCm);
     const sub = [c.class ? 'Class ' + c.class : '', c.unit, size ? 'Size ' + size : ''].filter(Boolean).join(' · ');
+    const sidHtml = c.serverId ? '<span class="chip chip-id">' + esc(c.serverId) + '</span>' : '';
+    const ageHtml = age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '';
     return '<div class="child-row" onclick="openProfile(\'' + c.id + '\')">' +
         '<div class="avatar">' + esc(childInitials(c.name)) + '</div>' +
-        '<div class="child-main"><div class="child-name">' + esc(c.name) + ' <span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? ' <span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') + '</div>' +
+        '<div class="child-main"><div class="child-name"><span class="child-name-txt">' + esc(c.name) + '</span>' + sidHtml + ageHtml + '</div>' +
         '<div class="child-sub">' + esc(sub || '—') + '</div></div>' +
         '<span class="att-dot ' + attendanceDotClass(stat && stat.pct) + '" title="' + (stat ? stat.pct + '% Mass attendance' : 'No attendance yet') + '"></span>' +
         '<button class="icon-btn" aria-label="Mark leave for ' + esc(c.name) + '" onclick="event.stopPropagation();openLeaveFor(\'' + c.id + '\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-leave"/></svg></button></div>';
@@ -7546,21 +8640,15 @@ function childRowHTML(c, stat) {
 async function renderChildrenTable() {
     const children = (await dbGetAll('children')).map(normalizeChild);
     const stats = massAttendanceByChild(await dbGetAll('attendance'));
-    fillFilterOptions('childUnitFilter', [...new Set(children.map(c => c.unit).filter(Boolean))].sort(), 'All units');
-    fillFilterOptions('childClassFilter', [...new Set(children.map(c => c.class).filter(Boolean))].sort((a, b) => (parseInt(a) || 0) - (parseInt(b) || 0)), 'All classes');
-    const q = document.getElementById('childSearch').value.toLowerCase().trim();
-    const status = document.getElementById('childStatusFilter').value, unit = document.getElementById('childUnitFilter').value;
-    const klass = document.getElementById('childClassFilter').value, mode = document.getElementById('childSort').value;
-    const list = children.filter(c =>
-        (status === 'all' || c.status === status) && (unit === 'all' || c.unit === unit) && (klass === 'all' || c.class === klass) &&
-        (!q || [c.name, c.fatherName, c.motherName, c.phone1, c.phone2, c.school, c.unit, c.class].join(' ').toLowerCase().includes(q)));
-    list.sort((a, b) => childSortValue(a, mode, stats) < childSortValue(b, mode, stats) ? -1 : 1);
-    document.getElementById('childCount').textContent = list.length + (list.length === 1 ? ' child' : ' children');
+    populateChildFilterDropdowns(children);
+    const st = readChildFilterState();
+    const list = applyChildrenFilters(children, stats, st);
+    syncChildrenFilterUI(children, list.length, st);
     document.getElementById('childrenList').innerHTML = list.length
         ? list.map(c => childRowHTML(c, stats[c.id])).join('')
         : '<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></div>' +
           '<div>' + (children.length ? 'No child matches these filters' : 'No children yet') + '</div>' +
-          (children.length ? '' : '<button class="btn btn-sm btn-primary mt-12" onclick="openChildModal()">+ Add the first child</button>' +
+          (children.length ? '<button class="btn btn-sm btn-secondary mt-12" onclick="resetChildFilters()">Reset Filters</button>' : '<button class="btn btn-sm btn-primary mt-12" onclick="openChildModal()">+ Add the first child</button>' +
           '<button class="btn btn-sm btn-secondary mt-12" onclick="openImportHub()">Import from CSV</button>') + '</div>';
 }
 
@@ -7598,7 +8686,6 @@ function childFormBody(c) {
         formGroup('cf_level', 'Level', '<select class="form-select" id="cf_level">' + levelOptions + '</select>', 'Each Mass should have at least one Experienced or Senior server.') +
         formGroup('cf_heightCm', 'Height (cm)', '<div class="flex gap-8" style="align-items:center">' + textInput('cf_heightCm', v.heightCm, 'type="number" inputmode="decimal" min="50" max="220" oninput="updateSizePreview()" style="flex:1"') + '<span class="size-pill" id="cf_sizePreview">' + esc(sizeFromHeight(v.heightCm) || '—') + '</span></div>', 'The uniform size (XS, S, M, L) is worked out from the height.') +
         formGroup('cf_status', 'Status', '<select class="form-select" id="cf_status">' + statusOptions + '</select>') +
-        '<div class="form-section">Notes</div>' +
         formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Optional notes.');
 }
 
@@ -7955,22 +9042,215 @@ async function shareWeeklyRosterWA() {
         '<div class="flex gap-8 mt-12"><button type="button" class="btn btn-primary btn-block" onclick="copyText(document.querySelector(\'.wa-preview\').textContent)">📋 Copy</button><a class="btn btn-secondary btn-block" href="https://wa.me/?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></div>');
 }
 
-/** Coverage of every Mass: how many servers are assigned against the 3 needed. */
+/** Coverage of every Mass inside a clean collapsible accordion (uses per-Mass custom capacities). */
 async function renderCoverage(assignments) {
     const masses = await getMasses();
-    let rows = '', short = 0, total = 0;
+    const rules = normalizeAssignRules(await getSetting('assignRules', null));
+    let rows = '', covered = 0, total = 0;
     massDays(masses).forEach(d => (masses[d] || []).forEach(t => {
+        const cap = getMassCapacity(d, t, rules);
         const n = assignments.filter(a => a.day === d && a.mt === t).length;
         total++;
-        const ok = n >= SERVERS_PER_MASS;
-        if (!ok)
-            short++;
-        rows += '<div class="checklist-item" style="cursor:pointer" onclick="pickAssignDay(\'' + d + '\');pickAssignTime(\'' + t + '\')"><span class="checklist-name">' + d.substring(0, 3) + ' ' + esc(t) + '</span><span class="text-sm" style="font-weight:700;color:' + (ok ? 'var(--present)' : 'var(--late)') + '">' + (ok ? '✓ ' + n + ' servers' : '⚠ ' + n + '/' + SERVERS_PER_MASS + ' — ' + (SERVERS_PER_MASS - n) + ' more needed') + '</span></div>';
+        const ok = n >= cap;
+        if (ok) covered++;
+        rows += '<div class="checklist-item" style="cursor:pointer" onclick="pickAssignDay(\'' + d + '\');pickAssignTime(\'' + t + '\')"><span class="checklist-name">' + d.substring(0, 3) + ' ' + esc(t) + '</span><span class="text-sm" style="font-weight:700;color:' + (ok ? 'var(--present)' : 'var(--late)') + '">' + (ok ? '✓ ' + n + '/' + cap : '⚠ ' + n + '/' + cap + ' — ' + (cap - n) + ' needed') + '</span></div>';
     }));
     if (!total)
         return '';
-    const head = short ? '<div class="warn-note">' + short + ' of ' + total + ' Masses have fewer than ' + SERVERS_PER_MASS + ' servers. Every Mass needs one for Prayer, one for Lekhanam and one for Dhoopam.</div>' : '<div class="text-sm text-muted mb-8">All Masses have the ' + SERVERS_PER_MASS + ' servers they need.</div>';
-    return '<div class="card"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass coverage (3 duties each)</div>' + head + rows + '</div>';
+    const short = total - covered;
+    const head = short
+        ? '<div class="warn-note mb-8">' + short + ' of ' + total + ' Masses need more servers. Tap any Mass below to assign, or tap ✨ Smart Auto-Assign above.</div>'
+        : '<div class="text-sm text-muted mb-8">All ' + total + ' Masses meet their required server capacity.</div>';
+    return '<details class="card ev-bday-acc"><summary class="ev-bday-sum"><span style="display:flex;align-items:center;gap:8px"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass Coverage</span><span class="ev-bday-cnt">' + covered + '/' + total + ' ▾</span></summary><div class="mt-8">' + head + rows + '</div></details>';
+}
+
+let _pendingSmartPlan = null;
+let _editRules = null;
+let _editRuleChildren = [];
+let _editRuleMasses = {};
+
+function renderDynamicRulesLists() {
+    if (!_editRules) return;
+    /* 1. Dynamic Mass-Specific Minimum Server Rules */
+    const mcBox = document.getElementById('ar_massCapList');
+    if (mcBox) {
+        const mKeys = Object.keys(_editRules.massCapacities || {}).sort();
+        mcBox.innerHTML = mKeys.length
+            ? mKeys.map(k => {
+                const p = k.split('|');
+                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">⛪ ' + esc((p[0] || '').slice(0, 3)) + ' ' + esc(p[1] || '') + ' — <b>Min ' + _editRules.massCapacities[k] + '</b> servers</span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveMassCap(\'' + esc(k) + '\')">✕</button></div>';
+            }).join('')
+            : '<div class="text-sm text-muted">All Masses use the default minimum above.</div>';
+    }
+    /* 2. Dynamic Class Weekly & Morning/Night Timing Rules */
+    const cqBox = document.getElementById('ar_classList');
+    if (cqBox) {
+        const keys = Object.keys(_editRules.classQuotas).sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0));
+        cqBox.innerHTML = keys.length
+            ? keys.map(k => {
+                const cr = normalizeClassRule(_editRules.classQuotas[k], _editRules.defaultQuota);
+                const sub = (cr.minMorning || cr.minNight)
+                    ? ' <span class="text-muted">(' + [cr.minMorning ? '☀≥' + cr.minMorning : '', cr.minNight ? '🌙≥' + cr.minNight : ''].filter(Boolean).join(' · ') + ')</span>'
+                    : '';
+                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">Class ' + esc(k) + ' · Max ' + cr.max + '/wk' + sub + '</span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveClassRule(\'' + esc(k) + '\')">✕</button></div>';
+            }).join('')
+            : '<div class="text-sm text-muted">No custom class rules yet. Add any class above.</div>';
+    }
+    /* 3. Dynamic Mandatory Mass Rules List */
+    const mrBox = document.getElementById('ar_mandList');
+    if (mrBox) {
+        mrBox.innerHTML = _editRules.mandatoryRules.length
+            ? _editRules.mandatoryRules.map((m, i) => {
+                const ch = _editRuleChildren.find(c => c.id === m.cid);
+                const cname = ch ? ch.name : '(removed child)';
+                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">' + esc(m.day.slice(0, 3)) + ' ' + esc(m.mt) + ' · <b>' + esc(cname) + '</b></span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveMandRule(' + i + ')">✕</button></div>';
+            }).join('')
+            : '<div class="text-sm text-muted">No mandatory server rules yet.</div>';
+    }
+}
+
+function arAddMassCap() {
+    const slot = String(document.getElementById('ar_capSlot').value || '');
+    const minN = parseInt(document.getElementById('ar_capMin').value, 10);
+    if (!slot) { toast('Select a Mass first', 'warning'); return; }
+    const p = slot.split('|');
+    _editRules.massCapacities[massSlotKey(p[0], p[1])] = isFinite(minN) ? Math.max(1, Math.min(12, minN)) : 3;
+    renderDynamicRulesLists();
+}
+
+function arRemoveMassCap(key) {
+    delete _editRules.massCapacities[key];
+    renderDynamicRulesLists();
+}
+
+function arAddClassRule() {
+    const cls = String(document.getElementById('ar_newClass').value || '').trim();
+    const maxW = parseInt(document.getElementById('ar_newClassMax').value, 10);
+    const minAM = parseInt(document.getElementById('ar_newClassAM').value, 10);
+    const minPM = parseInt(document.getElementById('ar_newClassPM').value, 10);
+    if (!cls) { toast('Select a class first', 'warning'); return; }
+    _editRules.classQuotas[cls] = {
+        max: isFinite(maxW) ? Math.max(0, Math.min(14, maxW)) : 3,
+        minMorning: isFinite(minAM) ? Math.max(0, Math.min(7, minAM)) : 0,
+        minNight: isFinite(minPM) ? Math.max(0, Math.min(7, minPM)) : 0
+    };
+    renderDynamicRulesLists();
+}
+
+function arRemoveClassRule(cls) {
+    delete _editRules.classQuotas[cls];
+    renderDynamicRulesLists();
+}
+
+function arAddMandRule() {
+    const slot = String(document.getElementById('ar_mandSlot').value || '');
+    const cid = String(document.getElementById('ar_mandChild').value || '');
+    if (!slot || !cid) { toast('Select both a Mass and a child', 'warning'); return; }
+    const parts = slot.split('|');
+    const day = parts[0], mt = parts[1];
+    if (!_editRules.mandatoryRules.some(m => m.day === day && m.mt === mt && m.cid === cid)) {
+        _editRules.mandatoryRules.push({ day, mt, cid });
+    }
+    renderDynamicRulesLists();
+}
+
+function arRemoveMandRule(idx) {
+    _editRules.mandatoryRules.splice(idx, 1);
+    renderDynamicRulesLists();
+}
+
+async function openAssignRulesModal() {
+    const [rawRules, childrenRaw, masses] = await Promise.all([
+        getSetting('assignRules', null), dbGetAll('children'), getMasses()
+    ]);
+    _editRules = normalizeAssignRules(rawRules);
+    _editRuleChildren = childrenRaw.map(normalizeChild).filter(c => c.status === 'active').sort((a, b) => a.name.localeCompare(b.name));
+    _editRuleMasses = masses;
+
+    const allClasses = [...new Set([...['5','6','7','8','9','10','11','12'], ..._editRuleChildren.map(c => String(c.class || '').trim()).filter(Boolean)])].sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0));
+    const massOpts = [];
+    massDays(masses).forEach(d => (masses[d] || []).forEach(t => massOpts.push('<option value="' + esc(d + '|' + t) + '">' + esc(d.slice(0, 3) + ' ' + t) + '</option>')));
+    const childOpts = _editRuleChildren.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.class ? ' (Cl ' + esc(c.class) + ')' : '') + '</option>').join('');
+
+    let body = '<div class="text-sm text-muted mb-10">Set default minimum servers, custom minimums per Mass, dynamic class Morning/Night goals, and mandatory servers.</div>';
+    body += '<div class="form-row">' +
+        formGroup('ar_defCap', 'Default Min / Mass', '<input class="form-input" id="ar_defCap" type="number" min="1" max="12" value="' + _editRules.defaultCapacity + '">') +
+        formGroup('ar_defQ', 'Default Max / Week', '<input class="form-input" id="ar_defQ" type="number" min="1" max="14" value="' + _editRules.defaultQuota + '">') +
+        '</div>';
+
+    body += '<div class="form-section">Mass-Specific Minimum Servers</div>' +
+        '<div class="flex gap-6 mb-8" style="align-items:center">' +
+        '<select class="form-select" id="ar_capSlot" style="flex:1"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
+        '<input class="form-input" id="ar_capMin" type="number" min="1" max="12" value="4" style="width:66px" title="Min servers">' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMassCap()">+ Add</button></div>' +
+        '<div id="ar_massCapList" class="mb-10"></div>';
+
+    body += '<div class="form-section">Class Weekly &amp; Timing Rules (AM / PM)</div>' +
+        '<div class="flex gap-6 mb-6" style="align-items:center;flex-wrap:wrap">' +
+        '<select class="form-select" id="ar_newClass" style="flex:1;min-width:100px"><option value="">Class…</option>' + allClasses.map(c => '<option value="' + esc(c) + '">Class ' + esc(c) + '</option>').join('') + '</select>' +
+        '<input class="form-input" id="ar_newClassMax" type="number" min="0" max="14" value="3" style="width:62px" title="Max Masses/week" placeholder="Max">' +
+        '<input class="form-input" id="ar_newClassAM" type="number" min="0" max="7" value="1" style="width:62px" title="Min Morning (AM)" placeholder="☀AM">' +
+        '<input class="form-input" id="ar_newClassPM" type="number" min="0" max="7" value="1" style="width:62px" title="Min Night (PM)" placeholder="🌙PM">' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddClassRule()">+ Add</button></div>' +
+        '<div class="text-sm text-muted mb-6" style="font-size:11px">Fields: Class · Max/wk · ☀ Min Morning · 🌙 Min Night</div>' +
+        '<div id="ar_classList" class="mb-10"></div>';
+
+    body += '<div class="form-section">Mandatory Servers for Specific Masses</div>' +
+        '<div class="flex gap-6 mb-8" style="align-items:center;flex-wrap:wrap">' +
+        '<select class="form-select" id="ar_mandSlot" style="flex:1;min-width:120px"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
+        '<select class="form-select" id="ar_mandChild" style="flex:1.2;min-width:130px"><option value="">Select Child…</option>' + childOpts + '</select>' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMandRule()">+ Add</button></div>' +
+        '<div id="ar_mandList" class="mb-10"></div>';
+
+    body += formGroup('ar_rot', 'Rotation Frequency', '<select class="form-select" id="ar_rot"><option value="weekly"' + (_editRules.rotationMode === 'weekly' ? ' selected' : '') + '>Weekly Rotation</option><option value="monthly"' + (_editRules.rotationMode === 'monthly' ? ' selected' : '') + '>Monthly Rotation</option></select>');
+
+    openModal('Smart Assignment Rules', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveAssignRules()">Save Rules</button>');
+    renderDynamicRulesLists();
+}
+
+async function saveAssignRules() {
+    if (!_editRules) return;
+    _editRules.defaultCapacity = Math.max(1, Math.min(12, parseInt(document.getElementById('ar_defCap').value, 10) || 3));
+    _editRules.defaultQuota = Math.max(1, Math.min(14, parseInt(document.getElementById('ar_defQ').value, 10) || 3));
+    _editRules.rotationMode = document.getElementById('ar_rot').value === 'monthly' ? 'monthly' : 'weekly';
+    await setSetting('assignRules', _editRules);
+    toast('Smart assignment rules saved', 'success');
+    closeModal();
+    renderAssignments();
+}
+
+async function runSmartAssign(mode) {
+    const [childrenRaw, masses, existing, attendance, rawRules] = await Promise.all([
+        dbGetAll('children'), getMasses(), dbGetAll('assignments'), dbGetAll('attendance'), getSetting('assignRules', null)
+    ]);
+    const children = childrenRaw.map(normalizeChild);
+    const rules = normalizeAssignRules(rawRules);
+    const plan = computeSmartAssignments({ children, masses, existing, attendance, rules, mode, fromDate: new Date() });
+    _pendingSmartPlan = { mode, plan };
+    const title = mode === 'rotate' ? 'Preview Duty Rotation (' + rules.rotationMode + ')' : 'Preview Smart Auto-Assign';
+    const classRuleCount = Object.keys(rules.classQuotas || {}).length;
+    let body = '<div class="stats-grid" style="margin-bottom:10px">' +
+        '<div class="stat-card sc-blue"><div class="sv">' + plan.addedCount + '</div><div class="sl">' + (mode === 'rotate' ? 'Rotated' : 'New Slots') + '</div></div>' +
+        '<div class="stat-card sc-green"><div class="sv">' + plan.seniorCovered + '/' + plan.totalSlots + '</div><div class="sl">Senior OK</div></div>' +
+        '<div class="stat-card sc-purple"><div class="sv">' + plan.leaveExcluded + '</div><div class="sl">Leave Skip</div></div>' +
+        '</div>';
+    body += '<div class="text-sm text-muted mb-8" style="line-height:1.55">• Minimum ' + rules.defaultCapacity + '+ servers per Mass (≥1 Experienced/Senior)<br>• Mandatory server rules applied: <b>' + (plan.mandatoryApplied || 0) + '</b><br>• Custom class limits active: <b>' + classRuleCount + '</b> · Leave conflicts skipped: <b>' + plan.leaveExcluded + '</b></div>';
+    if (plan.warnings.length) {
+        body += '<div class="warn-note" style="max-height:110px;overflow-y:auto">' + plan.warnings.slice(0, 6).map(esc).join('<br>') + (plan.warnings.length > 6 ? '<br>+ ' + (plan.warnings.length - 6) + ' more' : '') + '</div>';
+    }
+    openModal(title, body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="applyPendingSmartPlan()">Apply Assignments</button>');
+}
+
+async function applyPendingSmartPlan() {
+    if (!_pendingSmartPlan) return;
+    const { mode, plan } = _pendingSmartPlan;
+    _pendingSmartPlan = null;
+    await dbReplaceAll({ assignments: plan.assignments });
+    await auditLog('ASSIGN', (mode === 'rotate' ? 'Rotated duties (' + plan.rotationMode + ')' : 'Smart Auto-Assign') + ' — ' + plan.addedCount + ' slots assigned');
+    toast((mode === 'rotate' ? 'Duties rotated' : 'Smart Auto-Assign complete') + ' (' + plan.addedCount + ' slots)', 'success');
+    closeModal();
+    renderAssignments();
+    lvInvalidateSlots();
 }
 
 /** Who does Prayer / Lekhanam / Dhoopam at the next Masses (same rotation as the Attendance register). */
@@ -8032,14 +9312,14 @@ async function openBulkAssign() {
     assignBulkSel = new Set();
     assignBulkAvail = avail;
     let body = '<p class="text-sm text-muted mb-8">' + assignDay + ' — ' + assignTime + '</p>';
-    body += '<div class="search-bar mb-10"><input class="form-input" id="bulkSearch" placeholder="🔍 Search children..." oninput="filterBulkList()" autocomplete="off" style="border-radius:var(--r-pill)"></div>';
+    body += '<div class="bulk-top-bar"><input class="form-input" id="bulkSearch" placeholder="🔍 Search children…" oninput="filterBulkList()" autocomplete="off" style="flex:1;border-radius:var(--r-pill)"><button type="button" class="btn btn-primary btn-sm" id="bulkTopAssignBtn" onclick="saveBulkAssign()">Assign (0)</button></div>';
     body += '<div id="bulkList">';
     avail.forEach(c => {
         const warn = assignments.filter(a => a.day === assignDay && a.cid === c.id && a.mt !== assignTime);
         body += '<div class="checklist-item bulk-row" data-name="' + c.name.toLowerCase() + '" onclick="togBulk(this,\'' + c.id + '\')"><div class="checklist-check">✓</div><span class="checklist-name">' + esc(c.name) + dutyChip(counts, c.id) + '</span>' + (warn.length ? '<span class="text-sm" style="color:var(--late)">⚠️ ' + warn.map(a => a.mt).join(', ') + '</span>' : '') + '</div>';
     });
     body += '</div>';
-    openModal('Add Servers', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveBulkAssign()">Assign Selected</button>');
+    openModal('Add Servers', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="bulkFootAssignBtn" onclick="saveBulkAssign()">Assign Selected</button>');
     setTimeout(function () {
         var s = document.getElementById('bulkSearch');
         if (s)
@@ -8053,6 +9333,11 @@ function togBulk(el, id) {
         assignBulkSel.delete(id);
     else
         assignBulkSel.add(id);
+    const n = assignBulkSel.size;
+    const topBtn = document.getElementById('bulkTopAssignBtn');
+    const footBtn = document.getElementById('bulkFootAssignBtn');
+    if (topBtn) topBtn.textContent = 'Assign (' + n + ')';
+    if (footBtn) footBtn.textContent = n ? ('Assign Selected (' + n + ')') : 'Assign Selected';
 }
 
 function filterBulkList() {
@@ -8515,7 +9800,24 @@ function renderDateView() {
     document.getElementById('massAttContent').innerHTML = h;
 }
 
+/** Collapses ONLY Month & Year + Weekday; Select Mass (③) ALWAYS stays separate and visible below. */
+function setAttSelectorCollapsed(collapsed) {
+    const wrap = document.getElementById('attPeriodDayWrap');
+    const bar = document.getElementById('attOpenSummaryBar');
+    if (!wrap || !bar) return;
+    if (collapsed && regState && regState.day) {
+        wrap.style.display = 'none';
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span>📅 ' + MONTHS[regState.month - 1] + ' ' + regState.year + ' · ' + esc(regState.day) + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="setAttSelectorCollapsed(false)" style="min-height:28px;padding:2px 10px">Change</button>';
+    } else {
+        wrap.style.display = '';
+        bar.style.display = 'none';
+    }
+}
+
 function renderRegister() {
+    setAttSelectorCollapsed(true);
     if (attViewMode === 'date') {
         renderDateView();
         return;
@@ -8523,7 +9825,20 @@ function renderRegister() {
     const { day, mt, month, year, dates, children, attMap } = regState;
     let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
     h += renderDraftBannerHTML() + attViewToggleHTML();
-    h += '<div class="flex gap-6 mb-10"><span class="chip" style="background:var(--gold-pale);color:var(--ink-p)">P = Prayer</span><span class="chip" style="background:var(--teal-pale);color:var(--teal)">L = Lekhanam</span><span class="chip" style="background:var(--purple-pale);color:var(--ink-t)">D = Dhoopam</span></div>';
+    let totP = 0, totA = 0, totL = 0, totN = 0;
+    const perDateCounts = dates.map(d => {
+        const ds = fmtDateISO(d);
+        let p = 0, a = 0, l = 0;
+        children.forEach(c => {
+            const s = attMap[c.id + '_' + ds] || '';
+            if (s === 'present') { p++; totP++; }
+            else if (s === 'absent') { a++; totA++; }
+            else if (s === 'leave') { l++; totL++; }
+            else totN++;
+        });
+        return { p, a, l };
+    });
+    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + totP + '</span><span class="s-absent">Absent ' + totA + '</span><span class="s-leave">Leave ' + totL + '</span><span class="s-none">Unmarked ' + totN + '</span></div>';
     // Bulk mark bar
     h += '<div class="bulk-mark-bar">';
     h += '<span class="bulk-mark-label">⚡ Bulk Mark</span>';
@@ -8557,7 +9872,11 @@ function renderRegister() {
         });
         h += '</tr>';
     });
-    h += '</tbody></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    h += '</tbody><tfoot><tr style="background:var(--surface-2);font-size:10.5px;font-weight:700"><td class="name-col" style="background:var(--surface-2);color:var(--t2)">Daily Count</td>';
+    perDateCounts.forEach(c => {
+        h += '<td style="text-align:center;padding:5px 2px;line-height:1.35"><span style="color:var(--present)">P:' + c.p + '</span><br><span style="color:var(--absent)">A:' + c.a + '</span>' + (c.l ? '<br><span style="color:var(--leave-fg)">L:' + c.l + '</span>' : '') + '</td>';
+    });
+    h += '</tr></tfoot></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 
@@ -8686,21 +10005,56 @@ async function takeAttendance(day, time) {
  * Rules (ranges, repeating dates, grouping) are in domain/calendar.js.
  */
 
-let eventsView = { mode: 'month', anchor: new Date() };
+let eventsView = { mode: 'month', anchor: new Date(), selectedDate: '' };
 
 function setEventsMode(mode) {
     eventsView.mode = mode;
+    eventsView.selectedDate = '';
     renderEvents();
 }
 
 function stepEvents(direction) {
     eventsView.anchor = shiftAnchor(eventsView.mode, eventsView.anchor, direction);
+    eventsView.selectedDate = '';
     renderEvents();
 }
 
 function eventsToday() {
     eventsView.anchor = new Date();
+    eventsView.selectedDate = '';
     renderEvents();
+}
+
+function selectCalendarDate(iso) {
+    eventsView.selectedDate = (eventsView.selectedDate === iso) ? '' : iso;
+    renderEvents();
+}
+
+function renderEventsCalendarGrid(anchor, inRange, today) {
+    const box = document.getElementById('eventsCalGrid');
+    if (!box) return;
+    if (eventsView.mode !== 'month') { box.innerHTML = ''; return; }
+    const y = anchor.getFullYear(), m = anchor.getMonth();
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const todayIso = isoDate(today);
+    const byDate = {};
+    inRange.forEach(g => { (byDate[g.event.date] = byDate[g.event.date] || []).push(g.event.type || 'meeting'); });
+
+    let h = '<div class="ev-cal-dows">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => '<span>' + d + '</span>').join('') + '</div><div class="ev-cal-grid">';
+    for (let i = 0; i < firstDow; i++) h += '<div class="ev-cal-cell blank"></div>';
+    for (let day = 1; day <= daysInMonth; day++) {
+        const iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        const types = byDate[iso] || [];
+        const cls = 'ev-cal-cell' + (iso === todayIso ? ' today' : '') + (iso === eventsView.selectedDate ? ' sel' : '');
+        const dots = types.slice(0, 3).map(t => '<i class="ev-cal-dot ' + esc(t) + '"></i>').join('');
+        h += '<button type="button" class="' + cls + '" onclick="selectCalendarDate(\'' + iso + '\')"><span>' + day + '</span><span class="ev-cal-dots">' + dots + '</span></button>';
+    }
+    h += '</div>';
+    if (eventsView.selectedDate) {
+        h += '<div class="ev-cal-filter-bar"><span>Filtered: ' + niceDate(eventsView.selectedDate) + '</span><button type="button" class="btn btn-ghost btn-sm" onclick="selectCalendarDate(\'\')" style="min-height:26px;padding:2px 8px;font-size:11.5px">Show all month</button></div>';
+    }
+    box.innerHTML = h;
 }
 
 /* ── List ──────────────────────────────────────────────────────────────── */
@@ -8714,20 +10068,29 @@ function attendanceChips(stats) {
 
 function eventCardHTML(g, today) {
     const e = g.event, d = parseIsoDate(e.date), days = daysBetween(today, e.date);
-    const when = days >= 0 ? '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + daysLabel(days) + '</span>' : '';
-    const action = e.type === 'holiday' ? '' :
-        '<button class="btn btn-sm ' + (g.stats.total ? 'btn-secondary' : 'btn-primary') + '" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">' + (g.stats.total ? 'Edit attendance' : 'Take attendance') + '</button>';
-    return '<div class="ev-card ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
-        '<div class="date-badge"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].substring(0, 3) + '</span></div>' +
-        '<div class="ev-main"><div class="ev-title">' + esc(e.title) + '</div>' +
-        '<div class="ev-sub"><span class="chip chip-gray">' + esc(eventTypeLabel(e.type)) + '</span> ' + esc(DAYS[d.getDay()].substring(0, 3)) + (e.time ? ' · ' + esc(e.time) : '') + '</div>' +
-        attendanceChips(g.stats) + (action ? '<div class="ev-actions">' + action + '</div>' : '') + '</div>' + when + '</div>';
+    const whenTxt = days >= 0 && days <= 30 ? daysLabel(days) : (DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3));
+    let statusBtn = '';
+    if (e.type === 'holiday') {
+        statusBtn = '<span class="ev-att-badge holiday" title="Holiday">🏖️</span>';
+    } else if (g.stats && g.stats.total > 0) {
+        statusBtn = '<button type="button" class="ev-att-badge done" title="Attendance marked" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">✅ ' + g.stats.percent + '%</button>';
+    } else {
+        statusBtn = '<button type="button" class="ev-att-badge pending" title="Attendance pending — tap to mark" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">⏳ Mark</button>';
+    }
+    return '<div class="ev-slim-box ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
+        '<div class="ev-slim-date"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].slice(0, 3) + '</span></div>' +
+        '<div class="ev-slim-mid">' +
+          '<div class="ev-slim-title">' + esc(e.title) + '</div>' +
+          '<div class="ev-slim-meta"><span class="chip chip-gray" style="padding:1px 6px;font-size:10px">' + esc(eventTypeLabel(e.type)) + '</span><span class="ev-slim-when">' + esc(whenTxt) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</div>' +
+        '</div>' + statusBtn + '</div>';
 }
 
-/** "Today" / "In 3 days" for a birthday that has not passed yet. */
+/** "Today" / "In 3 days" within 30 days; clean date ("12 Feb") when further out (avoids awkward "In 434 days"). */
 function birthdayWhen(b, today) {
     const days = daysBetween(today, isoDate(b.date));
-    return days >= 0 ? '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + daysLabel(days) + '</span>' : '';
+    if (days < 0) return '';
+    const txt = days <= 30 ? daysLabel(days) : (b.date.getDate() + ' ' + MONTHS[b.date.getMonth()].slice(0, 3));
+    return '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + txt + '</span>';
 }
 
 async function renderEvents() {
@@ -8737,17 +10100,22 @@ async function renderEvents() {
     document.getElementById('eventsLabel').textContent = range.label;
 
     const inRange = buildGatherings(events, attendance).filter(g => g.event.date >= range.from && g.event.date <= range.to);
-    document.getElementById('eventsList').innerHTML = inRange.length
-        ? inRange.map(g => eventCardHTML(g, today)).join('')
-        : '<div class="card"><div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-calendar"/></svg></div><div>No events in this ' + eventsView.mode + '</div>' +
-          '<div class="text-muted text-sm mt-8">Add an event, set up a repeating one, or import your year plan.</div></div></div>';
+    renderEventsCalendarGrid(eventsView.anchor, inRange, today);
+    const shown = eventsView.selectedDate ? inRange.filter(g => g.event.date === eventsView.selectedDate) : inRange;
+    const evCnt = document.getElementById('eventsListCount');
+    if (evCnt) evCnt.textContent = String(shown.length);
+    document.getElementById('eventsList').innerHTML = shown.length
+        ? shown.map(g => eventCardHTML(g, today)).join('')
+        : '<div class="text-muted text-sm" style="text-align:center;padding:12px 4px">No events ' + (eventsView.selectedDate ? 'on ' + niceDate(eventsView.selectedDate) : 'in this ' + eventsView.mode) + '.</div>';
 
     const birthdays = birthdaysInRange(children, range.from, range.to);
+    const bCnt = document.getElementById('eventsBdayCount');
+    if (bCnt) bCnt.textContent = birthdays.length + ' ▾';
     document.getElementById('eventsBirthdays').innerHTML = birthdays.length
-        ? birthdays.map(b => '<div class="cal-row"><div class="avatar">' + esc(childInitials(b.child.name)) + '</div><div class="cal-main"><div class="cal-title">' + esc(b.child.name) +
-            '</div><div class="cal-sub">Turns ' + b.turning + ' · ' + shortDay(b.date) + '</div></div>' + birthdayWhen(b, today) +
+        ? birthdays.map(b => '<div class="ev-bday-box"><div class="avatar" style="width:32px;height:32px;font-size:11px">' + esc(childInitials(b.child.name)) + '</div><div class="ev-slim-mid"><div class="ev-slim-title">' + esc(b.child.name) +
+            '</div><div class="ev-slim-meta"><span>Turns ' + b.turning + ' · ' + shortDay(b.date) + '</span></div></div>' + birthdayWhen(b, today) +
             (b.child.phone1 ? '<button class="icon-btn" aria-label="Send birthday wish" onclick="sendMessage(\'' + b.child.id + '\',\'birthday\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') + '</div>').join('')
-        : '<div class="text-muted text-sm">No birthdays in this ' + eventsView.mode + '.</div>';
+        : '<div class="text-muted text-sm" style="text-align:center;padding:8px 0">No birthdays in this ' + eventsView.mode + '.</div>';
 }
 
 /* ── Add / edit an event ───────────────────────────────────────────────── */
@@ -8892,9 +10260,17 @@ async function openEventAttendance(eventId) {
 }
 
 function eventAttendanceRowHTML(c) {
-    const current = eventAttendance.statuses[c.id] || '';
-    return '<div class="ea-row" data-cid="' + c.id + '"><div class="ea-who"><div class="avatar">' + esc(childInitials(c.name)) + '</div><div class="ea-name">' + esc(c.name) + '</div></div>' +
-        '<div class="seg4">' + EVENT_STATUSES.map(s => '<button type="button" class="s-' + s[0] + (current === s[0] ? ' on' : '') + '" onclick="setEventStatus(\'' + c.id + '\',\'' + s[0] + '\')">' + s[1] + '</button>').join('') + '</div></div>';
+    const cur = eventAttendance.statuses[c.id] || '';
+    const isLv = cur === 'leave';
+    const alCls = isLv ? 's-leave on' : (cur === 'absent' ? 's-absent on' : 's-absent');
+    const alTxt = isLv ? 'Lv' : 'A';
+    return '<div class="ea-row ea-inline" data-cid="' + c.id + '">' +
+        '<div class="ea-inline-who">' + esc(c.name) + '</div>' +
+        '<div class="ea-toggles">' +
+          '<button type="button" class="ea-tbtn s-present' + (cur === 'present' ? ' on' : '') + '" onclick="setEventStatus(\'' + c.id + '\',\'present\')" title="Present">P</button>' +
+          '<button type="button" class="ea-tbtn s-late' + (cur === 'late' ? ' on' : '') + '" onclick="setEventStatus(\'' + c.id + '\',\'late\')" title="Late">Lt</button>' +
+          '<button type="button" class="ea-tbtn ' + alCls + '" onclick="cycleEventAbsentLeave(\'' + c.id + '\')" title="Tap once: Absent · Tap again: Leave">' + alTxt + '</button>' +
+        '</div></div>';
 }
 
 function eventAttendanceCounts() {
@@ -8927,11 +10303,26 @@ function filterEventAttendance() {
     });
 }
 
-function setEventStatus(childId, status) {
-    const same = eventAttendance.statuses[childId] === status;
-    if (same) delete eventAttendance.statuses[childId]; else eventAttendance.statuses[childId] = status;
-    document.querySelectorAll('#eaList .ea-row[data-cid="' + childId + '"] .seg4 button').forEach(b => b.classList.toggle('on', !same && b.classList.contains('s-' + status)));
+function refreshEventAttendanceRow(childId) {
+    const row = document.querySelector('#eaList .ea-row[data-cid="' + childId + '"]');
+    const c = eventAttendance.children.find(x => x.id === childId);
+    if (row && c) row.outerHTML = eventAttendanceRowHTML(c);
     updateEventAttendanceSummary();
+}
+
+function setEventStatus(childId, status) {
+    if (eventAttendance.statuses[childId] === status) delete eventAttendance.statuses[childId];
+    else eventAttendance.statuses[childId] = status;
+    refreshEventAttendanceRow(childId);
+}
+
+/** Smart 2-state cycle: 1st tap = Absent (A), 2nd tap = Leave (Lv), 3rd tap = clear. */
+function cycleEventAbsentLeave(childId) {
+    const cur = eventAttendance.statuses[childId] || '';
+    if (cur === 'absent') eventAttendance.statuses[childId] = 'leave';
+    else if (cur === 'leave') delete eventAttendance.statuses[childId];
+    else eventAttendance.statuses[childId] = 'absent';
+    refreshEventAttendanceRow(childId);
 }
 
 function setAllEventStatus(status) {
@@ -9018,6 +10409,27 @@ function resetReportWeek() {
     generateWeeklyReport();
 }
 
+function toggleReportExports(forceOpen) {
+    const panel = document.getElementById('reportExportsPanel');
+    const btn = document.getElementById('repExportsToggleBtn');
+    if (!panel) return;
+    const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : (panel.style.display === 'none' || !panel.style.display);
+    panel.style.display = willOpen ? 'block' : 'none';
+    if (btn) {
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        btn.textContent = willOpen ? '✕ Close PDFs' : '📄 PDFs & Share ▾';
+    }
+}
+
+function renderReportMetricsStrip(mPct, mtPct, low, prefix) {
+    const pre = prefix ? esc(prefix) + ' ' : '';
+    return '<div class="rep-metrics-strip">' +
+        '<div class="rep-m-col"><div class="rep-m-val">' + mPct + '%</div><div class="rep-m-lbl">' + pre + 'Mass</div></div>' +
+        '<div class="rep-m-col"><div class="rep-m-val is-green">' + mtPct + '%</div><div class="rep-m-lbl">' + pre + 'Meeting</div></div>' +
+        '<div class="rep-m-col"><div class="rep-m-val' + (low > 0 ? ' is-red' : '') + '">' + low + '</div><div class="rep-m-lbl">Low &lt;50%</div></div>' +
+        '</div>';
+}
+
 function initReports() {
     const n = new Date();
     const mSel = document.getElementById('reportMonth');
@@ -9033,9 +10445,7 @@ function initReports() {
     renderCurrentReport();
     if (pendingOpenRoster) {
         pendingOpenRoster = false;
-        const box = document.getElementById('rosterMassOptions');
-        if (box && box.style.display !== 'block')
-            showRosterOptions();
+        toggleReportExports(true);
     }
 }
 
@@ -9054,14 +10464,22 @@ function syncReportModeUI() {
         mWrap.style.display = (reportMode === 'yearly') ? 'none' : '';
     const pBtn = document.getElementById('repPrevMonthBtn');
     const nBtn = document.getElementById('repNextMonthBtn');
-    if (pBtn) pBtn.style.display = (reportMode === 'monthly') ? '' : 'none';
-    if (nBtn) nBtn.style.display = (reportMode === 'monthly') ? '' : 'none';
+    if (pBtn) pBtn.style.display = (reportMode === 'weekly') ? 'none' : '';
+    if (nBtn) nBtn.style.display = (reportMode === 'weekly') ? 'none' : '';
     const wkAct = document.getElementById('reportWeeklyActions');
     if (wkAct)
         wkAct.style.display = (reportMode === 'weekly') ? '' : 'none';
     const moAct = document.getElementById('reportMonthlyActions');
     if (moAct)
         moAct.style.display = (reportMode === 'monthly') ? '' : 'none';
+    const pSec = document.getElementById('reportParishSection');
+    if (pSec)
+        pSec.style.display = (reportMode === 'yearly') ? 'none' : '';
+    const expBtn = document.getElementById('repExportsToggleBtn');
+    if (expBtn)
+        expBtn.style.display = (reportMode === 'yearly') ? 'none' : '';
+    if (reportMode === 'yearly')
+        toggleReportExports(false);
 }
 
 function setReportMode(mode) {
@@ -9072,14 +10490,30 @@ function setReportMode(mode) {
     renderCurrentReport();
     if (pendingOpenRoster) {
         pendingOpenRoster = false;
-        const box = document.getElementById('rosterMassOptions');
-        if (box && box.style.display !== 'block')
-            showRosterOptions();
+        toggleReportExports(true);
     }
 }
 
 function onReportPeriodChange() {
     renderCurrentReport();
+}
+
+function stepReportPeriod(delta) {
+    if (reportMode === 'yearly') {
+        const ySel = document.getElementById('reportYear');
+        if (!ySel) return;
+        const nextY = String((parseInt(ySel.value, 10) || new Date().getFullYear()) + delta);
+        if (![...ySel.options].some(o => o.value === nextY)) {
+            const opt = document.createElement('option');
+            opt.value = nextY;
+            opt.textContent = nextY;
+            ySel.appendChild(opt);
+        }
+        ySel.value = nextY;
+        onReportPeriodChange();
+        return;
+    }
+    stepReportMonth(delta);
 }
 
 function stepReportMonth(delta) {
@@ -9121,44 +10555,62 @@ function computeDutyFairness(active, massRecords) {
     return { rows, max, min, spread };
 }
 
-function renderPerfectCard(perfectRows, periodLabel) {
-    let h = '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> 100% Attendance — ' + esc(periodLabel) + '</div>';
-    if (!perfectRows.length) {
-        h += '<div class="text-sm text-muted">No server has 100% recorded attendance for this period yet.</div>';
-    } else {
-        h += '<div class="rep-pill-wrap">' + perfectRows.map(r => '<span class="rep-perfect-pill">⭐ ' + esc(r.name) + ' (' + (r.mp + r.etp) + '/' + (r.mt + r.ett) + ')</span>').join('') + '</div>';
-    }
-    return h + '</div>';
+let repShowAllRows = false;
+function toggleReportAllRows() {
+    repShowAllRows = !repShowAllRows;
+    renderCurrentReport();
 }
 
 function renderFairnessCard(fair, periodLabel) {
-    let h = '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Duty Fairness — ' + esc(periodLabel) + '</div>';
-    const anyDuties = fair.rows.some(r => r.totalDuties > 0 || r.served > 0);
-    if (!anyDuties) {
-        h += '<div class="text-sm text-muted">No served Mass duties recorded for this period yet.</div></div>';
+    const withRec = fair.rows.filter(r => r.totalDuties > 0 || r.served > 0);
+    const list = (repShowAllRows || !withRec.length) ? fair.rows : withRec;
+    const toggleBtn = (withRec.length && withRec.length < fair.rows.length)
+        ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + fair.rows.length + ')') + '</button>'
+        : '';
+    const openAttr = repShowAllRows ? ' open' : '';
+    let h = '<details class="card rep-acc"' + openAttr + '>' +
+        '<summary class="rep-acc-sum"><span class="rep-acc-title">Duty Fairness — ' + esc(periodLabel) + '</span>' +
+        '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
+        '<div class="rep-acc-body">';
+    if (!withRec.length) {
+        h += '<div class="text-sm text-muted">No served Mass duties recorded for this period yet.</div></div></details>';
         return h;
     }
+    h += '<div class="flex-between mb-10">';
     if (fair.spread >= 3) {
-        h += '<div class="warn-note">Duty spread is ' + fair.spread + ' (highest ' + fair.max + ', lowest ' + fair.min + '). Consider rotating duties so everyone gets Prayer, Lekhanam, and Dhoopam fairly.</div>';
+        h += '<span class="text-sm" style="color:var(--late);font-weight:600">Spread: ' + fair.spread + ' (max ' + fair.max + ', min ' + fair.min + ')</span>';
     } else {
-        h += '<div class="text-sm text-muted mb-8">Duties are well balanced (spread: ' + fair.spread + ').</div>';
+        h += '<span class="text-sm text-muted">Balanced (spread: ' + fair.spread + ')</span>';
     }
-    h += '<div class="table-wrap"><table><thead><tr><th>Name</th><th>P</th><th>L</th><th>D</th><th>Duties</th></tr></thead><tbody>';
-    fair.rows.forEach(r => {
+    h += toggleBtn + '</div>';
+    h += '<div class="table-wrap"><table><thead><tr><th>Name</th><th>P</th><th>L</th><th>D</th><th>Total</th></tr></thead><tbody>';
+    list.forEach(r => {
         h += '<tr><td>' + esc(r.name) + '</td><td><span class="rep-duty-pill p">' + r.p + '</span></td><td><span class="rep-duty-pill l">' + r.l + '</span></td><td><span class="rep-duty-pill d">' + r.d + '</span></td><td class="fw-700">' + r.totalDuties + '</td></tr>';
     });
-    h += '</tbody></table></div></div>';
+    h += '</tbody></table></div></div></details>';
     return h;
 }
 
 function renderAttendanceTableCard(rows, periodLabel) {
-    let h = '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span> Attendance — ' + esc(periodLabel) + '</div>';
+    const withRec = rows.filter(r => r.mt > 0 || r.ett > 0);
+    const list = (repShowAllRows || !withRec.length) ? rows : withRec;
+    const toggleBtn = (withRec.length && withRec.length < rows.length)
+        ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + rows.length + ')') + '</button>'
+        : '';
+    const openAttr = repShowAllRows ? ' open' : '';
+    let h = '<details class="card rep-acc"' + openAttr + '>' +
+        '<summary class="rep-acc-sum"><span class="rep-acc-title">Attendance — ' + esc(periodLabel) + '</span>' +
+        '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
+        '<div class="rep-acc-body">';
+    if (toggleBtn) {
+        h += '<div class="flex-between mb-10"><span class="text-sm text-muted">Showing ' + list.length + ' servers</span>' + toggleBtn + '</div>';
+    }
     h += '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Mass</th><th>Meet</th><th>Late</th><th>Overall</th></tr></thead><tbody>';
-    rows.forEach(r => {
+    list.forEach(r => {
         const bc = r.pct >= 75 ? 'green' : r.pct >= 50 ? 'amber' : 'red';
         h += '<tr><td>' + esc(r.name) + '</td><td>' + r.mp + '/' + r.mt + '</td><td>' + r.etp + '/' + r.ett + '</td><td>' + r.late + '</td><td><div class="flex gap-8" style="align-items:center"><span class="fw-700" style="min-width:34px">' + r.pct + '%</span><div class="pct-bar-wrap" style="width:50px"><div class="pct-bar ' + bc + '" style="width:' + r.pct + '%"></div></div></div></td></tr>';
     });
-    return h + '</tbody></table></div></div>';
+    return h + '</tbody></table></div></div></details>';
 }
 
 function buildMetricsFromRecords(active, massA, meetA) {
@@ -9212,21 +10664,17 @@ async function generateWeeklyReport() {
     updateWeekLabelUI();
     const d = await computeWeeklyMetrics(mon);
 
-    let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
-        '</div>';
+    const parishEl = document.getElementById('reportParishActions');
+    if (parishEl) {
+        parishEl.innerHTML =
+            '<div class="data-grid-2 mb-8">' +
+            '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Summary (PDF)</button>';
+    }
 
-    h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<div class="data-grid-2 mb-8">' +
-        '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass Week</button>' +
-        '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting Week</button>' +
-        '</div>' +
-        '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Weekly Summary (PDF)</button>' +
-        '</div>';
-
-    h += renderPerfectCard(d.perfect, d.label);
+    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
     h += renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
@@ -9237,21 +10685,17 @@ async function generateReport() {
     const year = parseInt(document.getElementById('reportYear').value, 10);
     const d = await computeMonthlyMetrics(month, year);
 
-    let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
-        '</div>';
+    const parishEl = document.getElementById('reportParishActions');
+    if (parishEl) {
+        parishEl.innerHTML =
+            '<div class="data-grid-2 mb-8">' +
+            '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Summary (PDF)</button>';
+    }
 
-    h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<div class="data-grid-2 mb-8">' +
-        '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass Month</button>' +
-        '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting Month</button>' +
-        '</div>' +
-        '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Monthly Summary (PDF)</button>' +
-        '</div>';
-
-    h += renderPerfectCard(d.perfect, d.label);
+    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
     h += renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
@@ -9266,13 +10710,9 @@ async function generateYearlyReport() {
     const meetA = att.filter(a => a.type === 'meeting' && a.year === year);
     const d = buildMetricsFromRecords(active, massA, meetA);
 
-    let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">' + year + ' Mass %</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">' + year + ' Meeting %</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
-        '</div>';
+    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low, String(year));
 
-    h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Attendance — ' + year + '</div><div class="rep-trend-grid">';
+    h += '<div class="card"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Trend — ' + year + '</div><div class="rep-trend-grid">';
     for (let m = 1; m <= 12; m++) {
         const mm = massA.filter(a => a.month === m);
         const pct = mm.length ? Math.round(mm.filter(a => a.status === 'present').length / mm.length * 100) : 0;
@@ -9280,7 +10720,6 @@ async function generateYearlyReport() {
     }
     h += '</div></div>';
 
-    h += renderPerfectCard(d.perfect, String(year));
     h += renderAttendanceTableCard(d.rows, String(year));
     h += renderFairnessCard(d.fair, String(year));
     document.getElementById('reportContent').innerHTML = h;
@@ -9328,26 +10767,26 @@ async function buildAndSavePriestSummaryPdf(d, subtitle, filename) {
     page.text(margin, 58, pdfSafe((PARISH.group || 'Altar Boys') + ' - ' + subtitle), { size: 11.5, color: pdfColor('#c7d2fe') });
     page.text(595 - margin, 58, pdfSafe(d.label), { size: 12, bold: true, color: [1, 1, 1], align: 'right' });
 
-    // 4 KPI boxes
+    // 4 KPI boxes (concise labels, zero overflow)
     y = 98;
     const boxW = (tableW - 24) / 4;
     const kpis = [
-        { val: d.mPct + '%', lbl: 'Mass Attendance', col: accent },
-        { val: d.mtPct + '%', lbl: 'Meeting Attendance', col: pdfColor('#6d28d9') },
+        { val: d.mPct + '%', lbl: 'Mass', col: accent },
+        { val: d.mtPct + '%', lbl: 'Meeting', col: pdfColor('#6d28d9') },
         { val: String(d.perfect.length), lbl: '100% Attendance', col: green },
-        { val: String(d.low), lbl: 'Below 50% (Follow-up)', col: red }
+        { val: String(d.low), lbl: 'Low (<50%)', col: red }
     ];
     kpis.forEach((k, i) => {
         const bx = margin + i * (boxW + 8);
-        page.rect(bx, y, boxW, 52, { fill: softBg, stroke: line });
-        page.text(bx + boxW / 2, y + 25, k.val, { size: 17, bold: true, color: k.col, align: 'center' });
-        page.text(bx + boxW / 2, y + 42, k.lbl, { size: 8, color: grey, align: 'center' });
+        page.rect(bx, y, boxW, 50, { fill: softBg, stroke: line });
+        page.text(bx + boxW / 2, y + 24, k.val, { size: 17, bold: true, color: k.col, align: 'center' });
+        page.text(bx + boxW / 2, y + 40, k.lbl, { size: 8.5, color: grey, align: 'center' });
     });
 
     // Complete 100% Attendance Honour Roll (no truncation)
-    y += 66;
+    y += 64;
     page.rect(margin, y, tableW, 20, { fill: greenBg });
-    page.text(margin + 8, y + 14, '100% ATTENDANCE HONOUR ROLL (' + d.perfect.length + ')', { size: 9.5, bold: true, color: green });
+    page.text(margin + 8, y + 14, '100% ATTENDANCE (' + d.perfect.length + ')', { size: 9.5, bold: true, color: green });
     y += 28;
     const perfText = d.perfect.length ? d.perfect.map(r => pdfSafe(r.name)).join(', ') : 'None recorded for this period.';
     const perfLines = doc.wrap(perfText, tableW, 9.5, false);
@@ -9363,11 +10802,11 @@ async function buildAndSavePriestSummaryPdf(d, subtitle, filename) {
     if (y + 44 > bottom)
         startContinuationPage();
     page.rect(margin, y, tableW, 20, { fill: pdfColor('#eef2ff') });
-    page.text(margin + 8, y + 14, 'DUTY FAIRNESS (PRAYER / LEKHANAM / DHOOPAM)', { size: 9.5, bold: true, color: accent });
+    page.text(margin + 8, y + 14, 'DUTY FAIRNESS (P / L / D)', { size: 9.5, bold: true, color: accent });
     y += 28;
     const fairNote = d.fair.rows.some(r => r.totalDuties > 0)
-        ? ('Total active servers: ' + d.active.length + ' | Highest duties: ' + d.fair.max + ' | Lowest duties: ' + d.fair.min + ' | Spread: ' + d.fair.spread)
-        : ('Total active servers: ' + d.active.length + ' | No duty records logged for this period yet.');
+        ? ('Active: ' + d.active.length + '  |  Max: ' + d.fair.max + '  |  Min: ' + d.fair.min + '  |  Spread: ' + d.fair.spread)
+        : ('Active: ' + d.active.length + '  |  No duty records logged.');
     page.text(margin, y, fairNote, { size: 9.5, color: grey });
     y += 18;
 
@@ -9426,14 +10865,14 @@ async function buildAndSavePriestSummaryPdf(d, subtitle, filename) {
 
 async function downloadPriestSummaryPdf(month, year) {
     const d = await computeMonthlyMetrics(month, year);
-    await buildAndSavePriestSummaryPdf(d, 'Priest Monthly Summary', PSLUG() + '_Priest_Monthly_Summary_' + MONTHS[month - 1] + '_' + year + '.pdf');
+    await buildAndSavePriestSummaryPdf(d, 'Priest Summary', PSLUG() + '_Priest_Summary_' + MONTHS[month - 1] + '_' + year + '.pdf');
 }
 
 async function downloadPriestWeeklySummaryPdf(startISO) {
     const p = startISO.split('-');
     const mon = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
     const d = await computeWeeklyMetrics(mon);
-    await buildAndSavePriestSummaryPdf(d, 'Priest Weekly Summary', PSLUG() + '_Priest_Weekly_Summary_' + startISO + '.pdf');
+    await buildAndSavePriestSummaryPdf(d, 'Priest Summary', PSLUG() + '_Priest_Summary_' + startISO + '.pdf');
 }
 
 function showAbsenceModal(children, massA, periodLabel) {
@@ -11976,7 +13415,7 @@ function rosNewPage(subtitle) {
     var p = {
         s: ''
     };
-    rosParts(p, ROS_PW / 2, 33, [['PAVARATTY PARISH', true, ROS_NAVYD], ['   \u00B7   MONTHLY PLD DUTY ROSTER', true, ROS_GRAY]], 14, 'center');
+    rosParts(p, ROS_PW / 2, 33, [[pdfSafe(PN()).toUpperCase(), true, ROS_NAVYD], ['   \u00B7   DUTY ROSTER', true, ROS_GRAY]], 14, 'center');
     rosText(p, ROS_PW / 2, 51, subtitle, 11.5, true, ROS_NAVY, 'center');
     rosParts(p, ROS_PW - ROS_MX, 51, [
         ['P', true, ROS_RC.P], [' \u2013 Prayer', false, ROS_GRAY], ['   |   ', false, ROS_LGRAY],
@@ -12331,7 +13770,7 @@ function rosRenderWeekly(ctx) {
 
     var p = { s: '' };
     // Page Header
-    rosParts(p, ROS_PW / 2, 26, [[pdfSafe(PN()).toUpperCase(), true, ROS_NAVYD], ['   \u00B7   WEEKLY DUTY ROSTER', true, ROS_NAVY]], 13.5, 'center');
+    rosParts(p, ROS_PW / 2, 26, [[pdfSafe(PN()).toUpperCase(), true, ROS_NAVYD], ['   \u00B7   DUTY ROSTER', true, ROS_NAVY]], 13.5, 'center');
     rosText(p, mx, 44, subRange, 10.5, true, ROS_NAVY, 'left');
     rosParts(p, ROS_PW - mx, 44, [
         ['P', true, ROS_NAVYD], [' \u2013 Prayer', false, ROS_GRAY], ['   |   ', false, ROS_LGRAY],
@@ -12518,24 +13957,19 @@ function rosDownload(bytes, filename) {
 }
 
 function rosClosePanel() {
-    var el = document.getElementById('rosterMassOptions');
-    if (el)
-        el.style.display = 'none';
     var c = document.getElementById('rosterMonSatMasses');
     if (c) {
         c.style.display = 'none';
         c.innerHTML = '';
     }
+    if (typeof toggleReportExports === 'function')
+        toggleReportExports(false);
 }
 
 function showRosterOptions() {
-    var el = document.getElementById('rosterMassOptions'), btn = document.getElementById('rosterBtn');
-    if (!el)
-        return;
-    var open = (el.style.display === 'block');
-    el.style.display = open ? 'none' : 'block';
-    if (btn)
-        btn.style.background = open ? '' : 'rgba(var(--p2-rgb),.06)';
+    if (typeof toggleReportExports === 'function') {
+        toggleReportExports(true);
+    }
     var c = document.getElementById('rosterMonSatMasses');
     if (c) {
         c.style.display = 'none';

@@ -58,6 +58,34 @@
   font-weight: 700;
 }
 
+/* Styled 2-column All Leave / Clear Leave buttons & Tinted Summary Chips */
+.bulk-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.bulk-btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: var(--tf);
+}
+.bulk-btn.all-leave { background: var(--purple-pale); color: var(--leave-fg); border-color: rgba(109,40,217,.22); }
+.bulk-btn.clear-all { background: var(--surface-2); color: var(--t2); }
+.lv-chip-leave { background: var(--purple-pale) !important; }
+.lv-chip-present { background: var(--present-bg) !important; }
+.lv-chip-absent { background: var(--absent-bg) !important; }
+
 .leave-hero::before {
   content: '🏖️';
   position: absolute;

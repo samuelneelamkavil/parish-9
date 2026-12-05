@@ -27,7 +27,6 @@ body {
   overflow-x: hidden;
   overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(ellipse 80% 50% at 0% 0%,rgba(var(--p-rgb),.06) 0%,transparent 60%), radial-gradient(ellipse 60% 60% at 100% 100%,rgba(var(--s-rgb),.05) 0%,transparent 60%);
   font-weight: 400;
   letter-spacing: -.005em;
 }

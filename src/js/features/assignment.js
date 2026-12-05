@@ -178,22 +178,215 @@ async function shareWeeklyRosterWA() {
         '<div class="flex gap-8 mt-12"><button type="button" class="btn btn-primary btn-block" onclick="copyText(document.querySelector(\'.wa-preview\').textContent)">📋 Copy</button><a class="btn btn-secondary btn-block" href="https://wa.me/?text=' + encodeURIComponent(text) + '" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></div>');
 }
 
-/** Coverage of every Mass: how many servers are assigned against the 3 needed. */
+/** Coverage of every Mass inside a clean collapsible accordion (uses per-Mass custom capacities). */
 async function renderCoverage(assignments) {
     const masses = await getMasses();
-    let rows = '', short = 0, total = 0;
+    const rules = normalizeAssignRules(await getSetting('assignRules', null));
+    let rows = '', covered = 0, total = 0;
     massDays(masses).forEach(d => (masses[d] || []).forEach(t => {
+        const cap = getMassCapacity(d, t, rules);
         const n = assignments.filter(a => a.day === d && a.mt === t).length;
         total++;
-        const ok = n >= SERVERS_PER_MASS;
-        if (!ok)
-            short++;
-        rows += '<div class="checklist-item" style="cursor:pointer" onclick="pickAssignDay(\'' + d + '\');pickAssignTime(\'' + t + '\')"><span class="checklist-name">' + d.substring(0, 3) + ' ' + esc(t) + '</span><span class="text-sm" style="font-weight:700;color:' + (ok ? 'var(--present)' : 'var(--late)') + '">' + (ok ? '✓ ' + n + ' servers' : '⚠ ' + n + '/' + SERVERS_PER_MASS + ' — ' + (SERVERS_PER_MASS - n) + ' more needed') + '</span></div>';
+        const ok = n >= cap;
+        if (ok) covered++;
+        rows += '<div class="checklist-item" style="cursor:pointer" onclick="pickAssignDay(\'' + d + '\');pickAssignTime(\'' + t + '\')"><span class="checklist-name">' + d.substring(0, 3) + ' ' + esc(t) + '</span><span class="text-sm" style="font-weight:700;color:' + (ok ? 'var(--present)' : 'var(--late)') + '">' + (ok ? '✓ ' + n + '/' + cap : '⚠ ' + n + '/' + cap + ' — ' + (cap - n) + ' needed') + '</span></div>';
     }));
     if (!total)
         return '';
-    const head = short ? '<div class="warn-note">' + short + ' of ' + total + ' Masses have fewer than ' + SERVERS_PER_MASS + ' servers. Every Mass needs one for Prayer, one for Lekhanam and one for Dhoopam.</div>' : '<div class="text-sm text-muted mb-8">All Masses have the ' + SERVERS_PER_MASS + ' servers they need.</div>';
-    return '<div class="card"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass coverage (3 duties each)</div>' + head + rows + '</div>';
+    const short = total - covered;
+    const head = short
+        ? '<div class="warn-note mb-8">' + short + ' of ' + total + ' Masses need more servers. Tap any Mass below to assign, or tap ✨ Smart Auto-Assign above.</div>'
+        : '<div class="text-sm text-muted mb-8">All ' + total + ' Masses meet their required server capacity.</div>';
+    return '<details class="card ev-bday-acc"><summary class="ev-bday-sum"><span style="display:flex;align-items:center;gap:8px"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span> Mass Coverage</span><span class="ev-bday-cnt">' + covered + '/' + total + ' ▾</span></summary><div class="mt-8">' + head + rows + '</div></details>';
+}
+
+let _pendingSmartPlan = null;
+let _editRules = null;
+let _editRuleChildren = [];
+let _editRuleMasses = {};
+
+function renderDynamicRulesLists() {
+    if (!_editRules) return;
+    /* 1. Dynamic Mass-Specific Minimum Server Rules */
+    const mcBox = document.getElementById('ar_massCapList');
+    if (mcBox) {
+        const mKeys = Object.keys(_editRules.massCapacities || {}).sort();
+        mcBox.innerHTML = mKeys.length
+            ? mKeys.map(k => {
+                const p = k.split('|');
+                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">⛪ ' + esc((p[0] || '').slice(0, 3)) + ' ' + esc(p[1] || '') + ' — <b>Min ' + _editRules.massCapacities[k] + '</b> servers</span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveMassCap(\'' + esc(k) + '\')">✕</button></div>';
+            }).join('')
+            : '<div class="text-sm text-muted">All Masses use the default minimum above.</div>';
+    }
+    /* 2. Dynamic Class Weekly & Morning/Night Timing Rules */
+    const cqBox = document.getElementById('ar_classList');
+    if (cqBox) {
+        const keys = Object.keys(_editRules.classQuotas).sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0));
+        cqBox.innerHTML = keys.length
+            ? keys.map(k => {
+                const cr = normalizeClassRule(_editRules.classQuotas[k], _editRules.defaultQuota);
+                const sub = (cr.minMorning || cr.minNight)
+                    ? ' <span class="text-muted">(' + [cr.minMorning ? '☀≥' + cr.minMorning : '', cr.minNight ? '🌙≥' + cr.minNight : ''].filter(Boolean).join(' · ') + ')</span>'
+                    : '';
+                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">Class ' + esc(k) + ' · Max ' + cr.max + '/wk' + sub + '</span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveClassRule(\'' + esc(k) + '\')">✕</button></div>';
+            }).join('')
+            : '<div class="text-sm text-muted">No custom class rules yet. Add any class above.</div>';
+    }
+    /* 3. Dynamic Mandatory Mass Rules List */
+    const mrBox = document.getElementById('ar_mandList');
+    if (mrBox) {
+        mrBox.innerHTML = _editRules.mandatoryRules.length
+            ? _editRules.mandatoryRules.map((m, i) => {
+                const ch = _editRuleChildren.find(c => c.id === m.cid);
+                const cname = ch ? ch.name : '(removed child)';
+                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">' + esc(m.day.slice(0, 3)) + ' ' + esc(m.mt) + ' · <b>' + esc(cname) + '</b></span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveMandRule(' + i + ')">✕</button></div>';
+            }).join('')
+            : '<div class="text-sm text-muted">No mandatory server rules yet.</div>';
+    }
+}
+
+function arAddMassCap() {
+    const slot = String(document.getElementById('ar_capSlot').value || '');
+    const minN = parseInt(document.getElementById('ar_capMin').value, 10);
+    if (!slot) { toast('Select a Mass first', 'warning'); return; }
+    const p = slot.split('|');
+    _editRules.massCapacities[massSlotKey(p[0], p[1])] = isFinite(minN) ? Math.max(1, Math.min(12, minN)) : 3;
+    renderDynamicRulesLists();
+}
+
+function arRemoveMassCap(key) {
+    delete _editRules.massCapacities[key];
+    renderDynamicRulesLists();
+}
+
+function arAddClassRule() {
+    const cls = String(document.getElementById('ar_newClass').value || '').trim();
+    const maxW = parseInt(document.getElementById('ar_newClassMax').value, 10);
+    const minAM = parseInt(document.getElementById('ar_newClassAM').value, 10);
+    const minPM = parseInt(document.getElementById('ar_newClassPM').value, 10);
+    if (!cls) { toast('Select a class first', 'warning'); return; }
+    _editRules.classQuotas[cls] = {
+        max: isFinite(maxW) ? Math.max(0, Math.min(14, maxW)) : 3,
+        minMorning: isFinite(minAM) ? Math.max(0, Math.min(7, minAM)) : 0,
+        minNight: isFinite(minPM) ? Math.max(0, Math.min(7, minPM)) : 0
+    };
+    renderDynamicRulesLists();
+}
+
+function arRemoveClassRule(cls) {
+    delete _editRules.classQuotas[cls];
+    renderDynamicRulesLists();
+}
+
+function arAddMandRule() {
+    const slot = String(document.getElementById('ar_mandSlot').value || '');
+    const cid = String(document.getElementById('ar_mandChild').value || '');
+    if (!slot || !cid) { toast('Select both a Mass and a child', 'warning'); return; }
+    const parts = slot.split('|');
+    const day = parts[0], mt = parts[1];
+    if (!_editRules.mandatoryRules.some(m => m.day === day && m.mt === mt && m.cid === cid)) {
+        _editRules.mandatoryRules.push({ day, mt, cid });
+    }
+    renderDynamicRulesLists();
+}
+
+function arRemoveMandRule(idx) {
+    _editRules.mandatoryRules.splice(idx, 1);
+    renderDynamicRulesLists();
+}
+
+async function openAssignRulesModal() {
+    const [rawRules, childrenRaw, masses] = await Promise.all([
+        getSetting('assignRules', null), dbGetAll('children'), getMasses()
+    ]);
+    _editRules = normalizeAssignRules(rawRules);
+    _editRuleChildren = childrenRaw.map(normalizeChild).filter(c => c.status === 'active').sort((a, b) => a.name.localeCompare(b.name));
+    _editRuleMasses = masses;
+
+    const allClasses = [...new Set([...['5','6','7','8','9','10','11','12'], ..._editRuleChildren.map(c => String(c.class || '').trim()).filter(Boolean)])].sort((a, b) => (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0));
+    const massOpts = [];
+    massDays(masses).forEach(d => (masses[d] || []).forEach(t => massOpts.push('<option value="' + esc(d + '|' + t) + '">' + esc(d.slice(0, 3) + ' ' + t) + '</option>')));
+    const childOpts = _editRuleChildren.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.class ? ' (Cl ' + esc(c.class) + ')' : '') + '</option>').join('');
+
+    let body = '<div class="text-sm text-muted mb-10">Set default minimum servers, custom minimums per Mass, dynamic class Morning/Night goals, and mandatory servers.</div>';
+    body += '<div class="form-row">' +
+        formGroup('ar_defCap', 'Default Min / Mass', '<input class="form-input" id="ar_defCap" type="number" min="1" max="12" value="' + _editRules.defaultCapacity + '">') +
+        formGroup('ar_defQ', 'Default Max / Week', '<input class="form-input" id="ar_defQ" type="number" min="1" max="14" value="' + _editRules.defaultQuota + '">') +
+        '</div>';
+
+    body += '<div class="form-section">Mass-Specific Minimum Servers</div>' +
+        '<div class="flex gap-6 mb-8" style="align-items:center">' +
+        '<select class="form-select" id="ar_capSlot" style="flex:1"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
+        '<input class="form-input" id="ar_capMin" type="number" min="1" max="12" value="4" style="width:66px" title="Min servers">' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMassCap()">+ Add</button></div>' +
+        '<div id="ar_massCapList" class="mb-10"></div>';
+
+    body += '<div class="form-section">Class Weekly &amp; Timing Rules (AM / PM)</div>' +
+        '<div class="flex gap-6 mb-6" style="align-items:center;flex-wrap:wrap">' +
+        '<select class="form-select" id="ar_newClass" style="flex:1;min-width:100px"><option value="">Class…</option>' + allClasses.map(c => '<option value="' + esc(c) + '">Class ' + esc(c) + '</option>').join('') + '</select>' +
+        '<input class="form-input" id="ar_newClassMax" type="number" min="0" max="14" value="3" style="width:62px" title="Max Masses/week" placeholder="Max">' +
+        '<input class="form-input" id="ar_newClassAM" type="number" min="0" max="7" value="1" style="width:62px" title="Min Morning (AM)" placeholder="☀AM">' +
+        '<input class="form-input" id="ar_newClassPM" type="number" min="0" max="7" value="1" style="width:62px" title="Min Night (PM)" placeholder="🌙PM">' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddClassRule()">+ Add</button></div>' +
+        '<div class="text-sm text-muted mb-6" style="font-size:11px">Fields: Class · Max/wk · ☀ Min Morning · 🌙 Min Night</div>' +
+        '<div id="ar_classList" class="mb-10"></div>';
+
+    body += '<div class="form-section">Mandatory Servers for Specific Masses</div>' +
+        '<div class="flex gap-6 mb-8" style="align-items:center;flex-wrap:wrap">' +
+        '<select class="form-select" id="ar_mandSlot" style="flex:1;min-width:120px"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
+        '<select class="form-select" id="ar_mandChild" style="flex:1.2;min-width:130px"><option value="">Select Child…</option>' + childOpts + '</select>' +
+        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMandRule()">+ Add</button></div>' +
+        '<div id="ar_mandList" class="mb-10"></div>';
+
+    body += formGroup('ar_rot', 'Rotation Frequency', '<select class="form-select" id="ar_rot"><option value="weekly"' + (_editRules.rotationMode === 'weekly' ? ' selected' : '') + '>Weekly Rotation</option><option value="monthly"' + (_editRules.rotationMode === 'monthly' ? ' selected' : '') + '>Monthly Rotation</option></select>');
+
+    openModal('Smart Assignment Rules', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveAssignRules()">Save Rules</button>');
+    renderDynamicRulesLists();
+}
+
+async function saveAssignRules() {
+    if (!_editRules) return;
+    _editRules.defaultCapacity = Math.max(1, Math.min(12, parseInt(document.getElementById('ar_defCap').value, 10) || 3));
+    _editRules.defaultQuota = Math.max(1, Math.min(14, parseInt(document.getElementById('ar_defQ').value, 10) || 3));
+    _editRules.rotationMode = document.getElementById('ar_rot').value === 'monthly' ? 'monthly' : 'weekly';
+    await setSetting('assignRules', _editRules);
+    toast('Smart assignment rules saved', 'success');
+    closeModal();
+    renderAssignments();
+}
+
+async function runSmartAssign(mode) {
+    const [childrenRaw, masses, existing, attendance, rawRules] = await Promise.all([
+        dbGetAll('children'), getMasses(), dbGetAll('assignments'), dbGetAll('attendance'), getSetting('assignRules', null)
+    ]);
+    const children = childrenRaw.map(normalizeChild);
+    const rules = normalizeAssignRules(rawRules);
+    const plan = computeSmartAssignments({ children, masses, existing, attendance, rules, mode, fromDate: new Date() });
+    _pendingSmartPlan = { mode, plan };
+    const title = mode === 'rotate' ? 'Preview Duty Rotation (' + rules.rotationMode + ')' : 'Preview Smart Auto-Assign';
+    const classRuleCount = Object.keys(rules.classQuotas || {}).length;
+    let body = '<div class="stats-grid" style="margin-bottom:10px">' +
+        '<div class="stat-card sc-blue"><div class="sv">' + plan.addedCount + '</div><div class="sl">' + (mode === 'rotate' ? 'Rotated' : 'New Slots') + '</div></div>' +
+        '<div class="stat-card sc-green"><div class="sv">' + plan.seniorCovered + '/' + plan.totalSlots + '</div><div class="sl">Senior OK</div></div>' +
+        '<div class="stat-card sc-purple"><div class="sv">' + plan.leaveExcluded + '</div><div class="sl">Leave Skip</div></div>' +
+        '</div>';
+    body += '<div class="text-sm text-muted mb-8" style="line-height:1.55">• Minimum ' + rules.defaultCapacity + '+ servers per Mass (≥1 Experienced/Senior)<br>• Mandatory server rules applied: <b>' + (plan.mandatoryApplied || 0) + '</b><br>• Custom class limits active: <b>' + classRuleCount + '</b> · Leave conflicts skipped: <b>' + plan.leaveExcluded + '</b></div>';
+    if (plan.warnings.length) {
+        body += '<div class="warn-note" style="max-height:110px;overflow-y:auto">' + plan.warnings.slice(0, 6).map(esc).join('<br>') + (plan.warnings.length > 6 ? '<br>+ ' + (plan.warnings.length - 6) + ' more' : '') + '</div>';
+    }
+    openModal(title, body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="applyPendingSmartPlan()">Apply Assignments</button>');
+}
+
+async function applyPendingSmartPlan() {
+    if (!_pendingSmartPlan) return;
+    const { mode, plan } = _pendingSmartPlan;
+    _pendingSmartPlan = null;
+    await dbReplaceAll({ assignments: plan.assignments });
+    await auditLog('ASSIGN', (mode === 'rotate' ? 'Rotated duties (' + plan.rotationMode + ')' : 'Smart Auto-Assign') + ' — ' + plan.addedCount + ' slots assigned');
+    toast((mode === 'rotate' ? 'Duties rotated' : 'Smart Auto-Assign complete') + ' (' + plan.addedCount + ' slots)', 'success');
+    closeModal();
+    renderAssignments();
+    lvInvalidateSlots();
 }
 
 /** Who does Prayer / Lekhanam / Dhoopam at the next Masses (same rotation as the Attendance register). */
@@ -255,14 +448,14 @@ async function openBulkAssign() {
     assignBulkSel = new Set();
     assignBulkAvail = avail;
     let body = '<p class="text-sm text-muted mb-8">' + assignDay + ' — ' + assignTime + '</p>';
-    body += '<div class="search-bar mb-10"><input class="form-input" id="bulkSearch" placeholder="🔍 Search children..." oninput="filterBulkList()" autocomplete="off" style="border-radius:var(--r-pill)"></div>';
+    body += '<div class="bulk-top-bar"><input class="form-input" id="bulkSearch" placeholder="🔍 Search children…" oninput="filterBulkList()" autocomplete="off" style="flex:1;border-radius:var(--r-pill)"><button type="button" class="btn btn-primary btn-sm" id="bulkTopAssignBtn" onclick="saveBulkAssign()">Assign (0)</button></div>';
     body += '<div id="bulkList">';
     avail.forEach(c => {
         const warn = assignments.filter(a => a.day === assignDay && a.cid === c.id && a.mt !== assignTime);
         body += '<div class="checklist-item bulk-row" data-name="' + c.name.toLowerCase() + '" onclick="togBulk(this,\'' + c.id + '\')"><div class="checklist-check">✓</div><span class="checklist-name">' + esc(c.name) + dutyChip(counts, c.id) + '</span>' + (warn.length ? '<span class="text-sm" style="color:var(--late)">⚠️ ' + warn.map(a => a.mt).join(', ') + '</span>' : '') + '</div>';
     });
     body += '</div>';
-    openModal('Add Servers', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveBulkAssign()">Assign Selected</button>');
+    openModal('Add Servers', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="bulkFootAssignBtn" onclick="saveBulkAssign()">Assign Selected</button>');
     setTimeout(function () {
         var s = document.getElementById('bulkSearch');
         if (s)
@@ -276,6 +469,11 @@ function togBulk(el, id) {
         assignBulkSel.delete(id);
     else
         assignBulkSel.add(id);
+    const n = assignBulkSel.size;
+    const topBtn = document.getElementById('bulkTopAssignBtn');
+    const footBtn = document.getElementById('bulkFootAssignBtn');
+    if (topBtn) topBtn.textContent = 'Assign (' + n + ')';
+    if (footBtn) footBtn.textContent = n ? ('Assign Selected (' + n + ')') : 'Assign Selected';
 }
 
 function filterBulkList() {

@@ -33,23 +33,23 @@
   --sp-5: 24px;
   --sp-6: 32px;
 
-  /* ── Shape ──────────────────────────────────────────────── */
+  /* ── Shape (strict 3-tier simplicity: 8px controls, 14px cards, 999px pills) ── */
   --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 20px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
   --r-card: 14px;
-  --r-pill: 100px;
+  --r-pill: 999px;
 
-  /* ── Touch targets ──────────────────────────────────────── */
-  --target: 38px;       /* sleek thumb-friendly minimum */
-  --target-lg: 42px;    /* primary buttons and inputs */
+  /* ── Touch targets (sleek, non-bulky mobile rhythm) ──────── */
+  --target: 34px;       /* compact controls & pills */
+  --target-lg: 38px;    /* primary buttons & inputs */
 
   /* ── Layout ─────────────────────────────────────────────── */
   --sat: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
-  --hh: calc(52px + var(--sat));   /* slim header height */
-  --nh: 56px;                      /* slim bottom navigation height */
+  --hh: calc(50px + var(--sat));   /* slim header height */
+  --nh: 54px;                      /* slim floating bottom navigation */
   --credit-h: 0px;                 /* compact scrollable footer inside main; never overlaps Android nav bar */
 
   /* ── Motion ─────────────────────────────────────────────── */
@@ -64,8 +64,8 @@
   --p2-rgb: 27, 54, 93;
   --s-rgb: 166, 124, 55;
   --s2-rgb: 133, 94, 34;
-  --ivory: #f6f7f9;           /* page background */
-  --parchment: #eceff4;       /* secondary page background */
+  --ivory: #f8f7f4;           /* warm calm ivory canvas (C + Simplicity Mix) */
+  --parchment: #efeee9;       /* secondary warm surface */
   --row-alt: #f8fafc;         /* zebra rows */
   --gold-night: #10203a;
   --gold-deep: #1b365d;
@@ -114,15 +114,15 @@
   --t2: #334155;                          /* secondary text */
   --t3: #56657b;                          /* muted text      (>= 4.9:1 on every light surface) */
   --t4: #62718a;                          /* placeholders */
-  --border: rgba(15, 23, 42, .09);
-  --border-strong: #e2e8f0;
-  --divider: #f1f5f9;
-  --sh-xs: 0 1px 2px rgba(15, 23, 42, .05);
-  --sh-sm: 0 2px 8px rgba(15, 23, 42, .06);
-  --sh-md: 0 6px 20px -4px rgba(15, 23, 42, .10);
-  --sh-lg: 0 12px 40px rgba(15, 23, 42, .13);
-  --sh-xl: 0 20px 60px rgba(15, 23, 42, .18);
-  --sh-card: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 28px -10px rgba(15, 23, 42, .10);
+  --border: rgba(15, 23, 42, .08);
+  --border-strong: #dde3ec;
+  --divider: #f1f3f6;
+  --sh-xs: 0 1px 2px rgba(15, 23, 42, .04);
+  --sh-sm: 0 1px 3px rgba(15, 23, 42, .05);
+  --sh-md: 0 4px 12px -2px rgba(15, 23, 42, .08);
+  --sh-lg: 0 8px 24px -4px rgba(15, 23, 42, .10);
+  --sh-xl: 0 16px 40px rgba(15, 23, 42, .14);
+  --sh-card: 0 1px 2px rgba(15, 23, 42, .04);
   --scrim: rgba(15, 23, 42, .45);
 
   /* ── Attendance status colours (meaning never changes between palettes) ── */

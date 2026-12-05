@@ -32,6 +32,235 @@
 .ev-card.ev-retreat, .ev-card.ev-camp { border-left-color: var(--present); }
 .ev-card.ev-exam, .ev-card.ev-practice { border-left-color: var(--leave-fg); }
 
+/* Sleek Compact Pill Mode Switcher (Week | Month | Year) */
+.ev-mode-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+}
+.ev-mode-pills button {
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--t3);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ev-mode-pills button.on {
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
+}
+
+/* Unified Calendar Card with Clean Hairlines */
+.ev-cal-card { padding: 10px 10px 10px !important; }
+.ev-cal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.ev-cal-nav {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--t2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ev-cal-nav .ic { width: 15px; height: 15px; }
+.ev-cal-label {
+  border: none;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--t1);
+  cursor: pointer;
+  padding: 2px 10px;
+}
+
+/* Interactive Month Calendar Grid with Event Dots */
+.ev-cal-dows {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--t3);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.ev-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.ev-cal-cell {
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  min-height: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--t1);
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ev-cal-cell.blank { pointer-events: none; }
+.ev-cal-cell.today { background: var(--gold-pale); color: var(--ink-p); font-weight: 800; }
+.ev-cal-cell.sel { background: var(--gold-mid); color: var(--on-accent); font-weight: 800; }
+.ev-cal-dots { display: flex; gap: 2px; height: 5px; align-items: center; }
+.ev-cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-mid); }
+.ev-cal-cell.sel .ev-cal-dot { background: #fff; }
+.ev-cal-dot.feast { background: #d97706; }
+.ev-cal-dot.retreat, .ev-cal-dot.camp { background: var(--present); }
+.ev-cal-filter-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--border-lt); font-size: 12px; color: var(--ink-p); font-weight: 700; }
+
+/* Compact Scrollable Event & Birthday Boxes */
+.ev-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 295px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.ev-slim-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--gold-mid);
+  border-radius: 11px;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ev-slim-box.ev-feast { border-left-color: #d97706; }
+.ev-slim-box.ev-retreat, .ev-slim-box.ev-camp { border-left-color: var(--present); }
+.ev-slim-box.ev-exam, .ev-slim-box.ev-practice { border-left-color: var(--leave-fg); }
+.ev-slim-date {
+  width: 42px;
+  flex-shrink: 0;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 2px;
+  line-height: 1.1;
+}
+.ev-slim-date b { display: block; font-size: 14px; font-weight: 800; color: var(--t1); }
+.ev-slim-date span { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--t3); }
+.ev-slim-mid { flex: 1; min-width: 0; }
+.ev-slim-title { font-size: 13px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-slim-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; color: var(--t3); }
+.ev-slim-when { font-weight: 700; color: var(--ink-p); }
+.ev-att-badge {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 7px 14px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Redesigned Single-Row Smart-Toggle Event Attendance */
+.ea-row.ea-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border-lt);
+}
+.ea-row.ea-inline:last-child { border-bottom: none; }
+.ea-inline-who { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ea-toggles { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.ea-tbtn {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--t2);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.ea-tbtn.s-present.on { background: var(--present-bg); color: var(--present); border-color: var(--present); }
+.ea-tbtn.s-late.on { background: var(--late-bg); color: var(--late); border-color: var(--late); }
+.ea-tbtn.s-absent.on { background: var(--absent-bg); color: var(--absent); border-color: var(--absent); }
+.ea-tbtn.s-leave.on { background: var(--purple-pale); color: var(--leave-fg); border-color: var(--leave-fg); }
+.ev-att-badge.done { background: var(--present-bg); color: var(--present); }
+.ev-att-badge.pending { background: var(--late-bg); color: var(--late); }
+.ev-att-badge.holiday { background: var(--gold-pale); color: var(--ink-p); cursor: default; }
+
+.ev-bday-box {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid #d97706;
+  border-radius: 11px;
+}
+
+/* Collapsible Upcoming Birthdays Accordion */
+.ev-bday-acc { padding: 11px 14px !important; }
+.ev-bday-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: var(--fs-4);
+  font-weight: 700;
+  color: var(--t1);
+}
+.ev-bday-sum::-webkit-details-marker { display: none; }
+.ev-bday-cnt {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+}
+
 .ev-main { flex: 1; min-width: 0; }
 .ev-title { font-weight: 700; color: var(--t1); font-size: var(--fs-4); }
 .ev-sub { margin-top: 2px; font-size: var(--fs-2); color: var(--t3); }

@@ -54,6 +54,27 @@ function resetReportWeek() {
     generateWeeklyReport();
 }
 
+function toggleReportExports(forceOpen) {
+    const panel = document.getElementById('reportExportsPanel');
+    const btn = document.getElementById('repExportsToggleBtn');
+    if (!panel) return;
+    const willOpen = (typeof forceOpen === 'boolean') ? forceOpen : (panel.style.display === 'none' || !panel.style.display);
+    panel.style.display = willOpen ? 'block' : 'none';
+    if (btn) {
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        btn.textContent = willOpen ? '✕ Close PDFs' : '📄 PDFs & Share ▾';
+    }
+}
+
+function renderReportMetricsStrip(mPct, mtPct, low, prefix) {
+    const pre = prefix ? esc(prefix) + ' ' : '';
+    return '<div class="rep-metrics-strip">' +
+        '<div class="rep-m-col"><div class="rep-m-val">' + mPct + '%</div><div class="rep-m-lbl">' + pre + 'Mass</div></div>' +
+        '<div class="rep-m-col"><div class="rep-m-val is-green">' + mtPct + '%</div><div class="rep-m-lbl">' + pre + 'Meeting</div></div>' +
+        '<div class="rep-m-col"><div class="rep-m-val' + (low > 0 ? ' is-red' : '') + '">' + low + '</div><div class="rep-m-lbl">Low &lt;50%</div></div>' +
+        '</div>';
+}
+
 function initReports() {
     const n = new Date();
     const mSel = document.getElementById('reportMonth');
@@ -69,9 +90,7 @@ function initReports() {
     renderCurrentReport();
     if (pendingOpenRoster) {
         pendingOpenRoster = false;
-        const box = document.getElementById('rosterMassOptions');
-        if (box && box.style.display !== 'block')
-            showRosterOptions();
+        toggleReportExports(true);
     }
 }
 
@@ -90,14 +109,22 @@ function syncReportModeUI() {
         mWrap.style.display = (reportMode === 'yearly') ? 'none' : '';
     const pBtn = document.getElementById('repPrevMonthBtn');
     const nBtn = document.getElementById('repNextMonthBtn');
-    if (pBtn) pBtn.style.display = (reportMode === 'monthly') ? '' : 'none';
-    if (nBtn) nBtn.style.display = (reportMode === 'monthly') ? '' : 'none';
+    if (pBtn) pBtn.style.display = (reportMode === 'weekly') ? 'none' : '';
+    if (nBtn) nBtn.style.display = (reportMode === 'weekly') ? 'none' : '';
     const wkAct = document.getElementById('reportWeeklyActions');
     if (wkAct)
         wkAct.style.display = (reportMode === 'weekly') ? '' : 'none';
     const moAct = document.getElementById('reportMonthlyActions');
     if (moAct)
         moAct.style.display = (reportMode === 'monthly') ? '' : 'none';
+    const pSec = document.getElementById('reportParishSection');
+    if (pSec)
+        pSec.style.display = (reportMode === 'yearly') ? 'none' : '';
+    const expBtn = document.getElementById('repExportsToggleBtn');
+    if (expBtn)
+        expBtn.style.display = (reportMode === 'yearly') ? 'none' : '';
+    if (reportMode === 'yearly')
+        toggleReportExports(false);
 }
 
 function setReportMode(mode) {
@@ -108,14 +135,30 @@ function setReportMode(mode) {
     renderCurrentReport();
     if (pendingOpenRoster) {
         pendingOpenRoster = false;
-        const box = document.getElementById('rosterMassOptions');
-        if (box && box.style.display !== 'block')
-            showRosterOptions();
+        toggleReportExports(true);
     }
 }
 
 function onReportPeriodChange() {
     renderCurrentReport();
+}
+
+function stepReportPeriod(delta) {
+    if (reportMode === 'yearly') {
+        const ySel = document.getElementById('reportYear');
+        if (!ySel) return;
+        const nextY = String((parseInt(ySel.value, 10) || new Date().getFullYear()) + delta);
+        if (![...ySel.options].some(o => o.value === nextY)) {
+            const opt = document.createElement('option');
+            opt.value = nextY;
+            opt.textContent = nextY;
+            ySel.appendChild(opt);
+        }
+        ySel.value = nextY;
+        onReportPeriodChange();
+        return;
+    }
+    stepReportMonth(delta);
 }
 
 function stepReportMonth(delta) {
@@ -157,44 +200,62 @@ function computeDutyFairness(active, massRecords) {
     return { rows, max, min, spread };
 }
 
-function renderPerfectCard(perfectRows, periodLabel) {
-    let h = '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> 100% Attendance — ' + esc(periodLabel) + '</div>';
-    if (!perfectRows.length) {
-        h += '<div class="text-sm text-muted">No server has 100% recorded attendance for this period yet.</div>';
-    } else {
-        h += '<div class="rep-pill-wrap">' + perfectRows.map(r => '<span class="rep-perfect-pill">⭐ ' + esc(r.name) + ' (' + (r.mp + r.etp) + '/' + (r.mt + r.ett) + ')</span>').join('') + '</div>';
-    }
-    return h + '</div>';
+let repShowAllRows = false;
+function toggleReportAllRows() {
+    repShowAllRows = !repShowAllRows;
+    renderCurrentReport();
 }
 
 function renderFairnessCard(fair, periodLabel) {
-    let h = '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></span> Duty Fairness — ' + esc(periodLabel) + '</div>';
-    const anyDuties = fair.rows.some(r => r.totalDuties > 0 || r.served > 0);
-    if (!anyDuties) {
-        h += '<div class="text-sm text-muted">No served Mass duties recorded for this period yet.</div></div>';
+    const withRec = fair.rows.filter(r => r.totalDuties > 0 || r.served > 0);
+    const list = (repShowAllRows || !withRec.length) ? fair.rows : withRec;
+    const toggleBtn = (withRec.length && withRec.length < fair.rows.length)
+        ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + fair.rows.length + ')') + '</button>'
+        : '';
+    const openAttr = repShowAllRows ? ' open' : '';
+    let h = '<details class="card rep-acc"' + openAttr + '>' +
+        '<summary class="rep-acc-sum"><span class="rep-acc-title">Duty Fairness — ' + esc(periodLabel) + '</span>' +
+        '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
+        '<div class="rep-acc-body">';
+    if (!withRec.length) {
+        h += '<div class="text-sm text-muted">No served Mass duties recorded for this period yet.</div></div></details>';
         return h;
     }
+    h += '<div class="flex-between mb-10">';
     if (fair.spread >= 3) {
-        h += '<div class="warn-note">Duty spread is ' + fair.spread + ' (highest ' + fair.max + ', lowest ' + fair.min + '). Consider rotating duties so everyone gets Prayer, Lekhanam, and Dhoopam fairly.</div>';
+        h += '<span class="text-sm" style="color:var(--late);font-weight:600">Spread: ' + fair.spread + ' (max ' + fair.max + ', min ' + fair.min + ')</span>';
     } else {
-        h += '<div class="text-sm text-muted mb-8">Duties are well balanced (spread: ' + fair.spread + ').</div>';
+        h += '<span class="text-sm text-muted">Balanced (spread: ' + fair.spread + ')</span>';
     }
-    h += '<div class="table-wrap"><table><thead><tr><th>Name</th><th>P</th><th>L</th><th>D</th><th>Duties</th></tr></thead><tbody>';
-    fair.rows.forEach(r => {
+    h += toggleBtn + '</div>';
+    h += '<div class="table-wrap"><table><thead><tr><th>Name</th><th>P</th><th>L</th><th>D</th><th>Total</th></tr></thead><tbody>';
+    list.forEach(r => {
         h += '<tr><td>' + esc(r.name) + '</td><td><span class="rep-duty-pill p">' + r.p + '</span></td><td><span class="rep-duty-pill l">' + r.l + '</span></td><td><span class="rep-duty-pill d">' + r.d + '</span></td><td class="fw-700">' + r.totalDuties + '</td></tr>';
     });
-    h += '</tbody></table></div></div>';
+    h += '</tbody></table></div></div></details>';
     return h;
 }
 
 function renderAttendanceTableCard(rows, periodLabel) {
-    let h = '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg></span> Attendance — ' + esc(periodLabel) + '</div>';
+    const withRec = rows.filter(r => r.mt > 0 || r.ett > 0);
+    const list = (repShowAllRows || !withRec.length) ? rows : withRec;
+    const toggleBtn = (withRec.length && withRec.length < rows.length)
+        ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + rows.length + ')') + '</button>'
+        : '';
+    const openAttr = repShowAllRows ? ' open' : '';
+    let h = '<details class="card rep-acc"' + openAttr + '>' +
+        '<summary class="rep-acc-sum"><span class="rep-acc-title">Attendance — ' + esc(periodLabel) + '</span>' +
+        '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
+        '<div class="rep-acc-body">';
+    if (toggleBtn) {
+        h += '<div class="flex-between mb-10"><span class="text-sm text-muted">Showing ' + list.length + ' servers</span>' + toggleBtn + '</div>';
+    }
     h += '<div class="table-wrap"><table><thead><tr><th>Name</th><th>Mass</th><th>Meet</th><th>Late</th><th>Overall</th></tr></thead><tbody>';
-    rows.forEach(r => {
+    list.forEach(r => {
         const bc = r.pct >= 75 ? 'green' : r.pct >= 50 ? 'amber' : 'red';
         h += '<tr><td>' + esc(r.name) + '</td><td>' + r.mp + '/' + r.mt + '</td><td>' + r.etp + '/' + r.ett + '</td><td>' + r.late + '</td><td><div class="flex gap-8" style="align-items:center"><span class="fw-700" style="min-width:34px">' + r.pct + '%</span><div class="pct-bar-wrap" style="width:50px"><div class="pct-bar ' + bc + '" style="width:' + r.pct + '%"></div></div></div></td></tr>';
     });
-    return h + '</tbody></table></div></div>';
+    return h + '</tbody></table></div></div></details>';
 }
 
 function buildMetricsFromRecords(active, massA, meetA) {
@@ -248,21 +309,17 @@ async function generateWeeklyReport() {
     updateWeekLabelUI();
     const d = await computeWeeklyMetrics(mon);
 
-    let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
-        '</div>';
+    const parishEl = document.getElementById('reportParishActions');
+    if (parishEl) {
+        parishEl.innerHTML =
+            '<div class="data-grid-2 mb-8">' +
+            '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Summary (PDF)</button>';
+    }
 
-    h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<div class="data-grid-2 mb-8">' +
-        '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass Week</button>' +
-        '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting Week</button>' +
-        '</div>' +
-        '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Weekly Summary (PDF)</button>' +
-        '</div>';
-
-    h += renderPerfectCard(d.perfect, d.label);
+    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
     h += renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
@@ -273,21 +330,17 @@ async function generateReport() {
     const year = parseInt(document.getElementById('reportYear').value, 10);
     const d = await computeMonthlyMetrics(month, year);
 
-    let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">Mass %</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">Meeting %</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
-        '</div>';
+    const parishEl = document.getElementById('reportParishActions');
+    if (parishEl) {
+        parishEl.innerHTML =
+            '<div class="data-grid-2 mb-8">' +
+            '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass</button>' +
+            '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Summary (PDF)</button>';
+    }
 
-    h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<div class="data-grid-2 mb-8">' +
-        '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass Month</button>' +
-        '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting Month</button>' +
-        '</div>' +
-        '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Monthly Summary (PDF)</button>' +
-        '</div>';
-
-    h += renderPerfectCard(d.perfect, d.label);
+    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
     h += renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
@@ -302,13 +355,9 @@ async function generateYearlyReport() {
     const meetA = att.filter(a => a.type === 'meeting' && a.year === year);
     const d = buildMetricsFromRecords(active, massA, meetA);
 
-    let h = '<div class="stats-grid">' +
-        '<div class="stat-card sc-blue"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-church"/></svg></div><div class="sv">' + d.mPct + '%</div><div class="sl">' + year + ' Mass %</div></div>' +
-        '<div class="stat-card sc-purple"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clipboard"/></svg></div><div class="sv">' + d.mtPct + '%</div><div class="sl">' + year + ' Meeting %</div></div>' +
-        '<div class="stat-card sc-crimson"><div class="si"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg></div><div class="sv">' + d.low + '</div><div class="sl">Low %</div></div>' +
-        '</div>';
+    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low, String(year));
 
-    h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Attendance — ' + year + '</div><div class="rep-trend-grid">';
+    h += '<div class="card"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Trend — ' + year + '</div><div class="rep-trend-grid">';
     for (let m = 1; m <= 12; m++) {
         const mm = massA.filter(a => a.month === m);
         const pct = mm.length ? Math.round(mm.filter(a => a.status === 'present').length / mm.length * 100) : 0;
@@ -316,7 +365,6 @@ async function generateYearlyReport() {
     }
     h += '</div></div>';
 
-    h += renderPerfectCard(d.perfect, String(year));
     h += renderAttendanceTableCard(d.rows, String(year));
     h += renderFairnessCard(d.fair, String(year));
     document.getElementById('reportContent').innerHTML = h;
@@ -364,26 +412,26 @@ async function buildAndSavePriestSummaryPdf(d, subtitle, filename) {
     page.text(margin, 58, pdfSafe((PARISH.group || 'Altar Boys') + ' - ' + subtitle), { size: 11.5, color: pdfColor('#c7d2fe') });
     page.text(595 - margin, 58, pdfSafe(d.label), { size: 12, bold: true, color: [1, 1, 1], align: 'right' });
 
-    // 4 KPI boxes
+    // 4 KPI boxes (concise labels, zero overflow)
     y = 98;
     const boxW = (tableW - 24) / 4;
     const kpis = [
-        { val: d.mPct + '%', lbl: 'Mass Attendance', col: accent },
-        { val: d.mtPct + '%', lbl: 'Meeting Attendance', col: pdfColor('#6d28d9') },
+        { val: d.mPct + '%', lbl: 'Mass', col: accent },
+        { val: d.mtPct + '%', lbl: 'Meeting', col: pdfColor('#6d28d9') },
         { val: String(d.perfect.length), lbl: '100% Attendance', col: green },
-        { val: String(d.low), lbl: 'Below 50% (Follow-up)', col: red }
+        { val: String(d.low), lbl: 'Low (<50%)', col: red }
     ];
     kpis.forEach((k, i) => {
         const bx = margin + i * (boxW + 8);
-        page.rect(bx, y, boxW, 52, { fill: softBg, stroke: line });
-        page.text(bx + boxW / 2, y + 25, k.val, { size: 17, bold: true, color: k.col, align: 'center' });
-        page.text(bx + boxW / 2, y + 42, k.lbl, { size: 8, color: grey, align: 'center' });
+        page.rect(bx, y, boxW, 50, { fill: softBg, stroke: line });
+        page.text(bx + boxW / 2, y + 24, k.val, { size: 17, bold: true, color: k.col, align: 'center' });
+        page.text(bx + boxW / 2, y + 40, k.lbl, { size: 8.5, color: grey, align: 'center' });
     });
 
     // Complete 100% Attendance Honour Roll (no truncation)
-    y += 66;
+    y += 64;
     page.rect(margin, y, tableW, 20, { fill: greenBg });
-    page.text(margin + 8, y + 14, '100% ATTENDANCE HONOUR ROLL (' + d.perfect.length + ')', { size: 9.5, bold: true, color: green });
+    page.text(margin + 8, y + 14, '100% ATTENDANCE (' + d.perfect.length + ')', { size: 9.5, bold: true, color: green });
     y += 28;
     const perfText = d.perfect.length ? d.perfect.map(r => pdfSafe(r.name)).join(', ') : 'None recorded for this period.';
     const perfLines = doc.wrap(perfText, tableW, 9.5, false);
@@ -399,11 +447,11 @@ async function buildAndSavePriestSummaryPdf(d, subtitle, filename) {
     if (y + 44 > bottom)
         startContinuationPage();
     page.rect(margin, y, tableW, 20, { fill: pdfColor('#eef2ff') });
-    page.text(margin + 8, y + 14, 'DUTY FAIRNESS (PRAYER / LEKHANAM / DHOOPAM)', { size: 9.5, bold: true, color: accent });
+    page.text(margin + 8, y + 14, 'DUTY FAIRNESS (P / L / D)', { size: 9.5, bold: true, color: accent });
     y += 28;
     const fairNote = d.fair.rows.some(r => r.totalDuties > 0)
-        ? ('Total active servers: ' + d.active.length + ' | Highest duties: ' + d.fair.max + ' | Lowest duties: ' + d.fair.min + ' | Spread: ' + d.fair.spread)
-        : ('Total active servers: ' + d.active.length + ' | No duty records logged for this period yet.');
+        ? ('Active: ' + d.active.length + '  |  Max: ' + d.fair.max + '  |  Min: ' + d.fair.min + '  |  Spread: ' + d.fair.spread)
+        : ('Active: ' + d.active.length + '  |  No duty records logged.');
     page.text(margin, y, fairNote, { size: 9.5, color: grey });
     y += 18;
 
@@ -462,14 +510,14 @@ async function buildAndSavePriestSummaryPdf(d, subtitle, filename) {
 
 async function downloadPriestSummaryPdf(month, year) {
     const d = await computeMonthlyMetrics(month, year);
-    await buildAndSavePriestSummaryPdf(d, 'Priest Monthly Summary', PSLUG() + '_Priest_Monthly_Summary_' + MONTHS[month - 1] + '_' + year + '.pdf');
+    await buildAndSavePriestSummaryPdf(d, 'Priest Summary', PSLUG() + '_Priest_Summary_' + MONTHS[month - 1] + '_' + year + '.pdf');
 }
 
 async function downloadPriestWeeklySummaryPdf(startISO) {
     const p = startISO.split('-');
     const mon = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
     const d = await computeWeeklyMetrics(mon);
-    await buildAndSavePriestSummaryPdf(d, 'Priest Weekly Summary', PSLUG() + '_Priest_Weekly_Summary_' + startISO + '.pdf');
+    await buildAndSavePriestSummaryPdf(d, 'Priest Summary', PSLUG() + '_Priest_Summary_' + startISO + '.pdf');
 }
 
 function showAbsenceModal(children, massA, periodLabel) {

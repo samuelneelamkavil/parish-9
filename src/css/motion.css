@@ -91,7 +91,7 @@
 .rem-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gold-pale);color:var(--gold-dark)}
 .rem-pill.today{background:var(--present-bg);color:var(--present)}
 .rem-pill.soon{background:var(--late-bg);color:var(--late)}
-.tut-overlay{position:fixed;inset:0;z-index:9990;pointer-events:none;display:none;flex-direction:column;justify-content:flex-end;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.38) 60%,rgba(15,23,42,.62) 100%)}
+.tut-overlay{position:fixed;inset:0;z-index:9990;pointer-events:none;display:none;flex-direction:column;justify-content:flex-end;padding:12px 14px calc(18px + max(env(safe-area-inset-bottom,0px),36px));background:linear-gradient(180deg,rgba(15,23,42,.18) 0%,rgba(15,23,42,.38) 60%,rgba(15,23,42,.62) 100%)}
 .tut-overlay.show{display:flex}
 .tut-card{pointer-events:auto;background:var(--surface);color:var(--t1);border:1.5px solid var(--gold-mid);border-radius:18px;width:100%;max-width:440px;margin:0 auto;padding:16px 18px 15px;box-shadow:0 18px 44px rgba(0,0,0,.32);animation:tutSlideUp .22s ease-out}
 @keyframes tutSlideUp{from{transform:translateY(22px);opacity:0}to{transform:translateY(0);opacity:1}}

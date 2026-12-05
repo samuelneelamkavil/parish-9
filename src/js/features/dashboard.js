@@ -55,6 +55,12 @@ function openDutyRoster() {
     navTo('reports');
 }
 
+function openAssignForMass(day, time) {
+    assignDay = day;
+    assignTime = time;
+    navTo('assignment');
+}
+
 function todaysMassesHTML(masses, assignments, children, now) {
     const day = DAYS[now.getDay()], times = masses[day] || [];
     if (!times.length) return '<div class="text-muted text-sm">No Mass scheduled today.</div>';
@@ -64,8 +70,10 @@ function todaysMassesHTML(masses, assignments, children, now) {
             return c ? (a.isHeadBoy ? '<span title="Head boy">👑</span> ' : '') + esc(c.name) : '';
         }).filter(Boolean);
         const hasServers = names.length > 0;
-        return '<div class="tmr"><span class="tmr-time">' + esc(time) + '</span><span class="tmr-names">' + (hasServers ? names.join(', ') : '<span class="text-muted">No one assigned</span>') + '</span>' +
-            (hasServers ? '<button class="tmr-go" onclick="takeAttendance(\'' + day + '\',\'' + esc(time) + '\')">Take attendance</button>' : '') + '</div>';
+        const clickFn = hasServers
+            ? 'takeAttendance(\'' + day + '\',\'' + esc(time) + '\')'
+            : 'openAssignForMass(\'' + day + '\',\'' + esc(time) + '\')';
+        return '<div class="tmr" onclick="' + clickFn + '" style="cursor:pointer"><span class="tmr-time">' + esc(time) + '</span><span class="tmr-names">' + (hasServers ? names.join(', ') : '<span style="color:var(--ink-p);font-weight:600;font-size:var(--fs-1)">+ Assign servers</span>') + '</span><span style="color:var(--t3);font-weight:700;margin-left:auto">›</span></div>';
     }).join('');
 }
 
@@ -115,10 +123,20 @@ async function renderDashboard() {
     checkBackupBanner();
 }
 
+function dismissBackupBanner(e) {
+    if (e) e.stopPropagation();
+    try { sessionStorage.setItem('ab_bk_dismissed', '1'); } catch (_) {}
+    const banner = document.getElementById('backupBanner'), main = document.getElementById('appMain');
+    if (banner) banner.classList.remove('show');
+    if (main) main.classList.remove('has-banner');
+}
+
 async function checkBackupBanner() {
     const children = await dbGetAll('children');
     const banner = document.getElementById('backupBanner'), main = document.getElementById('appMain');
-    if (!children.length) {
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem('ab_bk_dismissed') === '1'; } catch (_) {}
+    if (!children.length || dismissed) {
         banner.classList.remove('show');
         main.classList.remove('has-banner');
         return;

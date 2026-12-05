@@ -195,7 +195,7 @@ function rosNewPage(subtitle) {
     var p = {
         s: ''
     };
-    rosParts(p, ROS_PW / 2, 33, [['PAVARATTY PARISH', true, ROS_NAVYD], ['   \u00B7   MONTHLY PLD DUTY ROSTER', true, ROS_GRAY]], 14, 'center');
+    rosParts(p, ROS_PW / 2, 33, [[pdfSafe(PN()).toUpperCase(), true, ROS_NAVYD], ['   \u00B7   DUTY ROSTER', true, ROS_GRAY]], 14, 'center');
     rosText(p, ROS_PW / 2, 51, subtitle, 11.5, true, ROS_NAVY, 'center');
     rosParts(p, ROS_PW - ROS_MX, 51, [
         ['P', true, ROS_RC.P], [' \u2013 Prayer', false, ROS_GRAY], ['   |   ', false, ROS_LGRAY],
@@ -550,7 +550,7 @@ function rosRenderWeekly(ctx) {
 
     var p = { s: '' };
     // Page Header
-    rosParts(p, ROS_PW / 2, 26, [[pdfSafe(PN()).toUpperCase(), true, ROS_NAVYD], ['   \u00B7   WEEKLY DUTY ROSTER', true, ROS_NAVY]], 13.5, 'center');
+    rosParts(p, ROS_PW / 2, 26, [[pdfSafe(PN()).toUpperCase(), true, ROS_NAVYD], ['   \u00B7   DUTY ROSTER', true, ROS_NAVY]], 13.5, 'center');
     rosText(p, mx, 44, subRange, 10.5, true, ROS_NAVY, 'left');
     rosParts(p, ROS_PW - mx, 44, [
         ['P', true, ROS_NAVYD], [' \u2013 Prayer', false, ROS_GRAY], ['   |   ', false, ROS_LGRAY],
@@ -737,24 +737,19 @@ function rosDownload(bytes, filename) {
 }
 
 function rosClosePanel() {
-    var el = document.getElementById('rosterMassOptions');
-    if (el)
-        el.style.display = 'none';
     var c = document.getElementById('rosterMonSatMasses');
     if (c) {
         c.style.display = 'none';
         c.innerHTML = '';
     }
+    if (typeof toggleReportExports === 'function')
+        toggleReportExports(false);
 }
 
 function showRosterOptions() {
-    var el = document.getElementById('rosterMassOptions'), btn = document.getElementById('rosterBtn');
-    if (!el)
-        return;
-    var open = (el.style.display === 'block');
-    el.style.display = open ? 'none' : 'block';
-    if (btn)
-        btn.style.background = open ? '' : 'rgba(var(--p2-rgb),.06)';
+    if (typeof toggleReportExports === 'function') {
+        toggleReportExports(true);
+    }
     var c = document.getElementById('rosterMonSatMasses');
     if (c) {
         c.style.display = 'none';

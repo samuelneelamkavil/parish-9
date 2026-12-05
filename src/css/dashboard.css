@@ -576,7 +576,7 @@
 .action-ic .ic { width: 24px; height: 24px; }
 .action-label { font-size: var(--fs-1); font-weight: 700; text-align: center; line-height: 1.2; }
 .act-leave .action-ic { background: var(--crimson-pale); color: var(--ink-s); }
-.act-assign .action-ic { background: linear-gradient(150deg, var(--gold-mid), var(--gold)); color: #fff; box-shadow: 0 6px 14px -4px rgba(var(--p-rgb), .45); }
+.act-assign .action-ic { background: var(--gold-pale); color: var(--ink-p); box-shadow: none; }
 .act-roster .action-ic { background: var(--teal-pale); color: var(--teal); }
-.act-blog .action-ic { background: var(--gold-pale); color: var(--ink-p); }
+.act-blog .action-ic { background: var(--purple-pale); color: var(--ink-t); }
 

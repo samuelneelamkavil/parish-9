@@ -9,21 +9,56 @@
  * Rules (ranges, repeating dates, grouping) are in domain/calendar.js.
  */
 
-let eventsView = { mode: 'month', anchor: new Date() };
+let eventsView = { mode: 'month', anchor: new Date(), selectedDate: '' };
 
 function setEventsMode(mode) {
     eventsView.mode = mode;
+    eventsView.selectedDate = '';
     renderEvents();
 }
 
 function stepEvents(direction) {
     eventsView.anchor = shiftAnchor(eventsView.mode, eventsView.anchor, direction);
+    eventsView.selectedDate = '';
     renderEvents();
 }
 
 function eventsToday() {
     eventsView.anchor = new Date();
+    eventsView.selectedDate = '';
     renderEvents();
+}
+
+function selectCalendarDate(iso) {
+    eventsView.selectedDate = (eventsView.selectedDate === iso) ? '' : iso;
+    renderEvents();
+}
+
+function renderEventsCalendarGrid(anchor, inRange, today) {
+    const box = document.getElementById('eventsCalGrid');
+    if (!box) return;
+    if (eventsView.mode !== 'month') { box.innerHTML = ''; return; }
+    const y = anchor.getFullYear(), m = anchor.getMonth();
+    const firstDow = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const todayIso = isoDate(today);
+    const byDate = {};
+    inRange.forEach(g => { (byDate[g.event.date] = byDate[g.event.date] || []).push(g.event.type || 'meeting'); });
+
+    let h = '<div class="ev-cal-dows">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => '<span>' + d + '</span>').join('') + '</div><div class="ev-cal-grid">';
+    for (let i = 0; i < firstDow; i++) h += '<div class="ev-cal-cell blank"></div>';
+    for (let day = 1; day <= daysInMonth; day++) {
+        const iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+        const types = byDate[iso] || [];
+        const cls = 'ev-cal-cell' + (iso === todayIso ? ' today' : '') + (iso === eventsView.selectedDate ? ' sel' : '');
+        const dots = types.slice(0, 3).map(t => '<i class="ev-cal-dot ' + esc(t) + '"></i>').join('');
+        h += '<button type="button" class="' + cls + '" onclick="selectCalendarDate(\'' + iso + '\')"><span>' + day + '</span><span class="ev-cal-dots">' + dots + '</span></button>';
+    }
+    h += '</div>';
+    if (eventsView.selectedDate) {
+        h += '<div class="ev-cal-filter-bar"><span>Filtered: ' + niceDate(eventsView.selectedDate) + '</span><button type="button" class="btn btn-ghost btn-sm" onclick="selectCalendarDate(\'\')" style="min-height:26px;padding:2px 8px;font-size:11.5px">Show all month</button></div>';
+    }
+    box.innerHTML = h;
 }
 
 /* ── List ──────────────────────────────────────────────────────────────── */
@@ -37,20 +72,29 @@ function attendanceChips(stats) {
 
 function eventCardHTML(g, today) {
     const e = g.event, d = parseIsoDate(e.date), days = daysBetween(today, e.date);
-    const when = days >= 0 ? '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + daysLabel(days) + '</span>' : '';
-    const action = e.type === 'holiday' ? '' :
-        '<button class="btn btn-sm ' + (g.stats.total ? 'btn-secondary' : 'btn-primary') + '" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">' + (g.stats.total ? 'Edit attendance' : 'Take attendance') + '</button>';
-    return '<div class="ev-card ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
-        '<div class="date-badge"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].substring(0, 3) + '</span></div>' +
-        '<div class="ev-main"><div class="ev-title">' + esc(e.title) + '</div>' +
-        '<div class="ev-sub"><span class="chip chip-gray">' + esc(eventTypeLabel(e.type)) + '</span> ' + esc(DAYS[d.getDay()].substring(0, 3)) + (e.time ? ' · ' + esc(e.time) : '') + '</div>' +
-        attendanceChips(g.stats) + (action ? '<div class="ev-actions">' + action + '</div>' : '') + '</div>' + when + '</div>';
+    const whenTxt = days >= 0 && days <= 30 ? daysLabel(days) : (DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3));
+    let statusBtn = '';
+    if (e.type === 'holiday') {
+        statusBtn = '<span class="ev-att-badge holiday" title="Holiday">🏖️</span>';
+    } else if (g.stats && g.stats.total > 0) {
+        statusBtn = '<button type="button" class="ev-att-badge done" title="Attendance marked" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">✅ ' + g.stats.percent + '%</button>';
+    } else {
+        statusBtn = '<button type="button" class="ev-att-badge pending" title="Attendance pending — tap to mark" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">⏳ Mark</button>';
+    }
+    return '<div class="ev-slim-box ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
+        '<div class="ev-slim-date"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].slice(0, 3) + '</span></div>' +
+        '<div class="ev-slim-mid">' +
+          '<div class="ev-slim-title">' + esc(e.title) + '</div>' +
+          '<div class="ev-slim-meta"><span class="chip chip-gray" style="padding:1px 6px;font-size:10px">' + esc(eventTypeLabel(e.type)) + '</span><span class="ev-slim-when">' + esc(whenTxt) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</div>' +
+        '</div>' + statusBtn + '</div>';
 }
 
-/** "Today" / "In 3 days" for a birthday that has not passed yet. */
+/** "Today" / "In 3 days" within 30 days; clean date ("12 Feb") when further out (avoids awkward "In 434 days"). */
 function birthdayWhen(b, today) {
     const days = daysBetween(today, isoDate(b.date));
-    return days >= 0 ? '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + daysLabel(days) + '</span>' : '';
+    if (days < 0) return '';
+    const txt = days <= 30 ? daysLabel(days) : (b.date.getDate() + ' ' + MONTHS[b.date.getMonth()].slice(0, 3));
+    return '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + txt + '</span>';
 }
 
 async function renderEvents() {
@@ -60,17 +104,22 @@ async function renderEvents() {
     document.getElementById('eventsLabel').textContent = range.label;
 
     const inRange = buildGatherings(events, attendance).filter(g => g.event.date >= range.from && g.event.date <= range.to);
-    document.getElementById('eventsList').innerHTML = inRange.length
-        ? inRange.map(g => eventCardHTML(g, today)).join('')
-        : '<div class="card"><div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-calendar"/></svg></div><div>No events in this ' + eventsView.mode + '</div>' +
-          '<div class="text-muted text-sm mt-8">Add an event, set up a repeating one, or import your year plan.</div></div></div>';
+    renderEventsCalendarGrid(eventsView.anchor, inRange, today);
+    const shown = eventsView.selectedDate ? inRange.filter(g => g.event.date === eventsView.selectedDate) : inRange;
+    const evCnt = document.getElementById('eventsListCount');
+    if (evCnt) evCnt.textContent = String(shown.length);
+    document.getElementById('eventsList').innerHTML = shown.length
+        ? shown.map(g => eventCardHTML(g, today)).join('')
+        : '<div class="text-muted text-sm" style="text-align:center;padding:12px 4px">No events ' + (eventsView.selectedDate ? 'on ' + niceDate(eventsView.selectedDate) : 'in this ' + eventsView.mode) + '.</div>';
 
     const birthdays = birthdaysInRange(children, range.from, range.to);
+    const bCnt = document.getElementById('eventsBdayCount');
+    if (bCnt) bCnt.textContent = birthdays.length + ' ▾';
     document.getElementById('eventsBirthdays').innerHTML = birthdays.length
-        ? birthdays.map(b => '<div class="cal-row"><div class="avatar">' + esc(childInitials(b.child.name)) + '</div><div class="cal-main"><div class="cal-title">' + esc(b.child.name) +
-            '</div><div class="cal-sub">Turns ' + b.turning + ' · ' + shortDay(b.date) + '</div></div>' + birthdayWhen(b, today) +
+        ? birthdays.map(b => '<div class="ev-bday-box"><div class="avatar" style="width:32px;height:32px;font-size:11px">' + esc(childInitials(b.child.name)) + '</div><div class="ev-slim-mid"><div class="ev-slim-title">' + esc(b.child.name) +
+            '</div><div class="ev-slim-meta"><span>Turns ' + b.turning + ' · ' + shortDay(b.date) + '</span></div></div>' + birthdayWhen(b, today) +
             (b.child.phone1 ? '<button class="icon-btn" aria-label="Send birthday wish" onclick="sendMessage(\'' + b.child.id + '\',\'birthday\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') + '</div>').join('')
-        : '<div class="text-muted text-sm">No birthdays in this ' + eventsView.mode + '.</div>';
+        : '<div class="text-muted text-sm" style="text-align:center;padding:8px 0">No birthdays in this ' + eventsView.mode + '.</div>';
 }
 
 /* ── Add / edit an event ───────────────────────────────────────────────── */
@@ -215,9 +264,17 @@ async function openEventAttendance(eventId) {
 }
 
 function eventAttendanceRowHTML(c) {
-    const current = eventAttendance.statuses[c.id] || '';
-    return '<div class="ea-row" data-cid="' + c.id + '"><div class="ea-who"><div class="avatar">' + esc(childInitials(c.name)) + '</div><div class="ea-name">' + esc(c.name) + '</div></div>' +
-        '<div class="seg4">' + EVENT_STATUSES.map(s => '<button type="button" class="s-' + s[0] + (current === s[0] ? ' on' : '') + '" onclick="setEventStatus(\'' + c.id + '\',\'' + s[0] + '\')">' + s[1] + '</button>').join('') + '</div></div>';
+    const cur = eventAttendance.statuses[c.id] || '';
+    const isLv = cur === 'leave';
+    const alCls = isLv ? 's-leave on' : (cur === 'absent' ? 's-absent on' : 's-absent');
+    const alTxt = isLv ? 'Lv' : 'A';
+    return '<div class="ea-row ea-inline" data-cid="' + c.id + '">' +
+        '<div class="ea-inline-who">' + esc(c.name) + '</div>' +
+        '<div class="ea-toggles">' +
+          '<button type="button" class="ea-tbtn s-present' + (cur === 'present' ? ' on' : '') + '" onclick="setEventStatus(\'' + c.id + '\',\'present\')" title="Present">P</button>' +
+          '<button type="button" class="ea-tbtn s-late' + (cur === 'late' ? ' on' : '') + '" onclick="setEventStatus(\'' + c.id + '\',\'late\')" title="Late">Lt</button>' +
+          '<button type="button" class="ea-tbtn ' + alCls + '" onclick="cycleEventAbsentLeave(\'' + c.id + '\')" title="Tap once: Absent · Tap again: Leave">' + alTxt + '</button>' +
+        '</div></div>';
 }
 
 function eventAttendanceCounts() {
@@ -250,11 +307,26 @@ function filterEventAttendance() {
     });
 }
 
-function setEventStatus(childId, status) {
-    const same = eventAttendance.statuses[childId] === status;
-    if (same) delete eventAttendance.statuses[childId]; else eventAttendance.statuses[childId] = status;
-    document.querySelectorAll('#eaList .ea-row[data-cid="' + childId + '"] .seg4 button').forEach(b => b.classList.toggle('on', !same && b.classList.contains('s-' + status)));
+function refreshEventAttendanceRow(childId) {
+    const row = document.querySelector('#eaList .ea-row[data-cid="' + childId + '"]');
+    const c = eventAttendance.children.find(x => x.id === childId);
+    if (row && c) row.outerHTML = eventAttendanceRowHTML(c);
     updateEventAttendanceSummary();
+}
+
+function setEventStatus(childId, status) {
+    if (eventAttendance.statuses[childId] === status) delete eventAttendance.statuses[childId];
+    else eventAttendance.statuses[childId] = status;
+    refreshEventAttendanceRow(childId);
+}
+
+/** Smart 2-state cycle: 1st tap = Absent (A), 2nd tap = Leave (Lv), 3rd tap = clear. */
+function cycleEventAbsentLeave(childId) {
+    const cur = eventAttendance.statuses[childId] || '';
+    if (cur === 'absent') eventAttendance.statuses[childId] = 'leave';
+    else if (cur === 'leave') delete eventAttendance.statuses[childId];
+    else eventAttendance.statuses[childId] = 'absent';
+    refreshEventAttendanceRow(childId);
 }
 
 function setAllEventStatus(status) {
