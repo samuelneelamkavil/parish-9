@@ -191,17 +191,25 @@ async function openProfile(id) {
     }).join('');
     const size = sizeFromHeight(c.heightCm), birthday = nextBirthday(c.dob, new Date());
     const phone = esc(c.phone1);
+    const phoneRowHtml = (lbl, num) => {
+        if (!num) return '';
+        const d = String(num).replace(/\D/g, '').slice(-10);
+        const actions = d.length >= 10
+            ? '<span class="phone-quick-links"><a href="tel:+91' + d + '" title="Call">📞</a><a href="https://wa.me/91' + d + '" target="_blank" rel="noopener" title="WhatsApp">💬</a></span>'
+            : '';
+        return '<div class="profile-row"><span class="pr-l">' + esc(lbl) + '</span><span class="pr-v">' + esc(num) + actions + '</span></div>';
+    };
     const body =
-        '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-name">' + esc(c.name) + '</div>' +
-        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + ' years</span>' : '') +
-        (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div>' +
-        '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass attendance</div></div>' +
+        '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-info"><div class="profile-hero-name">' + esc(c.name) + '</div>' +
+        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') +
+        (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div></div>' +
+        '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass att.</div></div>' +
         '<div class="psb"><div class="psb-val">' + presentStreak(attendance, id) + '</div><div class="psb-label">In a row</div></div>' +
         '<div class="psb"><div class="psb-val">' + (meet.length ? Math.round(meetPresent / meet.length * 100) + '%' : '—') + '</div><div class="psb-label">Meetings</div></div></div>' +
         '<div class="sparkline">' + bars + '</div>' +
         '<div class="profile-actions">' + (phone ? '<a class="btn btn-sm btn-secondary" href="tel:' + phone + '">Call</a><button class="btn btn-sm btn-secondary" onclick="openMessagePicker(\'' + id + '\')">WhatsApp</button>' : '') +
         '<button class="btn btn-sm btn-secondary" onclick="openLeaveFor(\'' + id + '\')">Leave</button><button class="btn btn-sm btn-primary" onclick="closeModal();openChildModal(\'' + id + '\')">Edit</button></div>' +
-        profileSection('Contact', [profileRow('Parent phone', c.phone1), profileRow('Second phone', c.phone2), profileRow('Father', c.fatherName), profileRow('Mother', c.motherName)]) +
+        profileSection('Contact', [phoneRowHtml('Parent phone', c.phone1), phoneRowHtml('Second phone', c.phone2), profileRow('Father', c.fatherName), profileRow('Mother', c.motherName)]) +
         profileSection('Personal', [profileRow('Date of birth', formatDate(c.dob)), birthday ? profileRow('Next birthday', daysLabel(birthday.days) + ' (turns ' + birthday.turning + ')') : '', profileRow('School', c.school)]) +
         profileSection('Parish', [profileRow('Unit', c.unit), profileRow('Nearby units', c.nearUnits.join(', ')), profileRow('Joined during', c.joinedUnder), profileRow('Joined on', formatDate(c.joinedOn)), profileRow('Level', (LEVELS.find(l => l[0] === c.level) || [])[1])]) +
         profileSection('Uniform', [profileRow('Height', c.heightCm ? c.heightCm + ' cm' : ''), profileRow('Size', size)]) +

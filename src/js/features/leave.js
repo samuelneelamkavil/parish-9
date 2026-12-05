@@ -282,6 +282,7 @@ async function lvInit() {
         document.getElementById('lvCardSlots').style.display = 'none';
     }
     lvFilterChildren();
+    lvSyncChildPickerUI();
     lrRenderList();
     /* Only pre-fill month/year on first open — preserve selection on return */
     if (!document.getElementById('lvMonth').value) {
@@ -356,11 +357,36 @@ function lvRenderChildList(q) {
     }).join('');
 }
 
+function lvSyncChildPickerUI() {
+    const picker = document.getElementById('lvChildPickerWrap');
+    const bar = document.getElementById('lvPickedBar');
+    if (!picker || !bar) return;
+    if (lvSelectedChild) {
+        picker.style.display = 'none';
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span>✓ ' + esc(lvSelectedChild.name) + (lvSelectedChild.serverId ? ' (' + esc(lvSelectedChild.serverId) + ')' : '') + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="lvExpandChildPicker()" style="min-height:30px;padding:3px 10px">Change</button>';
+    } else {
+        picker.style.display = '';
+        bar.style.display = 'none';
+    }
+}
+
+function lvExpandChildPicker() {
+    const picker = document.getElementById('lvChildPickerWrap');
+    const bar = document.getElementById('lvPickedBar');
+    if (picker) picker.style.display = '';
+    if (bar) bar.style.display = 'none';
+    const inp = document.getElementById('lvChildSearch');
+    if (inp) inp.focus();
+}
+
 function lvSelectChild(id) {
     lvSelectedChild = lvChildren.find(c => c.id === id) || null;
     if (!lvSelectedChild)
         return;
     lvRenderChildList(document.getElementById('lvChildSearch').value || '');
+    lvSyncChildPickerUI();
     // unlock month card
     const mc = document.getElementById('lvCardMonth');
     mc.style.opacity = '1';

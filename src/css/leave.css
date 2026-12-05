@@ -36,13 +36,26 @@
 
 .leave-hero {
   background: linear-gradient(135deg,var(--gold-deep),var(--leave-fg));
-  border-radius: var(--r-lg);
-  padding: 22px 20px 18px;
-  margin-bottom: 16px;
+  border-radius: var(--r-md);
+  padding: 15px 16px;
+  margin-bottom: 12px;
   color: var(--on-accent);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 28px rgba(30,64,175,.3);
+  box-shadow: 0 4px 16px rgba(var(--p-rgb),.22);
+}
+
+.lv-picked-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  font-size: var(--fs-2);
+  font-weight: 700;
 }
 
 .leave-hero::before {
@@ -114,7 +127,7 @@
   background: linear-gradient(135deg,var(--gold-deep),var(--leave-fg));
   color: var(--on-accent);
   border-color: transparent;
-  box-shadow: 0 0 12px rgba(30,64,175,.35);
+  box-shadow: 0 0 10px rgba(var(--p-rgb),.28);
 }
 
 .lv-step.done .lv-step-num {
@@ -164,13 +177,13 @@
 
 .lv-child-item:active,
 .lv-child-item.selected {
-  background: rgba(30,64,175,.07);
-  border-color: rgba(30,64,175,.3);
+  background: rgba(var(--p-rgb),.07);
+  border-color: rgba(var(--p-rgb),.3);
 }
 
 .lv-child-item.selected {
-  background: rgba(30,64,175,.1);
-  border-color: rgba(30,64,175,.45);
+  background: rgba(var(--p-rgb),.1);
+  border-color: rgba(var(--p-rgb),.45);
 }
 
 .lv-avatar {
@@ -203,7 +216,7 @@
 
 .lv-selected-tick {
   margin-left: auto;
-  background: rgba(30,64,175,.12);
+  background: rgba(var(--p-rgb),.12);
   color: var(--ink-t);
   font-size: var(--fs-1);
   font-weight: 700;
@@ -247,8 +260,8 @@
 }
 
 .lv-slot.lv-is-leave {
-  background: rgba(30,64,175,.08);
-  border-color: rgba(30,64,175,.3);
+  background: rgba(var(--p-rgb),.08);
+  border-color: rgba(var(--p-rgb),.3);
 }
 
 .lv-slot.lv-is-present {
@@ -276,7 +289,7 @@
 }
 
 .lv-slot.lv-is-leave .lv-check {
-  background: rgba(30,64,175,.2);
+  background: rgba(var(--p-rgb),.2);
   border-color: var(--indigo);
   color: var(--ink-t);
   font-weight: 700;
@@ -407,8 +420,8 @@
 }
 
 .lv-bulk-all {
-  background: rgba(30,64,175,.09);
-  border-color: rgba(30,64,175,.25);
+  background: rgba(var(--p-rgb),.09);
+  border-color: rgba(var(--p-rgb),.25);
   color: var(--ink-t);
 }
 

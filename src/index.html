@@ -452,8 +452,11 @@ try {
     </div>
     <div class="card" id="lvCardChild">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Step 1 — Select Child</div>
-      <input class="form-input mb-8" id="lvChildSearch" placeholder="Search by name…" oninput="lvFilterChildren()" autocomplete="off">
-      <div id="lvChildList" style="max-height:240px;overflow-y:auto"></div>
+      <div id="lvPickedBar" class="lv-picked-bar" style="display:none"></div>
+      <div id="lvChildPickerWrap">
+        <input class="form-input mb-8" id="lvChildSearch" placeholder="Search by name…" oninput="lvFilterChildren()" autocomplete="off">
+        <div id="lvChildList" style="max-height:220px;overflow-y:auto"></div>
+      </div>
     </div>
     <div class="card" id="lvCardMonth" style="opacity:.5;pointer-events:none">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Step 2 — Month &amp; Year</div>
@@ -484,10 +487,12 @@ try {
 
     <section class="view" id="view-settings">
     <div class="section-title"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg></span> Settings</div>
+    <div class="settings-group-lbl">Display</div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg></span> Appearance</div>
       <div id="appearanceControls"></div>
     </div>
+    <div class="settings-group-lbl">Parish &amp; Online Leave</div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg></span> Parish, Masses &amp; Colours</div>
       <div id="parishSummary" class="text-sm text-muted mb-8"></div>
@@ -511,6 +516,7 @@ try {
       <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
       <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
     </div>
+    <div class="settings-group-lbl">Security &amp; About</div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span> App Lock (PIN)</div>
       <div id="lockStatus" class="text-sm text-muted mb-8">Checking…</div>

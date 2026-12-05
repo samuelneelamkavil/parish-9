@@ -16,16 +16,21 @@
 
 .ev-card {
   display: flex;
-  gap: var(--sp-3);
+  gap: 11px;
   align-items: flex-start;
-  padding: var(--sp-3);
-  margin-bottom: var(--sp-2);
+  padding: 11px 12px;
+  margin-bottom: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 3.5px solid var(--gold-mid);
   border-radius: var(--r-md);
   box-shadow: var(--sh-xs);
   cursor: pointer;
 }
+.ev-card.ev-feast { border-left-color: #d97706; }
+.ev-card.ev-meeting { border-left-color: var(--gold-mid); }
+.ev-card.ev-retreat, .ev-card.ev-camp { border-left-color: var(--present); }
+.ev-card.ev-exam, .ev-card.ev-practice { border-left-color: var(--leave-fg); }
 
 .ev-main { flex: 1; min-width: 0; }
 .ev-title { font-weight: 700; color: var(--t1); font-size: var(--fs-4); }

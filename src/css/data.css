@@ -6,7 +6,7 @@
   background: linear-gradient(135deg,var(--present-bg),var(--present-wash));
   border: 1px solid var(--present-line);
   border-radius: var(--r-md);
-  padding: 18px;
+  padding: 13px 14px;
   font-size: var(--fs-1);
   line-height: 1.7;
   white-space: pre-wrap;

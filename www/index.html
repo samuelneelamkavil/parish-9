@@ -470,7 +470,19 @@ html[data-text="xlarge"] { font-size: 19px; }
 .nav-item.active .nav-icon {
   transform: none;
   background: var(--gold-pale);
+  border-radius: 999px;
+  padding: 2px 14px;
 }
+
+.settings-group-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin: 14px 2px 6px;
+}
+.settings-group-lbl:first-of-type { margin-top: 2px; }
 
 .nav-item.active::before {
   content: '';
@@ -1925,9 +1937,9 @@ tr {
 }
 
 .qa-icon.qa-leave {
-  background: linear-gradient(135deg,rgba(30,64,175,.15),rgba(99,102,241,.12));
+  background: linear-gradient(135deg,rgba(var(--p-rgb),.15),rgba(99,102,241,.12));
   color: var(--ink-t);
-  border: 1.5px solid rgba(30,64,175,.2);
+  border: 1.5px solid rgba(var(--p-rgb),.2);
 }
 
 .stat-card::before,
@@ -2264,26 +2276,42 @@ tr {
 .profile-hero {
   background: linear-gradient(145deg,var(--gold-night) 0%,var(--gold-deep) 55%,var(--gold) 100%);
   border-radius: var(--r-md);
-  padding: 28px 20px 22px;
-  margin-bottom: 20px;
-  text-align: center;
+  padding: 14px 14px;
+  margin-bottom: 12px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--sh-md);
+  box-shadow: var(--sh-sm);
 }
 
 .profile-hero::after {
   content: '✝';
   position: absolute;
-  right: -6px;
-  top: -6px;
-  font-size: var(--fs-8);
+  right: 8px;
+  top: 4px;
+  font-size: 2.2rem;
   color: rgba(255,255,255,.08);
   font-family: serif;
-  transform: rotate(12deg);
+  transform: rotate(10deg);
   pointer-events: none;
   line-height: 1;
 }
+
+.profile-hero .avatar-lg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.profile-hero-info { flex: 1; min-width: 0; }
+.profile-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.phone-quick-links { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: middle; }
+.phone-quick-links a { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: var(--gold-pale); color: var(--ink-p); text-decoration: none; font-size: 13px; }
 
 .profile-avatar {
   width: 72px;
@@ -2777,7 +2805,8 @@ tr {
 }
 
 .bulk-present:hover {
-  box-shadow: 0 5px 18px rgba(6,95,70,.38);
+  box-shadow: none;
+  filter: brightness(.97);
 }
 
 .bulk-absent {
@@ -2787,7 +2816,8 @@ tr {
 }
 
 .bulk-absent:hover {
-  box-shadow: 0 5px 18px rgba(153,27,27,.38);
+  box-shadow: none;
+  filter: brightness(.97);
 }
 
 .bulk-clear {
@@ -3119,16 +3149,21 @@ tr {
 
 .ev-card {
   display: flex;
-  gap: var(--sp-3);
+  gap: 11px;
   align-items: flex-start;
-  padding: var(--sp-3);
-  margin-bottom: var(--sp-2);
+  padding: 11px 12px;
+  margin-bottom: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 3.5px solid var(--gold-mid);
   border-radius: var(--r-md);
   box-shadow: var(--sh-xs);
   cursor: pointer;
 }
+.ev-card.ev-feast { border-left-color: #d97706; }
+.ev-card.ev-meeting { border-left-color: var(--gold-mid); }
+.ev-card.ev-retreat, .ev-card.ev-camp { border-left-color: var(--present); }
+.ev-card.ev-exam, .ev-card.ev-practice { border-left-color: var(--leave-fg); }
 
 .ev-main { flex: 1; min-width: 0; }
 .ev-title { font-weight: 700; color: var(--t1); font-size: var(--fs-4); }
@@ -3206,13 +3241,26 @@ tr {
 
 .leave-hero {
   background: linear-gradient(135deg,var(--gold-deep),var(--leave-fg));
-  border-radius: var(--r-lg);
-  padding: 22px 20px 18px;
-  margin-bottom: 16px;
+  border-radius: var(--r-md);
+  padding: 15px 16px;
+  margin-bottom: 12px;
   color: var(--on-accent);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 6px 28px rgba(30,64,175,.3);
+  box-shadow: 0 4px 16px rgba(var(--p-rgb),.22);
+}
+
+.lv-picked-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--r-sm);
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  font-size: var(--fs-2);
+  font-weight: 700;
 }
 
 .leave-hero::before {
@@ -3284,7 +3332,7 @@ tr {
   background: linear-gradient(135deg,var(--gold-deep),var(--leave-fg));
   color: var(--on-accent);
   border-color: transparent;
-  box-shadow: 0 0 12px rgba(30,64,175,.35);
+  box-shadow: 0 0 10px rgba(var(--p-rgb),.28);
 }
 
 .lv-step.done .lv-step-num {
@@ -3334,13 +3382,13 @@ tr {
 
 .lv-child-item:active,
 .lv-child-item.selected {
-  background: rgba(30,64,175,.07);
-  border-color: rgba(30,64,175,.3);
+  background: rgba(var(--p-rgb),.07);
+  border-color: rgba(var(--p-rgb),.3);
 }
 
 .lv-child-item.selected {
-  background: rgba(30,64,175,.1);
-  border-color: rgba(30,64,175,.45);
+  background: rgba(var(--p-rgb),.1);
+  border-color: rgba(var(--p-rgb),.45);
 }
 
 .lv-avatar {
@@ -3373,7 +3421,7 @@ tr {
 
 .lv-selected-tick {
   margin-left: auto;
-  background: rgba(30,64,175,.12);
+  background: rgba(var(--p-rgb),.12);
   color: var(--ink-t);
   font-size: var(--fs-1);
   font-weight: 700;
@@ -3417,8 +3465,8 @@ tr {
 }
 
 .lv-slot.lv-is-leave {
-  background: rgba(30,64,175,.08);
-  border-color: rgba(30,64,175,.3);
+  background: rgba(var(--p-rgb),.08);
+  border-color: rgba(var(--p-rgb),.3);
 }
 
 .lv-slot.lv-is-present {
@@ -3446,7 +3494,7 @@ tr {
 }
 
 .lv-slot.lv-is-leave .lv-check {
-  background: rgba(30,64,175,.2);
+  background: rgba(var(--p-rgb),.2);
   border-color: var(--indigo);
   color: var(--ink-t);
   font-weight: 700;
@@ -3577,8 +3625,8 @@ tr {
 }
 
 .lv-bulk-all {
-  background: rgba(30,64,175,.09);
-  border-color: rgba(30,64,175,.25);
+  background: rgba(var(--p-rgb),.09);
+  border-color: rgba(var(--p-rgb),.25);
   color: var(--ink-t);
 }
 
@@ -3625,7 +3673,7 @@ tr {
   background: linear-gradient(135deg,var(--present-bg),var(--present-wash));
   border: 1px solid var(--present-line);
   border-radius: var(--r-md);
-  padding: 18px;
+  padding: 13px 14px;
   font-size: var(--fs-1);
   line-height: 1.7;
   white-space: pre-wrap;
@@ -4929,8 +4977,11 @@ try {
     </div>
     <div class="card" id="lvCardChild">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span> Step 1 — Select Child</div>
-      <input class="form-input mb-8" id="lvChildSearch" placeholder="Search by name…" oninput="lvFilterChildren()" autocomplete="off">
-      <div id="lvChildList" style="max-height:240px;overflow-y:auto"></div>
+      <div id="lvPickedBar" class="lv-picked-bar" style="display:none"></div>
+      <div id="lvChildPickerWrap">
+        <input class="form-input mb-8" id="lvChildSearch" placeholder="Search by name…" oninput="lvFilterChildren()" autocomplete="off">
+        <div id="lvChildList" style="max-height:220px;overflow-y:auto"></div>
+      </div>
     </div>
     <div class="card" id="lvCardMonth" style="opacity:.5;pointer-events:none">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg></span> Step 2 — Month &amp; Year</div>
@@ -4961,10 +5012,12 @@ try {
 
     <section class="view" id="view-settings">
     <div class="section-title"><span class="sec-icon sec-blue"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg></span> Settings</div>
+    <div class="settings-group-lbl">Display</div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-palette"/></svg></span> Appearance</div>
       <div id="appearanceControls"></div>
     </div>
+    <div class="settings-group-lbl">Parish &amp; Online Leave</div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-landmark"/></svg></span> Parish, Masses &amp; Colours</div>
       <div id="parishSummary" class="text-sm text-muted mb-8"></div>
@@ -4988,6 +5041,7 @@ try {
       <button type="button" class="btn btn-primary btn-block" onclick="lrSaveSettings()">Save</button>
       <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
     </div>
+    <div class="settings-group-lbl">Security &amp; About</div>
     <div class="card">
       <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></span> App Lock (PIN)</div>
       <div id="lockStatus" class="text-sm text-muted mb-8">Checking…</div>
@@ -7398,7 +7452,14 @@ async function renderDashboard() {
     renderHero(children, events, await getSetting('parishPhoto', ''));
     renderUpcomingReminders(active, events);
     setTimeout(function () { scheduleUpcomingNotifications(active, events, false); }, 1500);
-    document.getElementById('dashTodayMasses').innerHTML = todaysMassesHTML(masses, assignments, children, now);
+    document.getElementById('dashTodayMasses').innerHTML = active.length
+        ? todaysMassesHTML(masses, assignments, children, now)
+        : '<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0">' +
+          '<div class="text-sm text-muted">Welcome! Get started in 2 quick steps:</div>' +
+          '<div class="data-grid-2">' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="navTo(\'children\');openChildModal()">① Add Child</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" onclick="openDataTab(\'import\')">② Import CSV</button>' +
+          '</div></div>';
     document.getElementById('heroTiles').innerHTML =
         heroTile('green', 'users', active.length, 'Active servers', "navTo('children')") +
         heroTile('blue', 'church', massPct + '%', 'Mass attendance', "navTo('attendance')") +
@@ -7626,17 +7687,25 @@ async function openProfile(id) {
     }).join('');
     const size = sizeFromHeight(c.heightCm), birthday = nextBirthday(c.dob, new Date());
     const phone = esc(c.phone1);
+    const phoneRowHtml = (lbl, num) => {
+        if (!num) return '';
+        const d = String(num).replace(/\D/g, '').slice(-10);
+        const actions = d.length >= 10
+            ? '<span class="phone-quick-links"><a href="tel:+91' + d + '" title="Call">📞</a><a href="https://wa.me/91' + d + '" target="_blank" rel="noopener" title="WhatsApp">💬</a></span>'
+            : '';
+        return '<div class="profile-row"><span class="pr-l">' + esc(lbl) + '</span><span class="pr-v">' + esc(num) + actions + '</span></div>';
+    };
     const body =
-        '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-name">' + esc(c.name) + '</div>' +
-        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + ' years</span>' : '') +
-        (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div>' +
-        '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass attendance</div></div>' +
+        '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-info"><div class="profile-hero-name">' + esc(c.name) + '</div>' +
+        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') +
+        (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div></div>' +
+        '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass att.</div></div>' +
         '<div class="psb"><div class="psb-val">' + presentStreak(attendance, id) + '</div><div class="psb-label">In a row</div></div>' +
         '<div class="psb"><div class="psb-val">' + (meet.length ? Math.round(meetPresent / meet.length * 100) + '%' : '—') + '</div><div class="psb-label">Meetings</div></div></div>' +
         '<div class="sparkline">' + bars + '</div>' +
         '<div class="profile-actions">' + (phone ? '<a class="btn btn-sm btn-secondary" href="tel:' + phone + '">Call</a><button class="btn btn-sm btn-secondary" onclick="openMessagePicker(\'' + id + '\')">WhatsApp</button>' : '') +
         '<button class="btn btn-sm btn-secondary" onclick="openLeaveFor(\'' + id + '\')">Leave</button><button class="btn btn-sm btn-primary" onclick="closeModal();openChildModal(\'' + id + '\')">Edit</button></div>' +
-        profileSection('Contact', [profileRow('Parent phone', c.phone1), profileRow('Second phone', c.phone2), profileRow('Father', c.fatherName), profileRow('Mother', c.motherName)]) +
+        profileSection('Contact', [phoneRowHtml('Parent phone', c.phone1), phoneRowHtml('Second phone', c.phone2), profileRow('Father', c.fatherName), profileRow('Mother', c.motherName)]) +
         profileSection('Personal', [profileRow('Date of birth', formatDate(c.dob)), birthday ? profileRow('Next birthday', daysLabel(birthday.days) + ' (turns ' + birthday.turning + ')') : '', profileRow('School', c.school)]) +
         profileSection('Parish', [profileRow('Unit', c.unit), profileRow('Nearby units', c.nearUnits.join(', ')), profileRow('Joined during', c.joinedUnder), profileRow('Joined on', formatDate(c.joinedOn)), profileRow('Level', (LEVELS.find(l => l[0] === c.level) || [])[1])]) +
         profileSection('Uniform', [profileRow('Height', c.heightCm ? c.heightCm + ' cm' : ''), profileRow('Size', size)]) +
@@ -8650,7 +8719,7 @@ function eventCardHTML(g, today) {
     const when = days >= 0 ? '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + daysLabel(days) + '</span>' : '';
     const action = e.type === 'holiday' ? '' :
         '<button class="btn btn-sm ' + (g.stats.total ? 'btn-secondary' : 'btn-primary') + '" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">' + (g.stats.total ? 'Edit attendance' : 'Take attendance') + '</button>';
-    return '<div class="ev-card" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
+    return '<div class="ev-card ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
         '<div class="date-badge"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].substring(0, 3) + '</span></div>' +
         '<div class="ev-main"><div class="ev-title">' + esc(e.title) + '</div>' +
         '<div class="ev-sub"><span class="chip chip-gray">' + esc(eventTypeLabel(e.type)) + '</span> ' + esc(DAYS[d.getDay()].substring(0, 3)) + (e.time ? ' · ' + esc(e.time) : '') + '</div>' +
@@ -9152,8 +9221,10 @@ async function generateWeeklyReport() {
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass Week Report</button>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting Week Report</button>' +
+        '<div class="data-grid-2 mb-8">' +
+        '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass Week</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting Week</button>' +
+        '</div>' +
         '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Weekly Summary (PDF)</button>' +
         '</div>';
 
@@ -9175,8 +9246,10 @@ async function generateReport() {
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass Month Report</button>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting Month Report</button>' +
+        '<div class="data-grid-2 mb-8">' +
+        '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass Month</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting Month</button>' +
+        '</div>' +
         '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Monthly Summary (PDF)</button>' +
         '</div>';
 
@@ -10272,6 +10345,7 @@ async function lvInit() {
         document.getElementById('lvCardSlots').style.display = 'none';
     }
     lvFilterChildren();
+    lvSyncChildPickerUI();
     lrRenderList();
     /* Only pre-fill month/year on first open — preserve selection on return */
     if (!document.getElementById('lvMonth').value) {
@@ -10346,11 +10420,36 @@ function lvRenderChildList(q) {
     }).join('');
 }
 
+function lvSyncChildPickerUI() {
+    const picker = document.getElementById('lvChildPickerWrap');
+    const bar = document.getElementById('lvPickedBar');
+    if (!picker || !bar) return;
+    if (lvSelectedChild) {
+        picker.style.display = 'none';
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span>✓ ' + esc(lvSelectedChild.name) + (lvSelectedChild.serverId ? ' (' + esc(lvSelectedChild.serverId) + ')' : '') + '</span>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="lvExpandChildPicker()" style="min-height:30px;padding:3px 10px">Change</button>';
+    } else {
+        picker.style.display = '';
+        bar.style.display = 'none';
+    }
+}
+
+function lvExpandChildPicker() {
+    const picker = document.getElementById('lvChildPickerWrap');
+    const bar = document.getElementById('lvPickedBar');
+    if (picker) picker.style.display = '';
+    if (bar) bar.style.display = 'none';
+    const inp = document.getElementById('lvChildSearch');
+    if (inp) inp.focus();
+}
+
 function lvSelectChild(id) {
     lvSelectedChild = lvChildren.find(c => c.id === id) || null;
     if (!lvSelectedChild)
         return;
     lvRenderChildList(document.getElementById('lvChildSearch').value || '');
+    lvSyncChildPickerUI();
     // unlock month card
     const mc = document.getElementById('lvCardMonth');
     mc.style.opacity = '1';

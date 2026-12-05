@@ -5,26 +5,42 @@
 .profile-hero {
   background: linear-gradient(145deg,var(--gold-night) 0%,var(--gold-deep) 55%,var(--gold) 100%);
   border-radius: var(--r-md);
-  padding: 28px 20px 22px;
-  margin-bottom: 20px;
-  text-align: center;
+  padding: 14px 14px;
+  margin-bottom: 12px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--sh-md);
+  box-shadow: var(--sh-sm);
 }
 
 .profile-hero::after {
   content: '✝';
   position: absolute;
-  right: -6px;
-  top: -6px;
-  font-size: var(--fs-8);
+  right: 8px;
+  top: 4px;
+  font-size: 2.2rem;
   color: rgba(255,255,255,.08);
   font-family: serif;
-  transform: rotate(12deg);
+  transform: rotate(10deg);
   pointer-events: none;
   line-height: 1;
 }
+
+.profile-hero .avatar-lg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.profile-hero-info { flex: 1; min-width: 0; }
+.profile-hero-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.phone-quick-links { display: inline-flex; gap: 6px; margin-left: 8px; vertical-align: middle; }
+.phone-quick-links a { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: var(--gold-pale); color: var(--ink-p); text-decoration: none; font-size: 13px; }
 
 .profile-avatar {
   width: 72px;

@@ -18,9 +18,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
 
@@ -57,7 +57,7 @@ jobs:
 
       - name: Upload Debug APK
         if: ${{ github.event_name == 'push' || inputs.build_type == 'debug-apk' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: AltarBoys-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
@@ -92,7 +92,7 @@ jobs:
 
       - name: Upload Release AAB
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_type == 'release-aab' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: AltarBoys-release-aab
           path: android/app/build/outputs/bundle/release/*.aab

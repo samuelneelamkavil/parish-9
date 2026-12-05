@@ -237,7 +237,8 @@
 }
 
 .bulk-present:hover {
-  box-shadow: 0 5px 18px rgba(6,95,70,.38);
+  box-shadow: none;
+  filter: brightness(.97);
 }
 
 .bulk-absent {
@@ -247,7 +248,8 @@
 }
 
 .bulk-absent:hover {
-  box-shadow: 0 5px 18px rgba(153,27,27,.38);
+  box-shadow: none;
+  filter: brightness(.97);
 }
 
 .bulk-clear {

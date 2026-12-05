@@ -87,7 +87,14 @@ async function renderDashboard() {
     renderHero(children, events, await getSetting('parishPhoto', ''));
     renderUpcomingReminders(active, events);
     setTimeout(function () { scheduleUpcomingNotifications(active, events, false); }, 1500);
-    document.getElementById('dashTodayMasses').innerHTML = todaysMassesHTML(masses, assignments, children, now);
+    document.getElementById('dashTodayMasses').innerHTML = active.length
+        ? todaysMassesHTML(masses, assignments, children, now)
+        : '<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0">' +
+          '<div class="text-sm text-muted">Welcome! Get started in 2 quick steps:</div>' +
+          '<div class="data-grid-2">' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="navTo(\'children\');openChildModal()">① Add Child</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" onclick="openDataTab(\'import\')">② Import CSV</button>' +
+          '</div></div>';
     document.getElementById('heroTiles').innerHTML =
         heroTile('green', 'users', active.length, 'Active servers', "navTo('children')") +
         heroTile('blue', 'church', massPct + '%', 'Mass attendance', "navTo('attendance')") +

@@ -40,7 +40,7 @@ function eventCardHTML(g, today) {
     const when = days >= 0 ? '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + daysLabel(days) + '</span>' : '';
     const action = e.type === 'holiday' ? '' :
         '<button class="btn btn-sm ' + (g.stats.total ? 'btn-secondary' : 'btn-primary') + '" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">' + (g.stats.total ? 'Edit attendance' : 'Take attendance') + '</button>';
-    return '<div class="ev-card" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
+    return '<div class="ev-card ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
         '<div class="date-badge"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].substring(0, 3) + '</span></div>' +
         '<div class="ev-main"><div class="ev-title">' + esc(e.title) + '</div>' +
         '<div class="ev-sub"><span class="chip chip-gray">' + esc(eventTypeLabel(e.type)) + '</span> ' + esc(DAYS[d.getDay()].substring(0, 3)) + (e.time ? ' · ' + esc(e.time) : '') + '</div>' +

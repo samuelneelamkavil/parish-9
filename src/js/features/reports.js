@@ -255,8 +255,10 @@ async function generateWeeklyReport() {
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass Week Report</button>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting Week Report</button>' +
+        '<div class="data-grid-2 mb-8">' +
+        '<button type="button" class="btn btn-secondary" onclick="genWeeklyAbsenceWA(\'' + d.startISO + '\')">💬 Mass Week</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="genWeeklyMeetWA(\'' + d.startISO + '\')">💬 Meeting Week</button>' +
+        '</div>' +
         '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')">📄 Priest Weekly Summary (PDF)</button>' +
         '</div>';
 
@@ -278,8 +280,10 @@ async function generateReport() {
         '</div>';
 
     h += '<div class="card mt-12"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></span> Priest &amp; Parish Reports</div>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass Month Report</button>' +
-        '<button type="button" class="btn btn-secondary btn-block mb-8" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting Month Report</button>' +
+        '<div class="data-grid-2 mb-8">' +
+        '<button type="button" class="btn btn-secondary" onclick="genWAReport(' + month + ',' + year + ')">💬 Mass Month</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="genMeetMonthWA(' + month + ',' + year + ')">💬 Meeting Month</button>' +
+        '</div>' +
         '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')">📄 Priest Monthly Summary (PDF)</button>' +
         '</div>';
 
