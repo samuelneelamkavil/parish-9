@@ -442,8 +442,10 @@ function massesTextFor(childId, assignments) {
 
 async function exportChildrenCSV() {
     const children = (await dbGetAll('children')).map(normalizeChild), assignments = await dbGetAll('assignments');
-    const header = CHILDREN_IMPORT.fields.map(f => f.label);
-    const rows = children.map(c => CHILDREN_IMPORT.fields.map(f => {
+    const fields = (typeof getChildrenImportSchema === 'function' ? getChildrenImportSchema() : CHILDREN_IMPORT).fields;
+    const header = fields.map(f => f.label);
+    const rows = children.map(c => fields.map(f => {
+        if (f.custom) return (c.custom && c.custom[f.customKey] !== undefined) ? c.custom[f.customKey] : '';
         if (f.key === 'masses') return massesTextFor(c.id, assignments);
         if (f.key === 'nearUnits') return c.nearUnits.join('; ');
         if (f.key === 'consent') return c.consent.given ? 'yes' : 'no';

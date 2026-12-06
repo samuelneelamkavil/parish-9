@@ -3,9 +3,10 @@
  */
 
 .profile-hero {
-  background: linear-gradient(145deg,var(--gold-night) 0%,var(--gold-deep) 55%,var(--gold) 100%);
-  border-radius: var(--r-md);
-  padding: 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 12px 14px;
   margin-bottom: 12px;
   text-align: left;
   display: flex;
@@ -13,8 +14,279 @@
   gap: 12px;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--sh-sm);
+  box-shadow: var(--sh-xs);
 }
+
+/* Profile Option 2 — Tabbed Minimal Drawer */
+.pf2-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+}
+.pf2-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pf2-head-info { flex: 1; min-width: 0; }
+.pf2-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--t3);
+}
+.pf2-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.pf2-badge.is-sr { background: var(--gold-pale); color: var(--ink-p); }
+.pf2-badge.is-jr { background: var(--crimson-pale); color: var(--ink-s); }
+
+.pf2-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.pf2-tabs button {
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  background: transparent;
+  color: var(--t3);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+  transition: var(--tf);
+}
+.pf2-tabs button.on {
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
+}
+.pf2-pane {
+  height: 340px;
+  min-height: 340px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.pf2-tabs.is-scroll {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pf2-tabs.is-scroll button { flex: 1 0 auto; padding: 0 12px; white-space: nowrap; }
+
+/* Section-wise tabs inside Add/Edit Child modal (scrollable + '+' button in Template Mode) */
+.cf-sec-tabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cf-sec-tabs::-webkit-scrollbar, .pf2-tabs.is-scroll::-webkit-scrollbar { display: none; }
+.cf-sec-tabs button {
+  flex: 1 0 auto;
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 0 11px;
+  background: transparent;
+  color: var(--t3);
+  font: 600 11.5px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--tf);
+}
+.cf-sec-tabs button.on {
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
+}
+.cf-sec-tabs .cf-add-sec-btn {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: var(--gold-deep);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-sec-pane { min-height: 320px; }
+.cf-tpl-banner {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-p);
+  background: var(--gold-pale);
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  margin-bottom: 10px;
+}
+.cf-tpl-acts { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.cf-drag-handle {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--t3);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 7px;
+}
+.cf-drag-handle:active { cursor: grabbing; color: var(--ink-p); background: var(--gold-pale); }
+.cf-drag-handle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cf-dragging-body, .cf-dragging-body * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.cf-drag-row {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cf-drag-row.is-placeholder {
+  opacity: .25;
+  background: var(--gold-pale) !important;
+  border: 1.5px dashed var(--gold-mid) !important;
+}
+.cf-drag-ghost {
+  position: fixed !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  background: var(--surface) !important;
+  border: 1.5px solid var(--gold-mid) !important;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, .28) !important;
+  will-change: transform;
+}
+.cf-lock-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--t3);
+  border: 1px solid var(--border);
+}
+.cf-hide-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: var(--absent-bg);
+  color: var(--absent);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pf2-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.pf2-card.pf2-list { padding: 2px 12px; }
+.pf2-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+.pf2-st { border-right: 1px solid var(--divider); padding: 2px 4px; }
+.pf2-st:last-child { border-right: none; }
+.pf2-st-v { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink-p); font-variant-numeric: tabular-nums; }
+.pf2-st-v.is-green { color: var(--present); }
+.pf2-st-l { font-size: 10.5px; font-weight: 600; color: var(--t3); margin-top: 1px; }
+.pf2-spark {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px 2px;
+  margin-top: 8px;
+  border-top: 1px solid var(--divider);
+}
+.pf2-spark-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.pf2-spark-bar { width: 100%; max-width: 24px; border-radius: 4px 4px 2px 2px; opacity: .88; }
+.pf2-spark-col span { font-size: 9.5px; font-weight: 600; color: var(--t3); }
+.pf2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 12.5px;
+}
+.pf2-row:last-child { border-bottom: none; }
+.pf2-lbl { color: var(--t3); font-weight: 500; flex-shrink: 0; }
+.pf2-val { color: var(--t1); font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.pf2-phone-v { display: inline-flex; align-items: center; gap: 8px; }
+.pf2-qacts { display: inline-flex; align-items: center; gap: 5px; }
+.pf2-qbtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.pf2-qbtn.is-wa { background: var(--present-bg); color: var(--present); }
+.pf2-qbtn .ic { width: 14px; height: 14px; }
 
 .profile-hero::after {
   content: '✝';

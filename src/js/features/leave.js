@@ -177,6 +177,8 @@ function lrResolveRequest(item, masses) {
     return { ds, dObj, validDate, day, mt, knownMass };
 }
 
+let lrLastChecked = null;
+
 async function lrCheckNow() {
     if (lrChecking) return;
     if (!navigator.onLine) {
@@ -187,7 +189,7 @@ async function lrCheckNow() {
     const card = document.getElementById('lrCard'), listEl = document.getElementById('lrList'), btn = document.getElementById('lrCheckBtn');
     if (!card) return;
     if (!url) {
-        if (listEl) listEl.innerHTML = '<div class="text-sm text-muted">Not set up. Go to ⚙ Settings → Online Leave Requests.</div>';
+        if (listEl) listEl.innerHTML = '<div class="text-sm text-muted">Not set up. Go to Settings → Online Leave Requests.</div>';
         return;
     }
     lrChecking = true;
@@ -195,6 +197,7 @@ async function lrCheckNow() {
     try {
         const data = await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=pending&key=' + encodeURIComponent(key));
         lrItems = Array.isArray(data.items) ? data.items : [];
+        lrLastChecked = Date.now();
         await lrRenderList();
         if (!lrItems.length) toast('No new requests', 'info');
         else toast(lrItems.length + ' pending request' + (lrItems.length === 1 ? '' : 's') + ' loaded', 'success');
@@ -210,26 +213,61 @@ async function lrCheckNow() {
 async function lrRenderList() {
     const listEl = document.getElementById('lrList');
     if (!listEl) return;
-    if (!lrItems.length) { listEl.innerHTML = '<div class="text-sm text-muted">No pending requests. Tap "Check now" to fetch from Google Sheet.</div>'; return; }
+    const stamp = lrLastChecked
+        ? '<div class="text-sm text-muted mb-8" style="font-size:11px">Last checked: ' + new Date(lrLastChecked).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</div>'
+        : '';
+    if (!lrItems.length) { listEl.innerHTML = stamp + '<div class="text-sm text-muted">No pending requests. Tap "Check now" to fetch from Google Sheet.</div>'; return; }
     const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
     const masses = await getMasses();
     const allAtt = await dbGetAll('attendance');
-    let h = '';
-    lrItems.forEach((item, i) => {
+    let h = stamp, matchedCount = 0;
+    const rowsHtml = lrItems.map((item, i) => {
         const child = lrMatchChild(item, children);
         const phoneOk = lrPhoneMatches(child, item.phone);
         const r = lrResolveRequest(item, masses);
         const dateNice = r.validDate ? niceDate(r.ds) : '(invalid date)';
         const alreadyLeave = !!(child && r.validDate && r.mt && allAtt.some(a => a.cid === child.id && a.date === r.ds && a.mt === r.mt && a.type === 'mass' && a.status === 'leave'));
         const canAccept = !!(child && r.validDate && r.mt);
-        h += '<div class="lr-item"><div class="lr-head"><span>' + esc(item.serverId || item.child || '(no ID)') + '</span>' +
+        if (canAccept) matchedCount++;
+        return '<div class="lr-item"><div class="lr-head"><span>' + esc(item.serverId || item.child || '(no ID)') + '</span>' +
             (child ? (phoneOk ? '<span class="lr-badge ok">Phone matches</span>' : '<span class="lr-badge warn">Phone does not match</span>') : '<span class="lr-badge warn">ID / name not found</span>') +
             (alreadyLeave ? ' <span class="lr-badge ok">Already on leave</span>' : '') + '</div>' +
             '<div class="lr-sub">' + (child ? 'Matched: ' + esc(child.name) + ' (' + esc(child.serverId || '—') + ') · ' : '') + esc(dateNice) + ' · ' + esc(r.day || '—') + ' ' + esc(r.mt || '(no time)') + (r.knownMass ? '' : ' ⚠ not in Mass schedule') + (item.reason ? ' · ' + esc(item.reason) : '') + '</div>' +
             '<div class="lr-actions"><button type="button" class="btn btn-secondary" onclick="lrReject(' + i + ')">Reject</button>' +
             '<button type="button" class="btn btn-primary" onclick="lrAccept(' + i + ')"' + (canAccept ? '' : ' disabled') + '>Accept</button></div></div>';
+    }).join('');
+    if (matchedCount >= 2) {
+        h += '<button type="button" class="btn btn-primary btn-sm btn-block mb-8" onclick="lrApproveAllMatched()">Approve All Matched (' + matchedCount + ')</button>';
+    }
+    listEl.innerHTML = h + rowsHtml;
+}
+
+async function lrApproveAllMatched() {
+    if (!lrItems.length) return;
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const masses = await getMasses();
+    const ready = [];
+    lrItems.forEach((item, idx) => {
+        const child = lrMatchChild(item, children);
+        const r = lrResolveRequest(item, masses);
+        if (child && r.validDate && r.mt) ready.push({ idx, item, child, r });
     });
-    listEl.innerHTML = h;
+    if (!ready.length) { toast('No matched requests to approve', 'warning'); return; }
+    if (!(await askConfirm('Approve ' + ready.length + ' matched online leave request(s)?', { danger: false, okLabel: 'Approve All' })))
+        return;
+    const doneRows = new Set();
+    for (const entry of ready) {
+        const { item, child, r } = entry;
+        const auditText = 'Leave accepted online for ' + child.name + ' — ' + r.day + ' ' + r.mt + ' ' + r.ds + (item.reason ? ' (' + item.reason + ')' : '');
+        await lvApplyLeaveChanges(child, [{
+            ds: r.ds, mt: r.mt, day: r.day, month: r.dObj.getMonth() + 1, year: r.dObj.getFullYear(), checked: true
+        }], auditText);
+        await lrMarkOnServer(item.row, 'accepted');
+        doneRows.add(item.row);
+    }
+    lrItems = lrItems.filter(it => !doneRows.has(it.row));
+    await lrRenderList();
+    toast('Approved ' + ready.length + ' leave request(s)', 'success');
 }
 
 async function lrMarkOnServer(row, status) {

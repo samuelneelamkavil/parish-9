@@ -86,11 +86,12 @@ textarea:focus-visible,
 
 .att-date-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
 .att-date-chips .selector-pill { flex: 0 0 auto; }
-.att-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; font-size: 12px; font-weight: 700; }
-.att-sum span { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--t2); font-variant-numeric: tabular-nums; }
-.att-sum .s-present { background: var(--present-bg); color: var(--present); }
-.att-sum .s-absent { background: var(--absent-bg); color: var(--absent); }
-.att-sum .s-leave { background: var(--purple-pale); color: var(--leave-fg); }
+.att-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+.att-sum span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-align: center; padding: 6px 4px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--border); color: var(--t1); font-variant-numeric: tabular-nums; }
+.att-dot-i { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--t4); }
+.att-sum .s-present .att-dot-i { background: var(--present-mid); }
+.att-sum .s-absent .att-dot-i { background: var(--absent-mid); }
+.att-sum .s-leave .att-dot-i { background: var(--leave-fg); }
 .att-card { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--divider); }
 .att-card:last-of-type { border-bottom: none; }
 .att-card-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--t1); overflow-wrap: anywhere; }
@@ -1177,8 +1178,18 @@ tr {
   font-size: 13.5px;
   color: var(--t1);
 }
-.rep-date-selects #reportMonthWrap {
+.rep-month-wrap {
+  flex: 1.35;
+  min-width: 0;
+  display: flex;
   border-right: 1px solid var(--divider);
+}
+.rep-month-wrap.is-hidden {
+  display: none !important;
+}
+.rep-date-selects #reportYear {
+  flex: 0.95;
+  min-width: 0;
 }
 .rep-acc {
   padding: 0 !important;
@@ -1228,5 +1239,97 @@ tr {
 .rep-acc-body {
   padding: 2px 14px 14px;
   border-top: 1px solid var(--divider);
+}
+
+/* Assignment Rules Modal — clean structured mobile cards & aligned grids */
+.ar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.ar-card-hdr {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--t3);
+  margin-bottom: 10px;
+}
+.ar-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ar-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ar-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ar-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t2);
+}
+.ar-field .form-input {
+  text-align: center;
+  padding: 6px 8px;
+}
+.ar-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ar-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.ar-rule-txt {
+  font-size: 12.5px;
+  color: var(--t1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ar-rule-del {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--absent);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ar-rule-del:hover { background: var(--absent-bg); }
+.ar-rule-empty {
+  font-size: 12px;
+  color: var(--t3);
+  padding: 2px 2px 0;
 }
 

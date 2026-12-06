@@ -331,9 +331,12 @@ async function startApp() {
         await lockInit();
         await initData();
         await runMigrations();                      /* bring stored data to the current shape (safety copy first) */
+        if (typeof loadChildSchemaConfig === 'function') await loadChildSchemaConfig();
+        if (typeof checkAcademicYearPromotion === 'function') await checkAcademicYearPromotion();
         await loadAppearance();                     /* theme + text size (needs the settings store) */
         var setupDone = await loadSetup();          /* parish name, Mass schedules, palette */
         refreshAppearanceCard();
+        if (typeof refreshPromotionStatusUI === 'function') refreshPromotionStatusUI();
         if (!setupDone) openWizard('first');
         else setTimeout(function () { openTutorial(false); }, 400);
         renderDashboard();

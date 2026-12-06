@@ -10,15 +10,16 @@
  */
 
 const IMPORT_SCHEMAS = { children: CHILDREN_IMPORT, events: EVENTS_IMPORT };
+const getImportSchema = kind => (kind === 'children' && typeof getChildrenImportSchema === 'function') ? getChildrenImportSchema() : IMPORT_SCHEMAS[kind];
 const IMPORT_BLURB = {
     children: 'Names, parents\' phones, unit, level, height and the Masses each child serves (they are assigned automatically).',
     events: 'Feasts, meetings, trainings and retreats with their dates. They appear on Home and in Calendar.'
 };
 
-let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
+let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'merge', mapping: {}, dateOrder: 'auto' };
 
 async function openImportHub(kind) {
-    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
+    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'merge', mapping: {}, dateOrder: 'auto' };
     await renderImportHub();
 }
 
@@ -42,7 +43,7 @@ function importPickFile(kind) {
 }
 
 function downloadImportTemplate(kind) {
-    const blob = new Blob(['\uFEFF' + toCsv(templateRows(IMPORT_SCHEMAS[kind]))], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['\uFEFF' + toCsv(templateRows(getImportSchema(kind)))], { type: 'text/csv;charset=utf-8' });
     saveBlobFile(blob, kind === 'events' ? 'year_plan_template.csv' : 'children_template.csv').catch(e => toast('Could not save: ' + e.message, 'error'));
 }
 
@@ -54,7 +55,7 @@ async function importFileChosen(event) {
         importState.table = parseCsvText(text);
         importState.fileName = file.name;
         if (!importState.table.length) { toast('The file is empty', 'warning'); return; }
-        const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0];
+        const schema = getImportSchema(importState.kind), header = importState.table[0];
         const saved = await getSetting('importMap_' + importState.kind, null);       /* same layout as last time: reuse it */
         if (saved && saved.sig === importSignature(header)) { importState.mapping = saved.mapping; importState.dateOrder = saved.dateOrder || 'auto'; }
         else { importState.mapping = autoMapColumns(header, schema); importState.dateOrder = 'auto'; }
@@ -67,8 +68,8 @@ async function importFileChosen(event) {
 /* ── Match columns: the person decides which column of THEIR file feeds each field ───────── */
 
 const IMPORT_FIELD_TITLES = {
-    name: 'Name', dob: 'Date of birth', phone1: 'Phone (parent / WhatsApp)', phone2: 'Second phone', class: 'Class', school: 'School',
-    unit: 'Prayer unit', fatherName: 'Father\'s name', motherName: 'Mother\'s name', joinedUnder: 'Joined during (parish priest)',
+    name: 'Full Name', serverId: 'Server ID (e.g. AB01)', dob: 'Date of birth', phone1: 'Phone (parent / WhatsApp)', phone2: 'Second phone', class: 'Class', school: 'School',
+    unit: 'Prayer unit', fatherName: 'Father\'s name', fatherJob: 'Father\'s job / profession', motherName: 'Mother\'s name', motherJob: 'Mother\'s job / profession', joinedUnder: 'Joined during (parish priest)',
     joinedOn: 'Joined on (date)', nearUnits: 'Nearby units', heightCm: 'Height (cm)', level: 'Level (beginner / experienced / senior)',
     consent: 'Parent consent (yes / no)', masses: 'Masses served (e.g. Sunday 7:00 AM, Monday 6:30 AM)', status: 'Status', notes: 'Notes',
     date: 'Date', title: 'Title', type: 'Type', time: 'Time'
@@ -83,7 +84,7 @@ function importColumnValues(index) {
 
 function resolveImportDateOrder() {
     if (importState.dateOrder === 'dmy' || importState.dateOrder === 'mdy') return importState.dateOrder;
-    const schema = IMPORT_SCHEMAS[importState.kind];
+    const schema = getImportSchema(importState.kind);
     let values = [];
     importDateFields(schema).forEach(f => (importState.mapping[f.key] || []).forEach(i => { values = values.concat(importColumnValues(i)); }));
     return detectDateOrder(values);
@@ -96,7 +97,7 @@ function niceDate(iso) {
 function updateMapHint(key) {
     const el = document.getElementById('maphint_' + key);
     if (!el) return;
-    const schema = IMPORT_SCHEMAS[importState.kind], field = schema.fields.find(f => f.key === key);
+    const schema = getImportSchema(importState.kind), field = schema.fields.find(f => f.key === key);
     const cols = importState.mapping[key] || [];
     if (!cols.length) { el.className = 'map-hint'; el.textContent = field.required ? 'Needed — choose the column' : ''; return; }
     const vals = importColumnValues(cols[0]).slice(0, 3);
@@ -119,11 +120,11 @@ function setImportMap(key, value) {
 
 function setImportDateOrder(value) {
     importState.dateOrder = value;
-    importDateFields(IMPORT_SCHEMAS[importState.kind]).forEach(f => updateMapHint(f.key));
+    importDateFields(getImportSchema(importState.kind)).forEach(f => updateMapHint(f.key));
 }
 
 function renderImportMapping() {
-    const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0], rows = importState.table.slice(1);
+    const schema = getImportSchema(importState.kind), header = importState.table[0], rows = importState.table.slice(1);
     const sample = i => { const r = rows.find(row => String(row[i] === undefined ? '' : row[i]).trim()); return r ? String(r[i]).trim() : ''; };
     const rowsHtml = schema.fields.map(f => {
         const chosen = (importState.mapping[f.key] || [])[0];
@@ -147,7 +148,7 @@ function renderImportMapping() {
 }
 
 async function applyImportMapping() {
-    const schema = IMPORT_SCHEMAS[importState.kind];
+    const schema = getImportSchema(importState.kind);
     const missing = schema.fields.filter(f => f.required && !(importState.mapping[f.key] || []).length).map(importFieldTitle);
     if (missing.length) { toast('Choose the column for: ' + missing.join(', '), 'warning'); return; }
     await setSetting('importMap_' + importState.kind, { sig: importSignature(importState.table[0]), mapping: importState.mapping, dateOrder: importState.dateOrder });
@@ -155,7 +156,7 @@ async function applyImportMapping() {
 }
 
 async function replanImport() {
-    const schema = IMPORT_SCHEMAS[importState.kind];
+    const schema = getImportSchema(importState.kind);
     importDateOrder = resolveImportDateOrder();
     importState.plan = planImport(schema, importState.table, {
         masses: await getMasses(), children: (await dbGetAll('children')).map(normalizeChild),
@@ -183,8 +184,10 @@ function renderImportPlan() {
         (plan.errors.length > 12 ? '<li>… and ' + (plan.errors.length - 12) + ' more</li>' : '');
     const warnings = plan.items.filter(i => i.warnings.length).slice(0, 8).map(i => '<li>Row ' + i.rowNo + ': ' + esc(i.warnings.join('; ')) + '</li>').join('');
     const preview = plan.items.filter(i => i.action !== 'skip').slice(0, 5).map(i => '<li>' + esc(describeItem(i, kind)) + '</li>').join('');
-    const dup = kind === 'children' ? '<div class="form-group"><label class="form-label" for="dupMode">If a child is already in the app (same name and date of birth)</label><select class="form-select" id="dupMode" onchange="importState.onDuplicate=this.value;replanImport()">' +
-        '<option value="skip"' + (importState.onDuplicate === 'skip' ? ' selected' : '') + '>Skip that row</option><option value="update"' + (importState.onDuplicate === 'update' ? ' selected' : '') + '>Fill in missing details</option></select></div>' : '';
+    const dup = kind === 'children' ? '<div class="form-group"><label class="form-label" for="dupMode">When a child matches by Server ID or Full Name</label><select class="form-select" id="dupMode" onchange="importState.onDuplicate=this.value;replanImport()">' +
+        '<option value="merge"' + (importState.onDuplicate === 'merge' ? ' selected' : '') + '>Merge &amp; update existing (fill blanks + update changed)</option>' +
+        '<option value="update"' + (importState.onDuplicate === 'update' ? ' selected' : '') + '>Fill missing details only</option>' +
+        '<option value="skip"' + (importState.onDuplicate === 'skip' ? ' selected' : '') + '>Skip matching rows</option></select></div>' : '';
     const doable = sum.add + sum.update;
     const body = '<div class="text-sm text-muted mb-8">' + esc(importState.fileName) + ' · ' + plan.rowCount + ' rows</div>' +
         '<div class="plan-chips">' + chip(sum.add, 'to add', 'ok') + (kind === 'children' ? chip(sum.update, 'to update', 'ok') : '') + chip(sum.skip, 'already there', 'neutral') + chip(sum.errors, 'errors', sum.errors ? 'bad' : 'neutral') + '</div>' +
@@ -201,13 +204,16 @@ function renderImportPlan() {
 
 const clone = x => JSON.parse(JSON.stringify(x));
 
-/** Values from a CSV row -> child fields. Empty cells never overwrite what is already stored. */
+/** Values from a CSV row -> child fields (including dynamic custom:* fields). Empty cells never overwrite what is already stored. */
 function childFieldsFromImport(data) {
     const out = {};
     Object.keys(data).forEach(k => {
         const v = data[k];
         if (v === '' || (Array.isArray(v) && !v.length) || v === undefined) return;
-        if (k === 'consent') out.consent = { given: v === 'yes', date: v === 'yes' ? fmtDateISO(new Date()) : '' };
+        if (k.startsWith('custom:')) {
+            if (!out.custom) out.custom = {};
+            out.custom[k.slice(7)] = v;
+        } else if (k === 'consent') out.consent = { given: v === 'yes', date: v === 'yes' ? fmtDateISO(new Date()) : '' };
         else if (k === 'heightCm') out.heightCm = v;
         else out[k] = v;
     });
@@ -240,14 +246,29 @@ async function commitImport() {
                 addSlots(assignments, batch, rec.id, item.slots);
             } else {
                 const index = children.findIndex(c => c.id === item.existingId);
+                if (index < 0) return;
                 batch.updated.push({ id: item.existingId, before: clone(children[index]) });
                 const fields = childFieldsFromImport(item.data);
-                Object.keys(fields).forEach(k => { if (k === 'nearUnits' || !children[index][k] || children[index][k] === '') children[index][k] = fields[k]; });
+                Object.keys(fields).forEach(k => {
+                    if (k === 'custom') {
+                        children[index].custom = Object.assign({}, children[index].custom || {});
+                        Object.keys(fields.custom).forEach(ck => {
+                            if (item.action === 'merge' || !children[index].custom[ck]) children[index].custom[ck] = fields.custom[ck];
+                        });
+                    } else if (item.action === 'merge') {
+                        /* Dynamic merge: update non-empty fields; never blank out existing data */
+                        if (k === 'serverId' && children[index].serverId) return;
+                        children[index][k] = fields[k];
+                    } else if (k === 'nearUnits' || !children[index][k] || children[index][k] === '') {
+                        children[index][k] = fields[k];
+                    }
+                });
                 children[index] = normalizeChild(children[index]);
                 addSlots(assignments, batch, item.existingId, item.slots);
             }
         });
         await dbReplaceAll({ children: children, assignments: assignments, events: events, imports: [batch] });
+        if (kind === 'children' && typeof assignServerIds === 'function') await assignServerIds();
         await auditLog('IMPORT', describeBatch(batch));
         showImportResult(batch);
     } catch (e) {

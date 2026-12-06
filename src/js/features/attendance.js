@@ -376,20 +376,38 @@ function setAttStatus(key, status) {
     attAfterChange();
 }
 
-/** "All present" / "All absent" for the date on screen only. Leave records from Leave Management are never changed. */
+/** "All present" / "All absent" / "Clear" for the date on screen only. Leave records from Leave Management are never changed. */
 function attMarkAllOnDate(status) {
     if (navigator.vibrate)
         navigator.vibrate(20);
     const iso = attFocusDateISO();
-    pushAttUndo(status === 'present' ? 'All Present (this date)' : 'All Absent (this date)');
+    const labelMap = { present: 'All Present (this date)', absent: 'All Absent (this date)', clear: 'Cleared (this date)' };
+    pushAttUndo(labelMap[status] || 'Bulk mark');
     let skipped = 0;
     regState.children.forEach(c => {
         const key = c.id + '_' + iso;
         if (regState.attMap[key] === 'leave') { skipped++; return; }
-        regState.attMap[key] = status;
+        regState.attMap[key] = (status === 'clear') ? '' : status;
     });
     attAfterChange();
-    toast((status === 'present' ? 'All marked Present ✅' : 'All marked Absent ✗') + (skipped ? ' — ' + skipped + ' on leave skipped' : ''), status === 'present' ? 'success' : 'warning');
+    const msg = status === 'present' ? 'All marked Present' : status === 'absent' ? 'All marked Absent' : 'Cleared this date';
+    toast(msg + (skipped ? ' — ' + skipped + ' on leave kept' : ''), status === 'present' ? 'success' : status === 'absent' ? 'warning' : 'info');
+}
+
+function shareDateAbsenteesWA() {
+    if (!regState || !regState.children) return;
+    const iso = attFocusDateISO();
+    const rows = [];
+    regState.children.forEach(c => {
+        const st = regState.attMap[c.id + '_' + iso] || '';
+        if (st === 'absent' || st === 'leave') {
+            rows.push({ cid: c.id, date: iso, mt: regState.mt, status: st });
+        }
+    });
+    const lbl = (typeof niceDate === 'function' ? niceDate(iso) : iso) + ' · ' + regState.mt;
+    if (typeof showAbsenceModal === 'function') {
+        showAbsenceModal(regState.children, rows, lbl);
+    }
 }
 
 function renderDateView() {
@@ -405,20 +423,24 @@ function renderDateView() {
     let p = 0, a = 0, l = 0, n = 0;
     children.forEach(c => { const s = attMap[c.id + '_' + iso] || ''; if (s === 'present') p++; else if (s === 'absent') a++; else if (s === 'leave') l++; else n++; });
     h += '<div class="att-sum" aria-live="polite">' +
-        '<span class="s-present" title="Present">P ' + p + '</span>' +
-        '<span class="s-absent" title="Absent">A ' + a + '</span>' +
-        '<span class="s-leave" title="Leave">L ' + l + '</span>' +
-        '<span class="s-none" title="Unmarked">U ' + n + '</span></div>';
+        '<span class="s-present" title="Present"><i class="att-dot-i"></i>P ' + p + '</span>' +
+        '<span class="s-absent" title="Absent"><i class="att-dot-i"></i>A ' + a + '</span>' +
+        '<span class="s-leave" title="Leave"><i class="att-dot-i"></i>L ' + l + '</span>' +
+        '<span class="s-none" title="Unmarked"><i class="att-dot-i"></i>U ' + n + '</span></div>';
     h += '<div class="bulk-mark-bar">' +
         '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">All P</button>' +
-        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">All A</button></div>';
+        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">All A</button>' +
+        '<button type="button" class="bulk-mark-btn bulk-clear" onclick="attMarkAllOnDate(\'clear\')">Clear</button></div>';
     children.forEach((c, ci) => {
         const key = c.id + '_' + iso, st = attMap[key] || '', duty = getDutyForCell(ci, children.length, focus, day);
         const btn = (status, label, text) => '<button type="button" class="att-btn s-' + status + (st === status ? ' on' : '') + '" aria-pressed="' + (st === status) + '" aria-label="' + esc(c.name) + ': ' + label + '" onclick="setAttStatus(\'' + key + '\',\'' + status + '\')">' + text + '</button>';
         h += '<div class="att-card"><div class="att-card-name">' + esc(c.name) + (duty ? '<span class="duty-letter duty-' + duty + '" title="' + dutyName[duty] + '">' + duty + '</span>' : '') + '</div>' +
             '<div class="att-btns">' + btn('present', 'Present', 'P') + btn('absent', 'Absent', 'A') + btn('leave', 'Leave', 'L') + '</div></div>';
     });
-    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">Save Register</button></div>';
+    h += '<div class="data-grid-2 mt-12">' +
+        '<button type="button" class="btn btn-primary" onclick="saveMassAtt()">Save Register</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="shareDateAbsenteesWA()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg> Absentees</button>' +
+        '</div></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 
@@ -461,10 +483,10 @@ function renderRegister() {
         return { p, a, l };
     });
     h += '<div class="att-sum" aria-live="polite">' +
-        '<span class="s-present" title="Present">P ' + totP + '</span>' +
-        '<span class="s-absent" title="Absent">A ' + totA + '</span>' +
-        '<span class="s-leave" title="Leave">L ' + totL + '</span>' +
-        '<span class="s-none" title="Unmarked">U ' + totN + '</span></div>';
+        '<span class="s-present" title="Present"><i class="att-dot-i"></i>P ' + totP + '</span>' +
+        '<span class="s-absent" title="Absent"><i class="att-dot-i"></i>A ' + totA + '</span>' +
+        '<span class="s-leave" title="Leave"><i class="att-dot-i"></i>L ' + totL + '</span>' +
+        '<span class="s-none" title="Unmarked"><i class="att-dot-i"></i>U ' + totN + '</span></div>';
     // Clean borderless bulk action strip
     h += '<div class="bulk-mark-bar">';
     h += '<button type="button" class="bulk-mark-btn bulk-present" onclick="bulkMarkMass(\'present\')">All P</button>';

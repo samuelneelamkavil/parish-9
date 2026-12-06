@@ -201,17 +201,19 @@
 .bulk-mark-btn {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 34px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   padding: 0 10px;
-  border: none;
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--t2);
   font-family: var(--sans);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: var(--tf);
   letter-spacing: .1px;
@@ -222,41 +224,41 @@
 }
 
 .bulk-mark-btn:active {
-  transform: scale(.9);
+  transform: scale(.95);
 }
 
+/* Subtle neutral bulk actions so strong semantic colors stay exclusive to row status badges */
 .bulk-present {
-  background: var(--present-bg);
+  background: var(--surface);
   color: var(--present);
-  box-shadow: none;
+  border-color: var(--border-strong);
 }
 
 .bulk-present:hover {
-  box-shadow: none;
-  filter: brightness(.97);
+  background: var(--present-wash);
+  border-color: var(--present-line);
 }
 
 .bulk-absent {
-  background: var(--absent-bg);
+  background: var(--surface);
   color: var(--absent);
-  box-shadow: none;
+  border-color: var(--border-strong);
 }
 
 .bulk-absent:hover {
-  box-shadow: none;
-  filter: brightness(.97);
+  background: var(--absent-wash);
+  border-color: var(--absent-line);
 }
 
 .bulk-clear {
-  background: var(--parchment);
-  color: var(--t2);
-  border: none;
-  box-shadow: none;
+  background: var(--surface);
+  color: var(--t3);
+  border-color: var(--border-strong);
 }
 
 .bulk-clear:hover {
-  border-color: var(--gold-mid);
-  color: var(--ink-p);
+  background: var(--surface-2);
+  color: var(--t1);
 }
 
 .att-toggle,

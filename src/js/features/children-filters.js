@@ -95,11 +95,26 @@ function applyChildrenFilters(children, stats, st) {
     return list;
 }
 
-function syncChildrenFilterUI(allChildren, filteredCount, st) {
+function syncChildrenFilterUI(allChildren, filteredList, st) {
+    const listArr = Array.isArray(filteredList) ? filteredList : [];
+    const filteredCount = Array.isArray(filteredList) ? listArr.length : (filteredList || 0);
     const pill = document.getElementById('childActivePill');
     if (pill) {
         const lbl = st.status === 'active' ? 'Active' : (st.status === 'inactive' ? 'Inactive' : 'Total');
         pill.textContent = filteredCount + ' ' + lbl;
+    }
+
+    const szEl = document.getElementById('childSizeSummary');
+    if (szEl) {
+        const counts = { XS: 0, S: 0, M: 0, L: 0 };
+        listArr.forEach(c => {
+            const s = typeof sizeFromHeight === 'function' ? sizeFromHeight(c.heightCm) : '';
+            if (counts[s] !== undefined) counts[s]++;
+        });
+        const totalSized = counts.XS + counts.S + counts.M + counts.L;
+        szEl.textContent = totalSized
+            ? ('Uniforms · XS:' + counts.XS + ' · S:' + counts.S + ' · M:' + counts.M + ' · L:' + counts.L)
+            : 'No height data yet';
     }
 
     document.querySelectorAll('#childStatusChips button').forEach(b => {

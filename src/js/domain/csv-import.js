@@ -107,6 +107,7 @@ const CHILDREN_IMPORT = {
     title: 'Children',
     fields: [
         { key: 'name', label: 'name', aliases: ['name', 'childname', 'fullname', 'servername'], required: true, read: readText },
+        { key: 'serverId', label: 'server_id', aliases: ['serverid', 'abid', 'memberid', 'servercode', 'id'], read: raw => ({ value: String(raw || '').trim().toUpperCase() }) },
         { key: 'dob', label: 'dob', aliases: ['dob', 'dateofbirth', 'birthdate', 'birthday'], read: readDate },
         { key: 'phone1', label: 'phone1', aliases: ['phone1', 'phone', 'mobile', 'parentphone', 'whatsapp', 'contact', 'phoneno'], read: readPhone },
         { key: 'phone2', label: 'phone2', aliases: ['phone2', 'phone2emergency', 'secondphone', 'emergencyphone', 'alternatephone'], read: readPhone },
@@ -114,7 +115,9 @@ const CHILDREN_IMPORT = {
         { key: 'school', label: 'school', aliases: ['school'], read: readText },
         { key: 'unit', label: 'unit', aliases: ['unit', 'prayerunit', 'kudumbakoottayma'], read: readText },
         { key: 'fatherName', label: 'father_name', aliases: ['fathername', 'father'], read: readText },
+        { key: 'fatherJob', label: 'father_job', aliases: ['fatherjob', 'fathersjob', 'fatheroccupation', 'fathersoccupation', 'fatherprofession', 'fatherwork'], read: readText },
         { key: 'motherName', label: 'mother_name', aliases: ['mothername', 'mother'], read: readText },
+        { key: 'motherJob', label: 'mother_job', aliases: ['motherjob', 'mothersjob', 'motheroccupation', 'mothersoccupation', 'motherprofession', 'motherwork'], read: readText },
         { key: 'joinedUnder', label: 'joined_under', aliases: ['joinedunder', 'joinedfatherstime', 'joinedfathertime', 'joinedduring', 'joinedinthetimeof'], read: readText },
         { key: 'joinedOn', label: 'joined_on', aliases: ['joinedon', 'joineddate', 'dateofjoining'], read: readDate },
         { key: 'nearUnits', label: 'near_units', aliases: ['nearunits', 'nearunit', 'nearunit1', 'nearunit2', 'nearunit3', 'nearbyunits'], collect: true, read: readText },
@@ -138,6 +141,23 @@ const EVENTS_IMPORT = {
         { key: 'notes', label: 'notes', aliases: ['notes', 'remarks', 'details'], read: readText }
     ]
 };
+
+/** Returns CHILDREN_IMPORT dynamically extended with any active admin-added custom fields. */
+function getChildrenImportSchema() {
+    const customList = (typeof getActiveCustomFields === 'function' && typeof getChildSchemaSync === 'function')
+        ? getActiveCustomFields(getChildSchemaSync())
+        : [];
+    if (!customList.length) return CHILDREN_IMPORT;
+    const extra = customList.map(cf => ({
+        key: 'custom:' + cf.key,
+        customKey: cf.key,
+        custom: true,
+        label: cf.label,
+        aliases: [...new Set([headerKey(cf.label), headerKey(cf.key)])].filter(Boolean),
+        read: cf.type === 'date' ? readDate : readText
+    }));
+    return { id: CHILDREN_IMPORT.id, title: CHILDREN_IMPORT.title, fields: CHILDREN_IMPORT.fields.concat(extra) };
+}
 
 /* ── Planning ────────────────────────────────────────────────────────── */
 
@@ -202,13 +222,36 @@ function mapColumns(headerRow, schema, mapping) {
     return { pairs: pairs, unknown: unknown };
 }
 
+function normFullName(name) {
+    return String(name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 function childIdentity(child) {
-    return String(child.name || '').toLowerCase().replace(/\s+/g, ' ').trim() + '|' + (child.dob || '');
+    const sid = String(child.serverId || '').trim().toUpperCase();
+    return sid ? ('id:' + sid) : ('name:' + normFullName(child.name));
+}
+
+/**
+ * Priority 1: Match by Server ID (e.g. AB01).
+ * Priority 2: Match by normalized Full Name (disambiguated by DOB if multiple share the same name).
+ */
+function matchExistingChild(data, byServerId, byName) {
+    const sid = String(data.serverId || '').trim().toUpperCase();
+    if (sid && byServerId.has(sid)) return { match: byServerId.get(sid), via: 'Server ID' };
+    const nk = normFullName(data.name);
+    if (!nk || !byName.has(nk)) return { match: null };
+    const list = byName.get(nk);
+    if (list.length === 1) return { match: list[0], via: 'Full Name' };
+    if (data.dob) {
+        const exact = list.find(c => c.dob === data.dob);
+        if (exact) return { match: exact, via: 'Full Name + DOB' };
+    }
+    return { match: null, ambiguous: true };
 }
 
 /**
  * Turn a table (first row = headers) into a plan.
- * context: { masses, children (existing), events (existing), onDuplicate: 'skip' | 'update' }
+ * context: { masses, children (existing), events (existing), onDuplicate: 'merge' | 'update' | 'skip' }
  * plan: { ok, fatal, items: [{ rowNo, action, data, existingId, slots, warnings }], errors: [{ rowNo, column, message }], unknownColumns }
  */
 function planImport(schema, table, context) {
@@ -221,9 +264,22 @@ function planImport(schema, table, context) {
     if (missing.length) { plan.fatal = 'Required column' + (missing.length > 1 ? 's' : '') + ' not found: ' + missing.join(', ') + '. Match it to a column of your file.'; return plan; }
 
     const seen = new Set();
-    const existing = schema.id === 'children'
-        ? new Map(context.children.map(c => [childIdentity(c), c]))
-        : new Map(context.events.map(e => [e.date + '|' + e.title.toLowerCase(), e]));
+    const existingByServerId = new Map();
+    const existingByName = new Map();
+    if (schema.id === 'children') {
+        (context.children || []).forEach(c => {
+            const sid = String(c.serverId || '').trim().toUpperCase();
+            if (sid) existingByServerId.set(sid, c);
+            const nk = normFullName(c.name);
+            if (nk) {
+                if (!existingByName.has(nk)) existingByName.set(nk, []);
+                existingByName.get(nk).push(c);
+            }
+        });
+    }
+    const existingEvents = schema.id === 'events'
+        ? new Map((context.events || []).map(e => [e.date + '|' + e.title.toLowerCase(), e]))
+        : null;
 
     table.slice(1).forEach((cells, i) => {
         const rowNo = i + 2;                                         /* spreadsheet row number, header = 1 */
@@ -278,8 +334,22 @@ function planImport(schema, table, context) {
             warnings.push(...parsed.warnings);
         }
         delete data.massesRaw;
-        const found = existing.get(key);
-        const action = found ? (context.onDuplicate === 'update' && schema.id === 'children' ? 'update' : 'skip') : 'add';
+        let found = null;
+        if (schema.id === 'children') {
+            const m = matchExistingChild(data, existingByServerId, existingByName);
+            if (m.ambiguous) {
+                warnings.push('Multiple existing servers share this full name — add Server ID or DOB to merge safely (skipped)');
+                plan.items.push({ rowNo: rowNo, action: 'skip', data: data, existingId: null, slots: slots, warnings: warnings });
+                return;
+            }
+            found = m.match;
+        } else {
+            found = existingEvents.get(key) || null;
+        }
+        const dupMode = context.onDuplicate || 'merge';
+        const action = found
+            ? (schema.id === 'children' && (dupMode === 'merge' || dupMode === 'update') ? dupMode : 'skip')
+            : 'add';
         plan.items.push({ rowNo: rowNo, action: action, data: data, existingId: found ? found.id : null, slots: slots, warnings: warnings });
     });
     plan.ok = plan.items.length > 0 || plan.errors.length === 0;
@@ -288,7 +358,7 @@ function planImport(schema, table, context) {
 
 function summarisePlan(plan) {
     const count = a => plan.items.filter(i => i.action === a).length;
-    return { add: count('add'), update: count('update'), skip: count('skip'), errors: plan.errors.length, warnings: plan.items.reduce((n, i) => n + i.warnings.length, 0) };
+    return { add: count('add'), update: count('update') + count('merge'), skip: count('skip'), errors: plan.errors.length, warnings: plan.items.reduce((n, i) => n + i.warnings.length, 0) };
 }
 
 /** Example file for the template download. */
@@ -298,11 +368,11 @@ function templateRows(schema) {
         ['2027-01-02', 'Monthly meeting', 'meeting', '5:00 pm', ''],
         ['2027-03-19', 'Parish feast', 'feast', '', 'All servers to attend']
     ];
-    return [
-        schema.fields.map(f => f.label),
-        ['Alan Joseph', '2013-05-14', '9876543210', '', '7', 'St. Mary\'s School', 'Unit 3', 'Joseph K', 'Mary Joseph', 'Fr. Thomas', '2022-06-05', 'Unit 4; Unit 5', '142', 'experienced', 'yes', 'Sun 07:30 am; Wed 07:00 am', 'active', ''],
-        ['Binu Mathew', '15/08/2012', '9123456780', '', '8', '', 'Unit 1', '', 'Annie Mathew', '', '', '', '151', 'beginner', 'yes', 'Sun 05:30 am', 'active', '']
-    ];
+    const r1 = ['Alan Joseph', 'AB01', '2013-05-14', '9876543210', '', '7', 'St. Mary\'s School', 'Unit 3', 'Joseph K', 'Business', 'Mary Joseph', 'Teacher', 'Fr. Thomas', '2022-06-05', 'Unit 4; Unit 5', '142', 'experienced', 'yes', 'Sun 07:30 am; Wed 07:00 am', 'active', ''];
+    const r2 = ['Binu Mathew', 'AB02', '15/08/2012', '9123456780', '', '8', '', 'Unit 1', '', '', 'Annie Mathew', 'Nurse', '', '', '', '151', 'beginner', 'yes', 'Sun 05:30 am', 'active', ''];
+    while (r1.length < schema.fields.length) r1.push('');
+    while (r2.length < schema.fields.length) r2.push('');
+    return [schema.fields.map(f => f.label), r1, r2];
 }
 
 /* ── File reading ────────────────────────────────────────────────────── */

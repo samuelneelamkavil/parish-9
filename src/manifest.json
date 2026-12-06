@@ -30,6 +30,7 @@
     "domain/palettes",
     "domain/appearance",
     "domain/normalizers",
+    "domain/child-schema",
     "domain/children",
     "domain/calendar",
     "domain/auto-assign",

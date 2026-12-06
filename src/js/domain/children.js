@@ -44,6 +44,9 @@ function normalizeChild(c) {
     out.consent = out.consent && typeof out.consent === 'object' ? { given: !!out.consent.given, date: out.consent.date || '' } : { given: false, date: '' };
     out.joinedUnder = out.joinedUnder || '';
     out.joinedOn = out.joinedOn || '';
+    out.fatherJob = out.fatherJob || '';
+    out.motherJob = out.motherJob || '';
+    out.custom = (out.custom && typeof out.custom === 'object' && !Array.isArray(out.custom)) ? Object.assign({}, out.custom) : {};
     out.status = out.status || 'active';
     out.serverId = (out.serverId || '').toString().trim().toUpperCase();
     return out;
@@ -104,5 +107,114 @@ function birthdaysInRange(children, from, to) {
         }
     });
     return out.sort((a, b) => a.date - b.date || a.child.name.localeCompare(b.child.name));
+}
+
+/** Academic year identifier (rolls over on June 1 each year: Jun 2026–May 2027 => 2026). */
+function currentAcademicYear(date) {
+    const d = date || new Date();
+    return d.getMonth() >= 5 ? d.getFullYear() : (d.getFullYear() - 1);
+}
+
+/** Safely increments a numeric school class (1..11 -> +1, 12 -> 12+); preserves prefix/suffix like "Class 8" or "8th". */
+function promoteClassValue(klass) {
+    const raw = String(klass || '').trim();
+    if (!raw || /\+$/.test(raw)) return raw;
+    const m = raw.match(/^(.*?)(\d{1,2})(st|nd|rd|th)?$/i);
+    if (!m) return raw;
+    const prefix = m[1] || '', n = parseInt(m[2], 10), hadOrd = !!m[3];
+    if (n < 1 || n > 12) return raw;
+    if (n === 12) return prefix + '12+';
+    const next = n + 1;
+    const ord = hadOrd ? (next === 1 ? 'st' : next === 2 ? 'nd' : next === 3 ? 'rd' : 'th') : '';
+    return prefix + next + ord;
+}
+
+/**
+ * Automatic Academic Year Class Promotion (Option A — June 1st).
+ * - First run baselines the current academic year without altering existing classes.
+ * - On/after June 1 of each new academic year, creates a safety snapshot and promotes active servers once.
+ */
+async function checkAcademicYearPromotion(now) {
+    const acadYear = currentAcademicYear(now || new Date());
+    const lastYear = await getSetting('lastAcademicPromotionYear', null);
+    if (lastYear === null || lastYear === undefined) {
+        await setSetting('lastAcademicPromotionYear', acadYear);
+        return { promoted: 0, initialized: true, acadYear };
+    }
+    if (acadYear <= parseInt(lastYear, 10)) {
+        return { promoted: 0, initialized: false, acadYear };
+    }
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    let promoted = 0;
+    all.forEach(c => {
+        if ((c.status || 'active') !== 'active') return;
+        if (c.lastPromotedYear === acadYear) return;
+        const nextCls = promoteClassValue(c.class);
+        if (nextCls && nextCls !== c.class) {
+            c.class = nextCls;
+            c.lastPromotedYear = acadYear;
+            promoted++;
+        }
+    });
+    if (promoted > 0) {
+        if (typeof makeSnapshot === 'function') await makeSnapshot('before-class-promotion');
+        await dbReplaceAll({ children: all });
+        await auditLog('PROMOTION', 'Auto-promoted ' + promoted + ' active server(s) for academic year ' + acadYear + '–' + String(acadYear + 1).slice(-2));
+        toast('New academic year: promoted ' + promoted + ' server(s) (backup saved)', 'success');
+    }
+    await setSetting('lastAcademicPromotionYear', acadYear);
+    return { promoted, initialized: false, acadYear };
+}
+
+async function refreshPromotionStatusUI() {
+    const el = document.getElementById('promoStatus');
+    if (!el) return;
+    const ay = currentAcademicYear(new Date());
+    const last = await getSetting('lastAcademicPromotionYear', ay);
+    el.textContent = 'Auto-promotes active servers every June 1 (capped at 12+). Current cycle: ' + last + '–' + String(Number(last) + 1).slice(-2) + ' · Next auto-run: June ' + (Number(last) + 1) + '.';
+}
+
+async function openManualPromotePreview() {
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    const changes = all
+        .filter(c => (c.status || 'active') === 'active')
+        .map(c => ({ c, next: promoteClassValue(c.class) }))
+        .filter(x => x.next && x.next !== x.c.class);
+    if (!changes.length) {
+        toast('No active servers with numeric classes (1–12) to promote', 'info');
+        return;
+    }
+    const listHtml = changes.slice(0, 12).map(x =>
+        '<div class="ar-rule-row"><span class="ar-rule-txt"><b>' + esc(x.c.name) + '</b></span><span class="text-sm" style="color:var(--ink-p);font-weight:700">' + esc(x.c.class) + ' → ' + esc(x.next) + '</span></div>'
+    ).join('') + (changes.length > 12 ? '<div class="text-sm text-muted mt-8">… and ' + (changes.length - 12) + ' more server(s)</div>' : '');
+    openModal('Promote Classes (' + changes.length + ')',
+        '<div class="text-sm text-muted mb-10">A safety backup will be saved automatically before promoting these active servers:</div>' +
+        '<div class="ar-list" style="margin-top:0">' + listHtml + '</div>',
+        '<button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" onclick="confirmManualPromote()">Promote ' + changes.length + '</button>');
+}
+
+async function confirmManualPromote() {
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    const ay = currentAcademicYear(new Date());
+    let promoted = 0;
+    all.forEach(c => {
+        if ((c.status || 'active') !== 'active') return;
+        const nextCls = promoteClassValue(c.class);
+        if (nextCls && nextCls !== c.class) {
+            c.class = nextCls;
+            c.lastPromotedYear = ay;
+            promoted++;
+        }
+    });
+    if (!promoted) { closeModal(); return; }
+    if (typeof makeSnapshot === 'function') await makeSnapshot('before-class-promotion');
+    await dbReplaceAll({ children: all });
+    await setSetting('lastAcademicPromotionYear', ay);
+    await auditLog('PROMOTION', 'Manually promoted ' + promoted + ' active server(s)');
+    closeModal();
+    refreshPromotionStatusUI();
+    if (typeof renderChildrenTable === 'function') renderChildrenTable();
+    toast('Promoted ' + promoted + ' server(s) (backup saved)', 'success');
 }
 

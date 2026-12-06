@@ -108,7 +108,7 @@ function syncReportModeUI() {
         perRow.style.display = (reportMode === 'weekly') ? 'none' : '';
     const mWrap = document.getElementById('reportMonthWrap');
     if (mWrap)
-        mWrap.style.display = (reportMode === 'yearly') ? 'none' : '';
+        mWrap.classList.toggle('is-hidden', reportMode === 'yearly');
     const pBtn = document.getElementById('repPrevMonthBtn');
     const nBtn = document.getElementById('repNextMonthBtn');
     if (pBtn) pBtn.style.display = (reportMode === 'weekly') ? 'none' : '';

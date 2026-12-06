@@ -834,11 +834,12 @@ textarea:focus-visible,
 
 .att-date-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
 .att-date-chips .selector-pill { flex: 0 0 auto; }
-.att-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; font-size: 12px; font-weight: 700; }
-.att-sum span { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--t2); font-variant-numeric: tabular-nums; }
-.att-sum .s-present { background: var(--present-bg); color: var(--present); }
-.att-sum .s-absent { background: var(--absent-bg); color: var(--absent); }
-.att-sum .s-leave { background: var(--purple-pale); color: var(--leave-fg); }
+.att-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 700; }
+.att-sum span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-align: center; padding: 6px 4px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--border); color: var(--t1); font-variant-numeric: tabular-nums; }
+.att-dot-i { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--t4); }
+.att-sum .s-present .att-dot-i { background: var(--present-mid); }
+.att-sum .s-absent .att-dot-i { background: var(--absent-mid); }
+.att-sum .s-leave .att-dot-i { background: var(--leave-fg); }
 .att-card { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--divider); }
 .att-card:last-of-type { border-bottom: none; }
 .att-card-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--t1); overflow-wrap: anywhere; }
@@ -1925,8 +1926,18 @@ tr {
   font-size: 13.5px;
   color: var(--t1);
 }
-.rep-date-selects #reportMonthWrap {
+.rep-month-wrap {
+  flex: 1.35;
+  min-width: 0;
+  display: flex;
   border-right: 1px solid var(--divider);
+}
+.rep-month-wrap.is-hidden {
+  display: none !important;
+}
+.rep-date-selects #reportYear {
+  flex: 0.95;
+  min-width: 0;
 }
 .rep-acc {
   padding: 0 !important;
@@ -1976,6 +1987,98 @@ tr {
 .rep-acc-body {
   padding: 2px 14px 14px;
   border-top: 1px solid var(--divider);
+}
+
+/* Assignment Rules Modal — clean structured mobile cards & aligned grids */
+.ar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.ar-card-hdr {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--t3);
+  margin-bottom: 10px;
+}
+.ar-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ar-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.ar-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ar-field label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t2);
+}
+.ar-field .form-input {
+  text-align: center;
+  padding: 6px 8px;
+}
+.ar-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ar-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.ar-rule-txt {
+  font-size: 12.5px;
+  color: var(--t1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ar-rule-del {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--absent);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ar-rule-del:hover { background: var(--absent-bg); }
+.ar-rule-empty {
+  font-size: 12px;
+  color: var(--t3);
+  padding: 2px 2px 0;
 }
 
 /**
@@ -2565,9 +2668,10 @@ tr {
  */
 
 .profile-hero {
-  background: linear-gradient(145deg,var(--gold-night) 0%,var(--gold-deep) 55%,var(--gold) 100%);
-  border-radius: var(--r-md);
-  padding: 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 12px 14px;
   margin-bottom: 12px;
   text-align: left;
   display: flex;
@@ -2575,8 +2679,279 @@ tr {
   gap: 12px;
   position: relative;
   overflow: hidden;
-  box-shadow: var(--sh-sm);
+  box-shadow: var(--sh-xs);
 }
+
+/* Profile Option 2 — Tabbed Minimal Drawer */
+.pf2-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+}
+.pf2-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  font-size: 13.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pf2-head-info { flex: 1; min-width: 0; }
+.pf2-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf2-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--t3);
+}
+.pf2-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+.pf2-badge.is-sr { background: var(--gold-pale); color: var(--ink-p); }
+.pf2-badge.is-jr { background: var(--crimson-pale); color: var(--ink-s); }
+
+.pf2-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  padding: 3px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.pf2-tabs button {
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  background: transparent;
+  color: var(--t3);
+  font: 600 12px var(--sans);
+  cursor: pointer;
+  transition: var(--tf);
+}
+.pf2-tabs button.on {
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
+}
+.pf2-pane {
+  height: 340px;
+  min-height: 340px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.pf2-tabs.is-scroll {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pf2-tabs.is-scroll button { flex: 1 0 auto; padding: 0 12px; white-space: nowrap; }
+
+/* Section-wise tabs inside Add/Edit Child modal (scrollable + '+' button in Template Mode) */
+.cf-sec-tabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cf-sec-tabs::-webkit-scrollbar, .pf2-tabs.is-scroll::-webkit-scrollbar { display: none; }
+.cf-sec-tabs button {
+  flex: 1 0 auto;
+  border: none;
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 0 11px;
+  background: transparent;
+  color: var(--t3);
+  font: 600 11.5px var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--tf);
+}
+.cf-sec-tabs button.on {
+  background: var(--surface);
+  color: var(--ink-p);
+  font-weight: 700;
+  box-shadow: var(--sh-xs);
+}
+.cf-sec-tabs .cf-add-sec-btn {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: var(--gold-deep);
+  color: var(--on-accent);
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.cf-sec-pane { min-height: 320px; }
+.cf-tpl-banner {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-p);
+  background: var(--gold-pale);
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  margin-bottom: 10px;
+}
+.cf-tpl-acts { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.cf-drag-handle {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--t3);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 7px;
+}
+.cf-drag-handle:active { cursor: grabbing; color: var(--ink-p); background: var(--gold-pale); }
+.cf-drag-handle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cf-dragging-body, .cf-dragging-body * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.cf-drag-row {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cf-drag-row.is-placeholder {
+  opacity: .25;
+  background: var(--gold-pale) !important;
+  border: 1.5px dashed var(--gold-mid) !important;
+}
+.cf-drag-ghost {
+  position: fixed !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  background: var(--surface) !important;
+  border: 1.5px solid var(--gold-mid) !important;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, .28) !important;
+  will-change: transform;
+}
+.cf-lock-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--t3);
+  border: 1px solid var(--border);
+}
+.cf-hide-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: var(--absent-bg);
+  color: var(--absent);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pf2-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.pf2-card.pf2-list { padding: 2px 12px; }
+.pf2-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+.pf2-st { border-right: 1px solid var(--divider); padding: 2px 4px; }
+.pf2-st:last-child { border-right: none; }
+.pf2-st-v { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink-p); font-variant-numeric: tabular-nums; }
+.pf2-st-v.is-green { color: var(--present); }
+.pf2-st-l { font-size: 10.5px; font-weight: 600; color: var(--t3); margin-top: 1px; }
+.pf2-spark {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px 2px;
+  margin-top: 8px;
+  border-top: 1px solid var(--divider);
+}
+.pf2-spark-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.pf2-spark-bar { width: 100%; max-width: 24px; border-radius: 4px 4px 2px 2px; opacity: .88; }
+.pf2-spark-col span { font-size: 9.5px; font-weight: 600; color: var(--t3); }
+.pf2-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 12.5px;
+}
+.pf2-row:last-child { border-bottom: none; }
+.pf2-lbl { color: var(--t3); font-weight: 500; flex-shrink: 0; }
+.pf2-val { color: var(--t1); font-weight: 600; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.pf2-phone-v { display: inline-flex; align-items: center; gap: 8px; }
+.pf2-qacts { display: inline-flex; align-items: center; gap: 5px; }
+.pf2-qbtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--gold-pale);
+  color: var(--ink-p);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.pf2-qbtn.is-wa { background: var(--present-bg); color: var(--present); }
+.pf2-qbtn .ic { width: 14px; height: 14px; }
 
 .profile-hero::after {
   content: '✝';
@@ -3179,17 +3554,19 @@ tr {
 .bulk-mark-btn {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 34px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   padding: 0 10px;
-  border: none;
+  border: 1px solid var(--border-strong);
   border-radius: var(--r-pill);
+  background: var(--surface);
+  color: var(--t2);
   font-family: var(--sans);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: var(--tf);
   letter-spacing: .1px;
@@ -3200,41 +3577,41 @@ tr {
 }
 
 .bulk-mark-btn:active {
-  transform: scale(.9);
+  transform: scale(.95);
 }
 
+/* Subtle neutral bulk actions so strong semantic colors stay exclusive to row status badges */
 .bulk-present {
-  background: var(--present-bg);
+  background: var(--surface);
   color: var(--present);
-  box-shadow: none;
+  border-color: var(--border-strong);
 }
 
 .bulk-present:hover {
-  box-shadow: none;
-  filter: brightness(.97);
+  background: var(--present-wash);
+  border-color: var(--present-line);
 }
 
 .bulk-absent {
-  background: var(--absent-bg);
+  background: var(--surface);
   color: var(--absent);
-  box-shadow: none;
+  border-color: var(--border-strong);
 }
 
 .bulk-absent:hover {
-  box-shadow: none;
-  filter: brightness(.97);
+  background: var(--absent-wash);
+  border-color: var(--absent-line);
 }
 
 .bulk-clear {
-  background: var(--parchment);
-  color: var(--t2);
-  border: none;
-  box-shadow: none;
+  background: var(--surface);
+  color: var(--t3);
+  border-color: var(--border-strong);
 }
 
 .bulk-clear:hover {
-  border-color: var(--gold-mid);
-  color: var(--ink-p);
+  background: var(--surface-2);
+  color: var(--t1);
 }
 
 .att-toggle,
@@ -5373,7 +5750,8 @@ try {
           <option value="unknown">No height</option>
         </select>
       </div>
-      <div style="display:flex;justify-content:flex-end">
+      <div class="flex-between gap-8">
+        <div id="childSizeSummary" class="text-sm text-muted" style="font-size:11.5px;font-weight:600"></div>
         <button type="button" class="btn btn-ghost btn-sm" onclick="resetChildFilters()" style="min-height:30px;padding:3px 10px;font-size:11.5px">Reset Filters</button>
       </div>
     </div>
@@ -5511,7 +5889,7 @@ try {
     <div class="rep-date-box rep-gap" id="reportPeriodRow">
       <button type="button" class="rep-date-arrow" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="rep-date-selects rep-my-center">
-        <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
+        <div id="reportMonthWrap" class="rep-month-wrap"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></div>
         <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
       </div>
       <button type="button" class="rep-date-arrow" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -5801,6 +6179,11 @@ try {
         </div>
       </details>
       <div class="text-sm text-muted mt-8" id="lrSettingsStatus"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-award"/></svg></span> Academic Year Class Promotion</div>
+      <div id="promoStatus" class="text-sm text-muted mb-8">Auto-promotes active servers every June 1 (capped at 12+).</div>
+      <button type="button" class="btn btn-secondary btn-block" onclick="openManualPromotePreview()">Promote Classes Now (Preview)</button>
     </div>
     <div class="settings-group-lbl">Security &amp; About</div>
     <div class="card">
@@ -7451,6 +7834,233 @@ function findMatchingMassTime(normalizedTime, allMassTimes) {
     return normalizedTime;
 }
 
+/* ===== domain/child-schema.js ===== */
+/**
+ * DYNAMIC CHILD SCHEMA & TEMPLATE CUSTOMIZATION (Pure Domain Module — Zero DOM Coupling)
+ * ---------------------------------------------------------------------------------------
+ * - Stores admin template customization in settings under 'childSchemaConfig' (< 2 KB).
+ * - 8 mandatory core fields are LOCKED (reorderable, never hideable) so Reports, Attendance,
+ *   Leave, Birthdays, Academic Promotion, and Smart Auto-Assign can never break.
+ * - Optional built-in fields and custom fields/sections use 'Hide' / 'Restore' — zero data loss.
+ * - Custom field values live in child.custom = { [key]: value }, preserved losslessly in backups & CSV.
+ */
+
+const CORE_CHILD_SECTIONS = [
+    { id: 'child', label: 'Child', builtIn: true },
+    { id: 'family', label: 'Family', builtIn: true },
+    { id: 'parish', label: 'Parish', builtIn: true },
+    { id: 'serving', label: 'Serving', builtIn: true }
+];
+
+const BUILT_IN_CHILD_FIELDS = [
+    /* Child section */
+    { key: 'serverId', label: 'Server ID', section: 'child', type: 'text', locked: true },
+    { key: 'name', label: 'Full Name *', section: 'child', type: 'text', locked: true },
+    { key: 'dob', label: 'Date of birth', section: 'child', type: 'date', locked: true },
+    { key: 'class', label: 'Class', section: 'child', type: 'number', locked: true },
+    { key: 'school', label: 'School', section: 'child', type: 'text', locked: false },
+    /* Family section */
+    { key: 'phone1', label: 'Parent phone *', section: 'family', type: 'tel', locked: true },
+    { key: 'phone2', label: 'Second phone', section: 'family', type: 'tel', locked: false },
+    { key: 'fatherName', label: 'Father\'s name', section: 'family', type: 'text', locked: false },
+    { key: 'fatherJob', label: 'Father\'s job', section: 'family', type: 'text', locked: false },
+    { key: 'motherName', label: 'Mother\'s name', section: 'family', type: 'text', locked: false },
+    { key: 'motherJob', label: 'Mother\'s job', section: 'family', type: 'text', locked: false },
+    /* Parish section */
+    { key: 'unit', label: 'Prayer Unit', section: 'parish', type: 'text', locked: true },
+    { key: 'nearUnits', label: 'Nearby units', section: 'parish', type: 'text', locked: false },
+    { key: 'joinedUnder', label: 'Joined during (priest)', section: 'parish', type: 'text', locked: false },
+    { key: 'joinedOn', label: 'Joined on', section: 'parish', type: 'date', locked: false },
+    /* Serving section */
+    { key: 'level', label: 'Level', section: 'serving', type: 'select', locked: true },
+    { key: 'heightCm', label: 'Height (cm)', section: 'serving', type: 'number', locked: false },
+    { key: 'status', label: 'Status', section: 'serving', type: 'select', locked: true },
+    { key: 'notes', label: 'Notes', section: 'serving', type: 'textarea', locked: false }
+];
+
+const LOCKED_CHILD_FIELD_KEYS = new Set(BUILT_IN_CHILD_FIELDS.filter(f => f.locked).map(f => f.key));
+
+let _childSchemaCache = null;
+
+function defaultChildSchemaConfig() {
+    return {
+        customSections: [],    /* [{ id: 'sec_medical', label: 'Medical' }] */
+        hiddenSections: [],    /* ['sec_medical'] */
+        customFields: [],      /* [{ key: 'cf_blood_group', label: 'Blood Group', section: 'child', type: 'text' }] */
+        hiddenFields: [],      /* ['school', 'cf_blood_group'] */
+        orderBySection: {}     /* { child: ['serverId', 'name', ...] } */
+    };
+}
+
+function normalizeChildSchema(raw) {
+    const def = defaultChildSchemaConfig();
+    if (!raw || typeof raw !== 'object') return def;
+    const out = {
+        customSections: Array.isArray(raw.customSections)
+            ? raw.customSections.filter(s => s && s.id && s.label).map(s => ({ id: String(s.id), label: String(s.label).trim().slice(0, 28), builtIn: false }))
+            : [],
+        hiddenSections: Array.isArray(raw.hiddenSections)
+            ? [...new Set(raw.hiddenSections.map(String).filter(id => !CORE_CHILD_SECTIONS.some(c => c.id === id)))]
+            : [],
+        customFields: Array.isArray(raw.customFields)
+            ? raw.customFields.filter(f => f && f.key && f.label).map(f => ({
+                key: String(f.key),
+                label: String(f.label).trim().slice(0, 40),
+                section: String(f.section || 'child'),
+                type: ['text', 'number', 'date', 'tel'].includes(f.type) ? f.type : 'text',
+                custom: true,
+                locked: false
+            }))
+            : [],
+        hiddenFields: Array.isArray(raw.hiddenFields)
+            ? [...new Set(raw.hiddenFields.map(String).filter(k => !LOCKED_CHILD_FIELD_KEYS.has(k)))]
+            : [],
+        orderBySection: (raw.orderBySection && typeof raw.orderBySection === 'object') ? Object.assign({}, raw.orderBySection) : {}
+    };
+    return out;
+}
+
+function getChildSchemaSync() {
+    if (!_childSchemaCache) _childSchemaCache = defaultChildSchemaConfig();
+    return _childSchemaCache;
+}
+
+async function loadChildSchemaConfig() {
+    const raw = typeof getSetting === 'function' ? await getSetting('childSchemaConfig', null) : null;
+    _childSchemaCache = normalizeChildSchema(raw);
+    return _childSchemaCache;
+}
+
+async function saveChildSchemaConfig(cfg) {
+    _childSchemaCache = normalizeChildSchema(cfg);
+    if (typeof setSetting === 'function') await setSetting('childSchemaConfig', _childSchemaCache);
+    return _childSchemaCache;
+}
+
+function getVisibleSections(cfg) {
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    const hid = new Set(c.hiddenSections);
+    return CORE_CHILD_SECTIONS.concat(c.customSections.filter(s => !hid.has(s.id)));
+}
+
+function getHiddenSections(cfg) {
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    const hid = new Set(c.hiddenSections);
+    return c.customSections.filter(s => hid.has(s.id));
+}
+
+function getAllChildFields(cfg) {
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    return BUILT_IN_CHILD_FIELDS.concat(c.customFields);
+}
+
+function getFieldsForSection(sectionId, cfg, includeHidden) {
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    const hid = new Set(c.hiddenFields);
+    const pool = getAllChildFields(c).filter(f => f.section === sectionId && (includeHidden || !hid.has(f.key)));
+    const ord = Array.isArray(c.orderBySection[sectionId]) ? c.orderBySection[sectionId] : [];
+    const rank = k => {
+        const i = ord.indexOf(k);
+        return i >= 0 ? i : 9999;
+    };
+    return pool.slice().sort((a, b) => rank(a.key) - rank(b.key));
+}
+
+function getHiddenFields(cfg) {
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    const hid = new Set(c.hiddenFields);
+    return getAllChildFields(c).filter(f => hid.has(f.key));
+}
+
+function getActiveCustomFields(cfg) {
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    const hidF = new Set(c.hiddenFields), hidS = new Set(c.hiddenSections);
+    return c.customFields.filter(f => !hidF.has(f.key) && !hidS.has(f.section));
+}
+
+function isFieldHidden(key, cfg) {
+    if (LOCKED_CHILD_FIELD_KEYS.has(key)) return false;
+    const c = normalizeChildSchema(cfg || getChildSchemaSync());
+    return c.hiddenFields.includes(key);
+}
+
+function schemaSlug(prefix, label, existingKeys) {
+    const base = prefix + String(label || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 24);
+    let key = base || (prefix + Date.now());
+    let n = 2;
+    while (existingKeys.has(key)) { key = base + '_' + (n++); }
+    return key;
+}
+
+function addCustomSectionToCfg(cfg, label) {
+    const c = normalizeChildSchema(cfg);
+    const clean = String(label || '').trim().slice(0, 28);
+    if (!clean) return { error: 'Enter a section name', cfg: c };
+    const existingIds = new Set(CORE_CHILD_SECTIONS.map(s => s.id).concat(c.customSections.map(s => s.id)));
+    const id = schemaSlug('sec_', clean, existingIds);
+    c.customSections.push({ id, label: clean, builtIn: false });
+    return { id, cfg: c };
+}
+
+function addCustomFieldToCfg(cfg, sectionId, label, type) {
+    const c = normalizeChildSchema(cfg);
+    const clean = String(label || '').trim().slice(0, 40);
+    if (!clean) return { error: 'Enter a field name', cfg: c };
+    const existingKeys = new Set(getAllChildFields(c).map(f => f.key));
+    const key = schemaSlug('cf_', clean, existingKeys);
+    const safeType = ['text', 'number', 'date', 'tel'].includes(type) ? type : 'text';
+    c.customFields.push({ key, label: clean, section: sectionId || 'child', type: safeType, custom: true, locked: false });
+    const ord = getFieldsForSection(sectionId || 'child', c, true).map(f => f.key);
+    c.orderBySection[sectionId || 'child'] = ord;
+    return { key, cfg: c };
+}
+
+function hideFieldInCfg(cfg, key) {
+    const c = normalizeChildSchema(cfg);
+    if (LOCKED_CHILD_FIELD_KEYS.has(key)) return { error: 'Core field is locked and cannot be hidden', cfg: c };
+    if (!c.hiddenFields.includes(key)) c.hiddenFields.push(key);
+    return { cfg: c };
+}
+
+function restoreFieldInCfg(cfg, key) {
+    const c = normalizeChildSchema(cfg);
+    c.hiddenFields = c.hiddenFields.filter(k => k !== key);
+    return { cfg: c };
+}
+
+function hideSectionInCfg(cfg, secId) {
+    const c = normalizeChildSchema(cfg);
+    if (CORE_CHILD_SECTIONS.some(s => s.id === secId)) return { error: 'Core section cannot be hidden', cfg: c };
+    if (!c.hiddenSections.includes(secId)) c.hiddenSections.push(secId);
+    return { cfg: c };
+}
+
+function restoreSectionInCfg(cfg, secId) {
+    const c = normalizeChildSchema(cfg);
+    c.hiddenSections = c.hiddenSections.filter(id => id !== secId);
+    return { cfg: c };
+}
+
+function moveFieldInSection(cfg, sectionId, key, dir) {
+    const c = normalizeChildSchema(cfg);
+    const list = getFieldsForSection(sectionId, c, false).map(f => f.key);
+    const idx = list.indexOf(key);
+    const target = idx + (dir < 0 ? -1 : 1);
+    if (idx < 0 || target < 0 || target >= list.length) return { cfg: c };
+    const tmp = list[idx];
+    list[idx] = list[target];
+    list[target] = tmp;
+    return reorderFieldInSection(c, sectionId, list);
+}
+
+function reorderFieldInSection(cfg, sectionId, orderedVisibleKeys) {
+    const c = normalizeChildSchema(cfg);
+    const allInSec = getFieldsForSection(sectionId, c, true).map(f => f.key);
+    const clean = (orderedVisibleKeys || []).filter(k => allInSec.includes(k));
+    const tail = allInSec.filter(k => !clean.includes(k));
+    c.orderBySection[sectionId] = clean.concat(tail);
+    return { cfg: c };
+}
 /* ===== domain/children.js ===== */
 /**
  * CHILD RECORD RULES (no screen code)
@@ -7497,6 +8107,9 @@ function normalizeChild(c) {
     out.consent = out.consent && typeof out.consent === 'object' ? { given: !!out.consent.given, date: out.consent.date || '' } : { given: false, date: '' };
     out.joinedUnder = out.joinedUnder || '';
     out.joinedOn = out.joinedOn || '';
+    out.fatherJob = out.fatherJob || '';
+    out.motherJob = out.motherJob || '';
+    out.custom = (out.custom && typeof out.custom === 'object' && !Array.isArray(out.custom)) ? Object.assign({}, out.custom) : {};
     out.status = out.status || 'active';
     out.serverId = (out.serverId || '').toString().trim().toUpperCase();
     return out;
@@ -7557,6 +8170,115 @@ function birthdaysInRange(children, from, to) {
         }
     });
     return out.sort((a, b) => a.date - b.date || a.child.name.localeCompare(b.child.name));
+}
+
+/** Academic year identifier (rolls over on June 1 each year: Jun 2026–May 2027 => 2026). */
+function currentAcademicYear(date) {
+    const d = date || new Date();
+    return d.getMonth() >= 5 ? d.getFullYear() : (d.getFullYear() - 1);
+}
+
+/** Safely increments a numeric school class (1..11 -> +1, 12 -> 12+); preserves prefix/suffix like "Class 8" or "8th". */
+function promoteClassValue(klass) {
+    const raw = String(klass || '').trim();
+    if (!raw || /\+$/.test(raw)) return raw;
+    const m = raw.match(/^(.*?)(\d{1,2})(st|nd|rd|th)?$/i);
+    if (!m) return raw;
+    const prefix = m[1] || '', n = parseInt(m[2], 10), hadOrd = !!m[3];
+    if (n < 1 || n > 12) return raw;
+    if (n === 12) return prefix + '12+';
+    const next = n + 1;
+    const ord = hadOrd ? (next === 1 ? 'st' : next === 2 ? 'nd' : next === 3 ? 'rd' : 'th') : '';
+    return prefix + next + ord;
+}
+
+/**
+ * Automatic Academic Year Class Promotion (Option A — June 1st).
+ * - First run baselines the current academic year without altering existing classes.
+ * - On/after June 1 of each new academic year, creates a safety snapshot and promotes active servers once.
+ */
+async function checkAcademicYearPromotion(now) {
+    const acadYear = currentAcademicYear(now || new Date());
+    const lastYear = await getSetting('lastAcademicPromotionYear', null);
+    if (lastYear === null || lastYear === undefined) {
+        await setSetting('lastAcademicPromotionYear', acadYear);
+        return { promoted: 0, initialized: true, acadYear };
+    }
+    if (acadYear <= parseInt(lastYear, 10)) {
+        return { promoted: 0, initialized: false, acadYear };
+    }
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    let promoted = 0;
+    all.forEach(c => {
+        if ((c.status || 'active') !== 'active') return;
+        if (c.lastPromotedYear === acadYear) return;
+        const nextCls = promoteClassValue(c.class);
+        if (nextCls && nextCls !== c.class) {
+            c.class = nextCls;
+            c.lastPromotedYear = acadYear;
+            promoted++;
+        }
+    });
+    if (promoted > 0) {
+        if (typeof makeSnapshot === 'function') await makeSnapshot('before-class-promotion');
+        await dbReplaceAll({ children: all });
+        await auditLog('PROMOTION', 'Auto-promoted ' + promoted + ' active server(s) for academic year ' + acadYear + '–' + String(acadYear + 1).slice(-2));
+        toast('New academic year: promoted ' + promoted + ' server(s) (backup saved)', 'success');
+    }
+    await setSetting('lastAcademicPromotionYear', acadYear);
+    return { promoted, initialized: false, acadYear };
+}
+
+async function refreshPromotionStatusUI() {
+    const el = document.getElementById('promoStatus');
+    if (!el) return;
+    const ay = currentAcademicYear(new Date());
+    const last = await getSetting('lastAcademicPromotionYear', ay);
+    el.textContent = 'Auto-promotes active servers every June 1 (capped at 12+). Current cycle: ' + last + '–' + String(Number(last) + 1).slice(-2) + ' · Next auto-run: June ' + (Number(last) + 1) + '.';
+}
+
+async function openManualPromotePreview() {
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    const changes = all
+        .filter(c => (c.status || 'active') === 'active')
+        .map(c => ({ c, next: promoteClassValue(c.class) }))
+        .filter(x => x.next && x.next !== x.c.class);
+    if (!changes.length) {
+        toast('No active servers with numeric classes (1–12) to promote', 'info');
+        return;
+    }
+    const listHtml = changes.slice(0, 12).map(x =>
+        '<div class="ar-rule-row"><span class="ar-rule-txt"><b>' + esc(x.c.name) + '</b></span><span class="text-sm" style="color:var(--ink-p);font-weight:700">' + esc(x.c.class) + ' → ' + esc(x.next) + '</span></div>'
+    ).join('') + (changes.length > 12 ? '<div class="text-sm text-muted mt-8">… and ' + (changes.length - 12) + ' more server(s)</div>' : '');
+    openModal('Promote Classes (' + changes.length + ')',
+        '<div class="text-sm text-muted mb-10">A safety backup will be saved automatically before promoting these active servers:</div>' +
+        '<div class="ar-list" style="margin-top:0">' + listHtml + '</div>',
+        '<button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" onclick="confirmManualPromote()">Promote ' + changes.length + '</button>');
+}
+
+async function confirmManualPromote() {
+    const all = (await dbGetAll('children')).map(normalizeChild);
+    const ay = currentAcademicYear(new Date());
+    let promoted = 0;
+    all.forEach(c => {
+        if ((c.status || 'active') !== 'active') return;
+        const nextCls = promoteClassValue(c.class);
+        if (nextCls && nextCls !== c.class) {
+            c.class = nextCls;
+            c.lastPromotedYear = ay;
+            promoted++;
+        }
+    });
+    if (!promoted) { closeModal(); return; }
+    if (typeof makeSnapshot === 'function') await makeSnapshot('before-class-promotion');
+    await dbReplaceAll({ children: all });
+    await setSetting('lastAcademicPromotionYear', ay);
+    await auditLog('PROMOTION', 'Manually promoted ' + promoted + ' active server(s)');
+    closeModal();
+    refreshPromotionStatusUI();
+    if (typeof renderChildrenTable === 'function') renderChildrenTable();
+    toast('Promoted ' + promoted + ' server(s) (backup saved)', 'success');
 }
 
 /* ===== domain/calendar.js ===== */
@@ -8146,6 +8868,7 @@ const CHILDREN_IMPORT = {
     title: 'Children',
     fields: [
         { key: 'name', label: 'name', aliases: ['name', 'childname', 'fullname', 'servername'], required: true, read: readText },
+        { key: 'serverId', label: 'server_id', aliases: ['serverid', 'abid', 'memberid', 'servercode', 'id'], read: raw => ({ value: String(raw || '').trim().toUpperCase() }) },
         { key: 'dob', label: 'dob', aliases: ['dob', 'dateofbirth', 'birthdate', 'birthday'], read: readDate },
         { key: 'phone1', label: 'phone1', aliases: ['phone1', 'phone', 'mobile', 'parentphone', 'whatsapp', 'contact', 'phoneno'], read: readPhone },
         { key: 'phone2', label: 'phone2', aliases: ['phone2', 'phone2emergency', 'secondphone', 'emergencyphone', 'alternatephone'], read: readPhone },
@@ -8153,7 +8876,9 @@ const CHILDREN_IMPORT = {
         { key: 'school', label: 'school', aliases: ['school'], read: readText },
         { key: 'unit', label: 'unit', aliases: ['unit', 'prayerunit', 'kudumbakoottayma'], read: readText },
         { key: 'fatherName', label: 'father_name', aliases: ['fathername', 'father'], read: readText },
+        { key: 'fatherJob', label: 'father_job', aliases: ['fatherjob', 'fathersjob', 'fatheroccupation', 'fathersoccupation', 'fatherprofession', 'fatherwork'], read: readText },
         { key: 'motherName', label: 'mother_name', aliases: ['mothername', 'mother'], read: readText },
+        { key: 'motherJob', label: 'mother_job', aliases: ['motherjob', 'mothersjob', 'motheroccupation', 'mothersoccupation', 'motherprofession', 'motherwork'], read: readText },
         { key: 'joinedUnder', label: 'joined_under', aliases: ['joinedunder', 'joinedfatherstime', 'joinedfathertime', 'joinedduring', 'joinedinthetimeof'], read: readText },
         { key: 'joinedOn', label: 'joined_on', aliases: ['joinedon', 'joineddate', 'dateofjoining'], read: readDate },
         { key: 'nearUnits', label: 'near_units', aliases: ['nearunits', 'nearunit', 'nearunit1', 'nearunit2', 'nearunit3', 'nearbyunits'], collect: true, read: readText },
@@ -8177,6 +8902,23 @@ const EVENTS_IMPORT = {
         { key: 'notes', label: 'notes', aliases: ['notes', 'remarks', 'details'], read: readText }
     ]
 };
+
+/** Returns CHILDREN_IMPORT dynamically extended with any active admin-added custom fields. */
+function getChildrenImportSchema() {
+    const customList = (typeof getActiveCustomFields === 'function' && typeof getChildSchemaSync === 'function')
+        ? getActiveCustomFields(getChildSchemaSync())
+        : [];
+    if (!customList.length) return CHILDREN_IMPORT;
+    const extra = customList.map(cf => ({
+        key: 'custom:' + cf.key,
+        customKey: cf.key,
+        custom: true,
+        label: cf.label,
+        aliases: [...new Set([headerKey(cf.label), headerKey(cf.key)])].filter(Boolean),
+        read: cf.type === 'date' ? readDate : readText
+    }));
+    return { id: CHILDREN_IMPORT.id, title: CHILDREN_IMPORT.title, fields: CHILDREN_IMPORT.fields.concat(extra) };
+}
 
 /* ── Planning ────────────────────────────────────────────────────────── */
 
@@ -8241,13 +8983,36 @@ function mapColumns(headerRow, schema, mapping) {
     return { pairs: pairs, unknown: unknown };
 }
 
+function normFullName(name) {
+    return String(name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 function childIdentity(child) {
-    return String(child.name || '').toLowerCase().replace(/\s+/g, ' ').trim() + '|' + (child.dob || '');
+    const sid = String(child.serverId || '').trim().toUpperCase();
+    return sid ? ('id:' + sid) : ('name:' + normFullName(child.name));
+}
+
+/**
+ * Priority 1: Match by Server ID (e.g. AB01).
+ * Priority 2: Match by normalized Full Name (disambiguated by DOB if multiple share the same name).
+ */
+function matchExistingChild(data, byServerId, byName) {
+    const sid = String(data.serverId || '').trim().toUpperCase();
+    if (sid && byServerId.has(sid)) return { match: byServerId.get(sid), via: 'Server ID' };
+    const nk = normFullName(data.name);
+    if (!nk || !byName.has(nk)) return { match: null };
+    const list = byName.get(nk);
+    if (list.length === 1) return { match: list[0], via: 'Full Name' };
+    if (data.dob) {
+        const exact = list.find(c => c.dob === data.dob);
+        if (exact) return { match: exact, via: 'Full Name + DOB' };
+    }
+    return { match: null, ambiguous: true };
 }
 
 /**
  * Turn a table (first row = headers) into a plan.
- * context: { masses, children (existing), events (existing), onDuplicate: 'skip' | 'update' }
+ * context: { masses, children (existing), events (existing), onDuplicate: 'merge' | 'update' | 'skip' }
  * plan: { ok, fatal, items: [{ rowNo, action, data, existingId, slots, warnings }], errors: [{ rowNo, column, message }], unknownColumns }
  */
 function planImport(schema, table, context) {
@@ -8260,9 +9025,22 @@ function planImport(schema, table, context) {
     if (missing.length) { plan.fatal = 'Required column' + (missing.length > 1 ? 's' : '') + ' not found: ' + missing.join(', ') + '. Match it to a column of your file.'; return plan; }
 
     const seen = new Set();
-    const existing = schema.id === 'children'
-        ? new Map(context.children.map(c => [childIdentity(c), c]))
-        : new Map(context.events.map(e => [e.date + '|' + e.title.toLowerCase(), e]));
+    const existingByServerId = new Map();
+    const existingByName = new Map();
+    if (schema.id === 'children') {
+        (context.children || []).forEach(c => {
+            const sid = String(c.serverId || '').trim().toUpperCase();
+            if (sid) existingByServerId.set(sid, c);
+            const nk = normFullName(c.name);
+            if (nk) {
+                if (!existingByName.has(nk)) existingByName.set(nk, []);
+                existingByName.get(nk).push(c);
+            }
+        });
+    }
+    const existingEvents = schema.id === 'events'
+        ? new Map((context.events || []).map(e => [e.date + '|' + e.title.toLowerCase(), e]))
+        : null;
 
     table.slice(1).forEach((cells, i) => {
         const rowNo = i + 2;                                         /* spreadsheet row number, header = 1 */
@@ -8317,8 +9095,22 @@ function planImport(schema, table, context) {
             warnings.push(...parsed.warnings);
         }
         delete data.massesRaw;
-        const found = existing.get(key);
-        const action = found ? (context.onDuplicate === 'update' && schema.id === 'children' ? 'update' : 'skip') : 'add';
+        let found = null;
+        if (schema.id === 'children') {
+            const m = matchExistingChild(data, existingByServerId, existingByName);
+            if (m.ambiguous) {
+                warnings.push('Multiple existing servers share this full name — add Server ID or DOB to merge safely (skipped)');
+                plan.items.push({ rowNo: rowNo, action: 'skip', data: data, existingId: null, slots: slots, warnings: warnings });
+                return;
+            }
+            found = m.match;
+        } else {
+            found = existingEvents.get(key) || null;
+        }
+        const dupMode = context.onDuplicate || 'merge';
+        const action = found
+            ? (schema.id === 'children' && (dupMode === 'merge' || dupMode === 'update') ? dupMode : 'skip')
+            : 'add';
         plan.items.push({ rowNo: rowNo, action: action, data: data, existingId: found ? found.id : null, slots: slots, warnings: warnings });
     });
     plan.ok = plan.items.length > 0 || plan.errors.length === 0;
@@ -8327,7 +9119,7 @@ function planImport(schema, table, context) {
 
 function summarisePlan(plan) {
     const count = a => plan.items.filter(i => i.action === a).length;
-    return { add: count('add'), update: count('update'), skip: count('skip'), errors: plan.errors.length, warnings: plan.items.reduce((n, i) => n + i.warnings.length, 0) };
+    return { add: count('add'), update: count('update') + count('merge'), skip: count('skip'), errors: plan.errors.length, warnings: plan.items.reduce((n, i) => n + i.warnings.length, 0) };
 }
 
 /** Example file for the template download. */
@@ -8337,11 +9129,11 @@ function templateRows(schema) {
         ['2027-01-02', 'Monthly meeting', 'meeting', '5:00 pm', ''],
         ['2027-03-19', 'Parish feast', 'feast', '', 'All servers to attend']
     ];
-    return [
-        schema.fields.map(f => f.label),
-        ['Alan Joseph', '2013-05-14', '9876543210', '', '7', 'St. Mary\'s School', 'Unit 3', 'Joseph K', 'Mary Joseph', 'Fr. Thomas', '2022-06-05', 'Unit 4; Unit 5', '142', 'experienced', 'yes', 'Sun 07:30 am; Wed 07:00 am', 'active', ''],
-        ['Binu Mathew', '15/08/2012', '9123456780', '', '8', '', 'Unit 1', '', 'Annie Mathew', '', '', '', '151', 'beginner', 'yes', 'Sun 05:30 am', 'active', '']
-    ];
+    const r1 = ['Alan Joseph', 'AB01', '2013-05-14', '9876543210', '', '7', 'St. Mary\'s School', 'Unit 3', 'Joseph K', 'Business', 'Mary Joseph', 'Teacher', 'Fr. Thomas', '2022-06-05', 'Unit 4; Unit 5', '142', 'experienced', 'yes', 'Sun 07:30 am; Wed 07:00 am', 'active', ''];
+    const r2 = ['Binu Mathew', 'AB02', '15/08/2012', '9123456780', '', '8', '', 'Unit 1', '', '', 'Annie Mathew', 'Nurse', '', '', '', '151', 'beginner', 'yes', 'Sun 05:30 am', 'active', ''];
+    while (r1.length < schema.fields.length) r1.push('');
+    while (r2.length < schema.fields.length) r2.push('');
+    return [schema.fields.map(f => f.label), r1, r2];
 }
 
 /* ── File reading ────────────────────────────────────────────────────── */
@@ -8449,34 +9241,44 @@ function openAssignForMass(day, time) {
     navTo('assignment');
 }
 
-function todaysMassesHTML(masses, assignments, children, now) {
+function todaysMassesHTML(masses, assignments, children, now, todayAtt) {
     const day = DAYS[now.getDay()], times = masses[day] || [];
     if (!times.length) return '<div class="text-muted text-sm">No Mass scheduled today.</div>';
+    const attList = Array.isArray(todayAtt) ? todayAtt : [];
     return times.map(time => {
-        const names = assignments.filter(a => a.day === day && a.mt === time).map(a => {
+        const assigned = assignments.filter(a => a.day === day && a.mt === time);
+        const cids = assigned.map(a => a.cid);
+        const names = assigned.map(a => {
             const c = children.find(x => x.id === a.cid);
             return c ? (a.isHeadBoy ? '<span title="Head boy">👑</span> ' : '') + esc(c.name) : '';
         }).filter(Boolean);
+        const slotAtt = attList.filter(a => cids.includes(a.cid) && (a.mt === time || a.status === 'leave'));
+        const markedCnt = slotAtt.filter(a => a.status === 'present' || a.status === 'absent').length;
+        const leaveCnt = slotAtt.filter(a => a.status === 'leave').length;
+        let badges = '';
+        if (leaveCnt > 0) badges += '<span class="chip chip-blue" style="padding:2px 7px;font-size:10.5px;margin-left:4px">Leave ' + leaveCnt + '</span>';
+        if (markedCnt > 0) badges += '<span class="chip chip-green" style="padding:2px 7px;font-size:10.5px;margin-left:4px">✓ Marked</span>';
         const hasServers = names.length > 0;
         const clickFn = hasServers
             ? 'takeAttendance(\'' + day + '\',\'' + esc(time) + '\')'
             : 'openAssignForMass(\'' + day + '\',\'' + esc(time) + '\')';
-        return '<div class="tmr" onclick="' + clickFn + '" style="cursor:pointer"><span class="tmr-time">' + esc(time) + '</span><span class="tmr-names">' + (hasServers ? names.join(', ') : '<span style="color:var(--ink-p);font-weight:600;font-size:var(--fs-1)">+ Assign servers</span>') + '</span><span style="color:var(--t3);font-weight:700;margin-left:auto">›</span></div>';
+        return '<div class="tmr" onclick="' + clickFn + '" style="cursor:pointer"><span class="tmr-time">' + esc(time) + '</span><span class="tmr-names">' + (hasServers ? names.join(', ') : '<span style="color:var(--ink-p);font-weight:600;font-size:var(--fs-1)">+ Assign servers</span>') + '</span>' + badges + '<span style="color:var(--t3);font-weight:700;margin-left:6px">›</span></div>';
     }).join('');
 }
 
 async function renderDashboard() {
     const children = (await dbGetAll('children')).map(normalizeChild), attendance = await dbGetAll('attendance');
     const assignments = await dbGetAll('assignments'), masses = await getMasses(), events = await dbGetAll('events');
-    const now = new Date(), month = now.getMonth() + 1, year = now.getFullYear();
+    const now = new Date(), month = now.getMonth() + 1, year = now.getFullYear(), todayISO = fmtDateISO(now);
     const active = children.filter(c => c.status === 'active');
     const massThisMonth = attendance.filter(a => a.type === 'mass' && a.month === month && a.year === year);
+    const todayMassAtt = attendance.filter(a => a.type === 'mass' && a.date === todayISO);
     const presentOf = rows => rows.filter(a => a.status === 'present').length;
     const massPct = massThisMonth.length ? Math.round(presentOf(massThisMonth) / massThisMonth.length * 100) : 0;
 
     const scored = active.map(c => {
         const rows = massThisMonth.filter(a => a.cid === c.id);
-        return { name: c.name, total: rows.length, pct: rows.length ? Math.round(presentOf(rows) / rows.length * 100) : 0 };
+        return { id: c.id, name: c.name, phone1: c.phone1, total: rows.length, pct: rows.length ? Math.round(presentOf(rows) / rows.length * 100) : 0 };
     });
     const needsFollowUp = scored.filter(s => s.total > 0 && s.pct < 50).sort((a, b) => a.pct - b.pct);
 
@@ -8484,7 +9286,7 @@ async function renderDashboard() {
     renderUpcomingReminders(active, events);
     setTimeout(function () { scheduleUpcomingNotifications(active, events, false); }, 1500);
     document.getElementById('dashTodayMasses').innerHTML = active.length
-        ? todaysMassesHTML(masses, assignments, children, now)
+        ? todaysMassesHTML(masses, assignments, children, now, todayMassAtt)
         : '<div style="display:flex;flex-direction:column;gap:8px;padding:4px 0">' +
           '<div class="text-sm text-muted">Welcome! Get started in 2 quick steps:</div>' +
           '<div class="data-grid-2">' +
@@ -8499,7 +9301,9 @@ async function renderDashboard() {
     const followCard = document.getElementById('dashFollowCard');
     followCard.style.display = needsFollowUp.length ? '' : 'none';
     document.getElementById('dashFollow').innerHTML = needsFollowUp.slice(0, 4).map(s =>
-        '<div class="tar"><span class="tar-name">' + esc(s.name) + '</span><span class="tar-pct" style="color:var(--late)">' + s.pct + '%</span></div>').join('') +
+        '<div class="tar"><span class="tar-name">' + esc(s.name) + '</span><span class="tar-pct" style="color:var(--late)">' + s.pct + '%</span>' +
+        (s.phone1 ? '<button type="button" class="icon-btn" style="width:28px;height:28px;margin-left:6px" aria-label="Message parent of ' + esc(s.name) + '" onclick="sendMessage(\'' + s.id + '\',\'absence\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') +
+        '</div>').join('') +
         (needsFollowUp.length > 4 ? '<div class="text-muted text-sm mt-8">+ ' + (needsFollowUp.length - 4) + ' more in Reports</div>' : '');
 
     const top = scored.filter(s => s.total > 0).sort((a, b) => b.pct - a.pct).slice(0, 5);
@@ -8632,11 +9436,26 @@ function applyChildrenFilters(children, stats, st) {
     return list;
 }
 
-function syncChildrenFilterUI(allChildren, filteredCount, st) {
+function syncChildrenFilterUI(allChildren, filteredList, st) {
+    const listArr = Array.isArray(filteredList) ? filteredList : [];
+    const filteredCount = Array.isArray(filteredList) ? listArr.length : (filteredList || 0);
     const pill = document.getElementById('childActivePill');
     if (pill) {
         const lbl = st.status === 'active' ? 'Active' : (st.status === 'inactive' ? 'Inactive' : 'Total');
         pill.textContent = filteredCount + ' ' + lbl;
+    }
+
+    const szEl = document.getElementById('childSizeSummary');
+    if (szEl) {
+        const counts = { XS: 0, S: 0, M: 0, L: 0 };
+        listArr.forEach(c => {
+            const s = typeof sizeFromHeight === 'function' ? sizeFromHeight(c.heightCm) : '';
+            if (counts[s] !== undefined) counts[s]++;
+        });
+        const totalSized = counts.XS + counts.S + counts.M + counts.L;
+        szEl.textContent = totalSized
+            ? ('Uniforms · XS:' + counts.XS + ' · S:' + counts.S + ' · M:' + counts.M + ' · L:' + counts.L)
+            : 'No height data yet';
     }
 
     document.querySelectorAll('#childStatusChips button').forEach(b => {
@@ -8720,7 +9539,7 @@ async function renderChildrenTable() {
     populateChildFilterDropdowns(children);
     const st = readChildFilterState();
     const list = applyChildrenFilters(children, stats, st);
-    syncChildrenFilterUI(children, list.length, st);
+    syncChildrenFilterUI(children, list, st);
     document.getElementById('childrenList').innerHTML = list.length
         ? list.map(c => childRowHTML(c, stats[c.id])).join('')
         : '<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#i-user"/></svg></div>' +
@@ -8739,53 +9558,348 @@ function textInput(id, value, attrs) {
     return '<input class="form-input" id="' + id + '" value="' + esc(value || '') + '" ' + (attrs || '') + '>';
 }
 
-function childFormBody(c) {
-    const v = c || { status: 'active', level: 'experienced', nearUnits: [], consent: { given: false, date: '' } };
+let _activeChildFormSec = 'child';
+let _childModalCtx = { editId: '', templateMode: false, draft: null, cfg: null };
+
+function switchChildFormSec(sec) {
+    _activeChildFormSec = sec || 'child';
+    if (_childModalCtx.templateMode) {
+        renderChildModalView();
+        return;
+    }
+    document.querySelectorAll('#cfSecTabs button[data-sec]').forEach(b => b.classList.toggle('on', b.dataset.sec === _activeChildFormSec));
+    document.querySelectorAll('.cf-sec-pane').forEach(el => {
+        el.style.display = (el.dataset.sec === _activeChildFormSec) ? 'block' : 'none';
+    });
+}
+
+function renderBuiltInFieldHTML(key, v) {
     const levelOptions = LEVELS.map(l => '<option value="' + l[0] + '"' + (v.level === l[0] ? ' selected' : '') + '>' + l[1] + '</option>').join('');
     const statusOptions = STATUS_LIST.map(s => '<option value="' + s + '"' + (v.status === s ? ' selected' : '') + '>' + CHILD_STATUS_LABEL[s] + '</option>').join('');
-    return '<div class="form-section">Child</div>' +
-        formGroup('cf_serverId', 'Server ID (used in the leave request form)', textInput('cf_serverId', v.serverId, 'autocomplete="off" style="text-transform:uppercase"'), 'Each child needs a unique ID, e.g. AB07. Settings → Online Leave Requests has a button to fill these in for everyone at once.') +
-        formGroup('cf_name', 'Name *', textInput('cf_name', v.name, 'autocomplete="off"')) +
-        formGroup('cf_dob', 'Date of birth', textInput('cf_dob', v.dob, 'type="date"')) +
-        formGroup('cf_class', 'Class', textInput('cf_class', v.class, 'inputmode="numeric"')) +
-        formGroup('cf_school', 'School', textInput('cf_school', v.school)) +
-        '<div class="form-section">Family</div>' +
-        formGroup('cf_phone1', 'Parent phone (WhatsApp) *', textInput('cf_phone1', v.phone1, 'type="tel" inputmode="tel"')) +
-        formGroup('cf_phone2', 'Second phone (emergency)', textInput('cf_phone2', v.phone2, 'type="tel" inputmode="tel"')) +
-        formGroup('cf_fatherName', 'Father\'s name', textInput('cf_fatherName', v.fatherName)) +
-        formGroup('cf_motherName', 'Mother\'s name', textInput('cf_motherName', v.motherName)) +
-        '<div class="form-section">Parish</div>' +
-        formGroup('cf_unit', 'Unit', textInput('cf_unit', v.unit)) +
-        formGroup('cf_nearUnits', 'Nearby units', textInput('cf_nearUnits', (v.nearUnits || []).join(', ')), 'Up to 3, separated by commas. Used for field-work planning.') +
-        formGroup('cf_joinedUnder', 'Joined during the time of (parish priest)', textInput('cf_joinedUnder', v.joinedUnder), 'Gives seniority.') +
-        formGroup('cf_joinedOn', 'Joined on', textInput('cf_joinedOn', v.joinedOn, 'type="date"')) +
-        '<div class="form-section">Serving</div>' +
-        formGroup('cf_level', 'Level', '<select class="form-select" id="cf_level">' + levelOptions + '</select>', 'Each Mass should have at least one Experienced or Senior server.') +
-        formGroup('cf_heightCm', 'Height (cm)', '<div class="flex gap-8" style="align-items:center">' + textInput('cf_heightCm', v.heightCm, 'type="number" inputmode="decimal" min="50" max="220" oninput="updateSizePreview()" style="flex:1"') + '<span class="size-pill" id="cf_sizePreview">' + esc(sizeFromHeight(v.heightCm) || '—') + '</span></div>', 'The uniform size (XS, S, M, L) is worked out from the height.') +
-        formGroup('cf_status', 'Status', '<select class="form-select" id="cf_status">' + statusOptions + '</select>') +
-        formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>', 'Optional notes.');
+    switch (key) {
+        case 'serverId': return formGroup('cf_serverId', 'Server ID (used in leave form)', textInput('cf_serverId', v.serverId, 'autocomplete="off" style="text-transform:uppercase"'), 'Unique ID, e.g. AB07.');
+        case 'name': return formGroup('cf_name', 'Full Name *', textInput('cf_name', v.name, 'autocomplete="off"'));
+        case 'dob': return formGroup('cf_dob', 'Date of birth', textInput('cf_dob', v.dob, 'type="date"'));
+        case 'class': return formGroup('cf_class', 'Class', textInput('cf_class', v.class, 'inputmode="numeric"'));
+        case 'school': return formGroup('cf_school', 'School', textInput('cf_school', v.school));
+        case 'phone1': return formGroup('cf_phone1', 'Parent phone (WhatsApp) *', textInput('cf_phone1', v.phone1, 'type="tel" inputmode="tel"'));
+        case 'phone2': return formGroup('cf_phone2', 'Second phone (emergency)', textInput('cf_phone2', v.phone2, 'type="tel" inputmode="tel"'));
+        case 'fatherName': return formGroup('cf_fatherName', 'Father\'s name', textInput('cf_fatherName', v.fatherName));
+        case 'fatherJob': return formGroup('cf_fatherJob', 'Father\'s job / profession', textInput('cf_fatherJob', v.fatherJob, 'placeholder="e.g. Business, Engineer, Farmer"'));
+        case 'motherName': return formGroup('cf_motherName', 'Mother\'s name', textInput('cf_motherName', v.motherName));
+        case 'motherJob': return formGroup('cf_motherJob', 'Mother\'s job / profession', textInput('cf_motherJob', v.motherJob, 'placeholder="e.g. Teacher, Nurse, Homemaker"'));
+        case 'unit': return formGroup('cf_unit', 'Prayer Unit', textInput('cf_unit', v.unit));
+        case 'nearUnits': return formGroup('cf_nearUnits', 'Nearby units', textInput('cf_nearUnits', (v.nearUnits || []).join(', ')), 'Up to 3, separated by commas.');
+        case 'joinedUnder': return formGroup('cf_joinedUnder', 'Joined during (parish priest)', textInput('cf_joinedUnder', v.joinedUnder));
+        case 'joinedOn': return formGroup('cf_joinedOn', 'Joined on', textInput('cf_joinedOn', v.joinedOn, 'type="date"'));
+        case 'level': return formGroup('cf_level', 'Level', '<select class="form-select" id="cf_level">' + levelOptions + '</select>', 'Each Mass needs at least one Experienced or Senior server.');
+        case 'heightCm': return formGroup('cf_heightCm', 'Height (cm)', '<div class="flex gap-8" style="align-items:center">' + textInput('cf_heightCm', v.heightCm, 'type="number" inputmode="decimal" min="50" max="220" oninput="updateSizePreview()" style="flex:1"') + '<span class="size-pill" id="cf_sizePreview">' + esc(sizeFromHeight(v.heightCm) || '—') + '</span></div>', 'Uniform size (XS, S, M, L) is calculated automatically.');
+        case 'status': return formGroup('cf_status', 'Status', '<select class="form-select" id="cf_status">' + statusOptions + '</select>');
+        case 'notes': return formGroup('cf_notes', 'Notes', '<textarea class="form-textarea" id="cf_notes">' + esc(v.notes || '') + '</textarea>');
+        default: return '';
+    }
+}
+
+function renderCustomFieldHTML(field, v) {
+    const val = (v.custom && v.custom[field.key] !== undefined) ? v.custom[field.key] : '';
+    const attrs = field.type === 'date' ? 'type="date"' : field.type === 'number' ? 'type="number" inputmode="decimal"' : field.type === 'tel' ? 'type="tel" inputmode="tel"' : 'autocomplete="off"';
+    return formGroup('cf_custom_' + field.key, esc(field.label), textInput('cf_custom_' + field.key, val, attrs));
+}
+
+function snapshotChildFormDraft() {
+    const base = Object.assign({ status: 'active', level: 'experienced', nearUnits: [], custom: {} }, _childModalCtx.draft || {});
+    base.custom = Object.assign({}, base.custom || {});
+    FORM_TEXT_FIELDS.forEach(f => {
+        const el = document.getElementById('cf_' + f);
+        if (el) base[f] = el.value.trim();
+    });
+    const nu = document.getElementById('cf_nearUnits');
+    if (nu) base.nearUnits = nu.value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3);
+    const ht = document.getElementById('cf_heightCm');
+    if (ht) base.heightCm = ht.value;
+    getActiveCustomFields(_childModalCtx.cfg).forEach(cf => {
+        const el = document.getElementById('cf_custom_' + cf.key);
+        if (el) base.custom[cf.key] = el.value.trim();
+    });
+    _childModalCtx.draft = base;
+    return base;
+}
+
+function childFormBody(v, cfg) {
+    const sections = getVisibleSections(cfg);
+    if (!sections.some(s => s.id === _activeChildFormSec)) _activeChildFormSec = sections[0].id;
+    const tabsHtml = '<div class="cf-sec-tabs" id="cfSecTabs" role="tablist">' +
+        sections.map(s => '<button type="button" class="' + (s.id === _activeChildFormSec ? 'on' : '') + '" data-sec="' + esc(s.id) + '" onclick="switchChildFormSec(\'' + esc(s.id) + '\')">' + esc(s.label) + '</button>').join('') +
+        '</div>';
+    const panesHtml = sections.map(s => {
+        const fields = getFieldsForSection(s.id, cfg, false);
+        const inner = fields.length
+            ? fields.map(f => f.custom ? renderCustomFieldHTML(f, v) : renderBuiltInFieldHTML(f.key, v)).join('')
+            : '<div class="text-sm text-muted" style="text-align:center;padding:24px 0">No visible fields in this section. Tap <b>Edit</b> below to add or restore fields.</div>';
+        return '<div class="cf-sec-pane" data-sec="' + esc(s.id) + '" style="display:' + (s.id === _activeChildFormSec ? 'block' : 'none') + '">' + inner + '</div>';
+    }).join('');
+    return tabsHtml + panesHtml;
+}
+
+function childTemplateEditorBody(cfg) {
+    const sections = getVisibleSections(cfg);
+    if (!sections.some(s => s.id === _activeChildFormSec)) _activeChildFormSec = sections[0].id;
+    const activeSecObj = sections.find(s => s.id === _activeChildFormSec) || sections[0];
+
+    const tabsHtml = '<div class="cf-sec-tabs is-edit" id="cfSecTabs" role="tablist">' +
+        sections.map(s => '<button type="button" class="' + (s.id === _activeChildFormSec ? 'on' : '') + '" data-sec="' + esc(s.id) + '" onclick="switchChildFormSec(\'' + esc(s.id) + '\')">' + esc(s.label) + '</button>').join('') +
+        '<button type="button" class="cf-add-sec-btn" onclick="cfShowAddSectionRow()" title="Add new section" aria-label="Add new section">+</button>' +
+        '</div>';
+
+    const addSecRow = '<div id="cfAddSecWrap" class="ar-card" style="display:none;padding:10px;margin-bottom:10px">' +
+        '<div class="ar-card-hdr" style="margin-bottom:6px">New Section Tab</div>' +
+        '<div class="ar-add-row">' +
+          '<input class="form-input" id="cfNewSecName" placeholder="e.g. Medical, Sacraments…" style="flex:1;min-width:0">' +
+          '<button type="button" class="btn btn-sm btn-primary" onclick="cfAddSection()">Add</button>' +
+        '</div></div>';
+
+    const fields = getFieldsForSection(activeSecObj.id, cfg, false);
+    const secHeader = !activeSecObj.builtIn
+        ? '<div class="flex-between mb-8"><span class="text-sm fw-700">' + esc(activeSecObj.label) + ' Section</span><button type="button" class="btn btn-ghost btn-xs" style="color:var(--absent)" onclick="cfHideSection(\'' + esc(activeSecObj.id) + '\')">Hide Section</button></div>'
+        : '';
+
+    const rowsHtml = fields.length
+        ? fields.map(f =>
+            '<div class="ar-rule-row cf-drag-row" data-key="' + esc(f.key) + '">' +
+              '<span class="cf-drag-handle" onpointerdown="cfStartFieldDrag(event,this)" aria-label="Drag to reorder" title="Hold and drag to reorder">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>' +
+              '</span>' +
+              '<div style="min-width:0;flex:1"><span class="ar-rule-txt"><b>' + esc(f.label.replace(/\s*\*$/, '')) + '</b> <span class="text-muted" style="font-size:10.5px">· ' + esc(f.type) + '</span></span></div>' +
+              '<div class="cf-tpl-acts">' +
+                (f.locked
+                    ? '<span class="cf-lock-tag" title="Mandatory core field">Locked</span>'
+                    : '<button type="button" class="cf-hide-btn" onclick="cfHideField(\'' + esc(f.key) + '\')">Hide</button>') +
+              '</div>' +
+            '</div>'
+        ).join('')
+        : '<div class="ar-rule-empty mb-8">No visible fields in this section. Add a field below.</div>';
+
+    const addFieldCard = '<div class="ar-card mt-12" style="padding:10px">' +
+        '<div class="ar-card-hdr" style="margin-bottom:6px">+ Add Field to ' + esc(activeSecObj.label) + '</div>' +
+        '<div class="ar-add-row">' +
+          '<input class="form-input" id="cfNewFieldLabel" placeholder="Field name (e.g. Blood Group)" style="flex:1.4;min-width:0">' +
+          '<select class="form-select" id="cfNewFieldType" style="width:92px"><option value="text">Text</option><option value="number">Number</option><option value="date">Date</option><option value="tel">Phone</option></select>' +
+          '<button type="button" class="btn btn-sm btn-primary" onclick="cfAddField()">+ Add</button>' +
+        '</div></div>';
+
+    const hidFields = getHiddenFields(cfg);
+    const hidSecs = getHiddenSections(cfg);
+    const totalHid = hidFields.length + hidSecs.length;
+    let hiddenCard = '';
+    if (totalHid > 0) {
+        hiddenCard = '<details class="ar-card" style="padding:10px;margin-bottom:0"><summary style="cursor:pointer;font-size:12px;font-weight:700;color:var(--t2);display:flex;justify-content:space-between;list-style:none"><span>Hidden Fields &amp; Sections (' + totalHid + ')</span><span>▾</span></summary><div class="ar-list">' +
+            hidSecs.map(s => '<div class="ar-rule-row"><span class="ar-rule-txt">Section: <b>' + esc(s.label) + '</b></span><button type="button" class="btn btn-ghost btn-xs" onclick="cfRestoreSection(\'' + esc(s.id) + '\')">Restore</button></div>').join('') +
+            hidFields.map(f => '<div class="ar-rule-row"><span class="ar-rule-txt">' + esc(f.label) + ' <span class="text-muted">(' + esc(f.section) + ')</span></span><button type="button" class="btn btn-ghost btn-xs" onclick="cfRestoreField(\'' + esc(f.key) + '\')">Restore</button></div>').join('') +
+            '</div></details>';
+    }
+
+    return '<div class="cf-tpl-banner">Editing Form Template · Hold ≡ handle to reorder, add sections/fields, or hide.</div>' +
+        tabsHtml + addSecRow + secHeader +
+        '<div class="ar-list" id="cfFieldList" style="margin-top:0">' + rowsHtml + '</div>' +
+        addFieldCard + hiddenCard;
+}
+
+function renderChildModalView() {
+    const cfg = _childModalCtx.cfg || getChildSchemaSync();
+    if (_childModalCtx.templateMode) {
+        openModal('Customize Form Fields', childTemplateEditorBody(cfg),
+            '<button type="button" class="btn btn-primary btn-block" onclick="finishChildTemplateEdit()">Done</button>');
+        return;
+    }
+    const isEdit = !!_childModalCtx.editId;
+    openModal(isEdit ? 'Edit child' : 'Add child', childFormBody(_childModalCtx.draft, cfg),
+        '<button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+        '<button type="button" class="btn btn-ghost" onclick="enterChildTemplateEdit()">Edit</button>' +
+        '<button type="button" class="btn btn-primary" onclick="saveChild(' + (isEdit ? '\'' + _childModalCtx.editId + '\'' : '') + ')">Save</button>');
+}
+
+function enterChildTemplateEdit() {
+    snapshotChildFormDraft();
+    _childModalCtx.cfg = normalizeChildSchema(getChildSchemaSync());
+    _childModalCtx.templateMode = true;
+    renderChildModalView();
+}
+
+async function finishChildTemplateEdit() {
+    await saveChildSchemaConfig(_childModalCtx.cfg);
+    _childModalCtx.templateMode = false;
+    toast('Form template saved', 'success');
+    renderChildModalView();
+}
+
+function cfShowAddSectionRow() {
+    const el = document.getElementById('cfAddSecWrap');
+    if (!el) return;
+    el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+    const inp = document.getElementById('cfNewSecName');
+    if (el.style.display === 'block' && inp) inp.focus();
+}
+
+function cfAddSection() {
+    const inp = document.getElementById('cfNewSecName');
+    const res = addCustomSectionToCfg(_childModalCtx.cfg, inp ? inp.value : '');
+    if (res.error) { toast(res.error, 'warning'); return; }
+    _childModalCtx.cfg = res.cfg;
+    _activeChildFormSec = res.id;
+    renderChildModalView();
+}
+
+function cfAddField() {
+    const lbl = document.getElementById('cfNewFieldLabel');
+    const typ = document.getElementById('cfNewFieldType');
+    const res = addCustomFieldToCfg(_childModalCtx.cfg, _activeChildFormSec, lbl ? lbl.value : '', typ ? typ.value : 'text');
+    if (res.error) { toast(res.error, 'warning'); return; }
+    _childModalCtx.cfg = res.cfg;
+    renderChildModalView();
+}
+
+let _cfDragActive = false;
+
+function cfStartFieldDrag(ev, handleEl) {
+    if (_cfDragActive || !handleEl || (ev.button !== undefined && ev.button !== 0)) return;
+    const row = handleEl.closest('.cf-drag-row');
+    const list = document.getElementById('cfFieldList');
+    if (!row || !list) return;
+
+    ev.preventDefault();
+    ev.stopPropagation();
+    _cfDragActive = true;
+    try { handleEl.setPointerCapture(ev.pointerId); } catch (_) {}
+    try { window.getSelection().removeAllRanges(); } catch (_) {}
+
+    const startRect = row.getBoundingClientRect();
+    const startY = ev.clientY;
+    const ghost = row.cloneNode(true);
+    ghost.classList.add('cf-drag-ghost');
+    ghost.style.width = startRect.width + 'px';
+    ghost.style.left = startRect.left + 'px';
+    ghost.style.top = startRect.top + 'px';
+    document.body.appendChild(ghost);
+    document.body.classList.add('cf-dragging-body');
+    row.classList.add('is-placeholder');
+    if (navigator.vibrate) navigator.vibrate(10);
+
+    const onMove = function (e) {
+        e.preventDefault();
+        const dy = e.clientY - startY;
+        ghost.style.transform = 'translate3d(0,' + dy + 'px,0) scale(1.02)';
+        const midY = startRect.top + startRect.height / 2 + dy;
+        const siblings = [...list.querySelectorAll('.cf-drag-row:not(.is-placeholder)')];
+        let targetBefore = null;
+        for (const sib of siblings) {
+            const r = sib.getBoundingClientRect();
+            if (midY < r.top + r.height / 2) {
+                targetBefore = sib;
+                break;
+            }
+        }
+        if (targetBefore) {
+            if (row.nextSibling !== targetBefore) {
+                list.insertBefore(row, targetBefore);
+                if (navigator.vibrate) navigator.vibrate(6);
+            }
+        } else if (list.lastElementChild !== row) {
+            list.appendChild(row);
+            if (navigator.vibrate) navigator.vibrate(6);
+        }
+    };
+
+    const onEnd = function () {
+        if (!_cfDragActive) return;
+        _cfDragActive = false;
+        handleEl.removeEventListener('pointermove', onMove);
+        handleEl.removeEventListener('pointerup', onEnd);
+        handleEl.removeEventListener('pointercancel', onEnd);
+        handleEl.removeEventListener('lostpointercapture', onEnd);
+        try { handleEl.releasePointerCapture(ev.pointerId); } catch (_) {}
+        document.body.classList.remove('cf-dragging-body');
+        if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+        row.classList.remove('is-placeholder');
+        const ordered = [...list.querySelectorAll('.cf-drag-row')].map(el => el.dataset.key).filter(Boolean);
+        _childModalCtx.cfg = reorderFieldInSection(_childModalCtx.cfg, _activeChildFormSec, ordered).cfg;
+    };
+
+    handleEl.addEventListener('pointermove', onMove);
+    handleEl.addEventListener('pointerup', onEnd);
+    handleEl.addEventListener('pointercancel', onEnd);
+    handleEl.addEventListener('lostpointercapture', onEnd);
+}
+
+function cfMoveField(key, dir) {
+    _childModalCtx.cfg = moveFieldInSection(_childModalCtx.cfg, _activeChildFormSec, key, dir).cfg;
+    renderChildModalView();
+}
+
+function cfHideField(key) {
+    const res = hideFieldInCfg(_childModalCtx.cfg, key);
+    if (res.error) { toast(res.error, 'warning'); return; }
+    _childModalCtx.cfg = res.cfg;
+    renderChildModalView();
+}
+
+function cfRestoreField(key) {
+    _childModalCtx.cfg = restoreFieldInCfg(_childModalCtx.cfg, key).cfg;
+    renderChildModalView();
+}
+
+function cfHideSection(secId) {
+    const res = hideSectionInCfg(_childModalCtx.cfg, secId);
+    if (res.error) { toast(res.error, 'warning'); return; }
+    _childModalCtx.cfg = res.cfg;
+    _activeChildFormSec = 'child';
+    renderChildModalView();
+}
+
+function cfRestoreSection(secId) {
+    _childModalCtx.cfg = restoreSectionInCfg(_childModalCtx.cfg, secId).cfg;
+    _activeChildFormSec = secId;
+    renderChildModalView();
 }
 
 function updateSizePreview() {
-    document.getElementById('cf_sizePreview').textContent = sizeFromHeight(document.getElementById('cf_heightCm').value) || '—';
+    const el = document.getElementById('cf_sizePreview');
+    const ht = document.getElementById('cf_heightCm');
+    if (el && ht) el.textContent = sizeFromHeight(ht.value) || '—';
 }
 
-async function openChildModal(editId) {
+async function openChildModal(editId, initialSection) {
+    const cfg = await loadChildSchemaConfig();
     const existing = editId ? (await dbGetAll('children')).find(x => x.id === editId) : null;
-    openModal(existing ? 'Edit child' : 'Add child', childFormBody(existing ? normalizeChild(existing) : null),
-        '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveChild(' + (editId ? '\'' + editId + '\'' : '') + ')">Save</button>');
+    _activeChildFormSec = initialSection || 'child';
+    _childModalCtx = {
+        editId: editId || '',
+        templateMode: false,
+        draft: existing ? normalizeChild(existing) : { status: 'active', level: 'experienced', nearUnits: [], custom: {}, consent: { given: false, date: '' } },
+        cfg: cfg
+    };
+    renderChildModalView();
 }
 
-const FORM_TEXT_FIELDS = ['serverId', 'name', 'dob', 'class', 'school', 'phone1', 'phone2', 'fatherName', 'motherName', 'unit', 'joinedUnder', 'joinedOn', 'notes', 'level', 'status'];
+const FORM_TEXT_FIELDS = ['serverId', 'name', 'dob', 'class', 'school', 'phone1', 'phone2', 'fatherName', 'fatherJob', 'motherName', 'motherJob', 'unit', 'joinedUnder', 'joinedOn', 'notes', 'level', 'status'];
 
-/** Read the form into a record. Returns { data, error }. */
+/** Read the form into a record (safely preserves hidden fields & reads custom fields). Returns { data, error }. */
 function readChildForm(previous) {
-    const data = {};
-    FORM_TEXT_FIELDS.forEach(f => { data[f] = document.getElementById('cf_' + f).value.trim(); });
-    data.nearUnits = document.getElementById('cf_nearUnits').value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3);
-    data.heightCm = document.getElementById('cf_heightCm').value;
-    if (previous && previous.consent) data.consent = previous.consent;
-    data.serverId = data.serverId.toUpperCase();
+    const prev = previous || {};
+    const data = { custom: Object.assign({}, prev.custom || {}) };
+    FORM_TEXT_FIELDS.forEach(f => {
+        const el = document.getElementById('cf_' + f);
+        data[f] = el ? el.value.trim() : (prev[f] || '');
+    });
+    const nuEl = document.getElementById('cf_nearUnits');
+    data.nearUnits = nuEl ? nuEl.value.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3) : (prev.nearUnits || []);
+    const htEl = document.getElementById('cf_heightCm');
+    data.heightCm = htEl ? htEl.value : (prev.heightCm || '');
+    getActiveCustomFields(getChildSchemaSync()).forEach(cf => {
+        const el = document.getElementById('cf_custom_' + cf.key);
+        if (el) data.custom[cf.key] = el.value.trim();
+    });
+    if (prev.consent) data.consent = prev.consent;
+    data.serverId = String(data.serverId || '').toUpperCase();
     if (!data.name) return { error: 'Please enter the name' };
     if (!data.phone1) return { error: 'Please enter the parent\'s phone number' };
     if (!/^[+\d][\d\s-]{7,}$/.test(data.phone1)) return { error: 'The phone number does not look right' };
@@ -8837,6 +9951,65 @@ function profileSection(title, rows) {
     return body ? '<div class="profile-section"><div class="ps-title">' + title + '</div>' + body + '</div>' : '';
 }
 
+let _activeProfileTab = 'overview';
+
+function switchProfileTab(tab) {
+    _activeProfileTab = tab || 'overview';
+    document.querySelectorAll('#pf2Tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    document.querySelectorAll('.pf2-pane').forEach(el => {
+        el.style.display = (el.dataset.tab === tab) ? 'block' : 'none';
+    });
+}
+
+function editChildFromProfile(id) {
+    const secMap = { overview: 'child', family: 'family', parish: 'parish' };
+    const targetSec = secMap[_activeProfileTab] || _activeProfileTab || 'child';
+    closeModal();
+    openChildModal(id, targetSec);
+}
+
+/** Safe 'Hide Server' / 'Restore Server' (never erases attendance history or backups). */
+async function toggleHideChild(id) {
+    const all = await dbGetAll('children');
+    const raw = all.find(x => x.id === id);
+    if (!raw) return;
+    const c = normalizeChild(raw);
+    const isHidden = c.status === 'archived';
+    const ok = await askConfirm(
+        isHidden
+            ? 'Restore ' + c.name + ' back to Active servers?'
+            : 'Hide ' + c.name + ' from active lists?\n\nAll attendance records and backup history will stay completely safe and can be restored anytime.',
+        { danger: false, okLabel: isHidden ? 'Restore' : 'Hide' }
+    );
+    if (!ok) return;
+    c.status = isHidden ? 'active' : 'archived';
+    await dbPut('children', c);
+    await auditLog(isHidden ? 'RESTORE_CHILD' : 'HIDE_CHILD', (isHidden ? 'Restored ' : 'Hidden ') + c.name);
+    toast(c.name + (isHidden ? ' restored to Active' : ' hidden (data kept safe)'), 'success');
+    closeModal();
+    renderChildrenTable();
+}
+
+function pf2Row(label, value) {
+    if (!value) return '';
+    return '<div class="pf2-row"><span class="pf2-lbl">' + esc(label) + '</span><span class="pf2-val">' + esc(value) + '</span></div>';
+}
+
+function pf2PhoneRow(label, num) {
+    if (!num) return '';
+    const d = String(num).replace(/\D/g, '').slice(-10);
+    const acts = d.length >= 10
+        ? '<span class="pf2-qacts">' +
+            '<a class="pf2-qbtn" href="tel:+91' + d + '" title="Call ' + esc(label) + '" aria-label="Call">' +
+              '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>' +
+            '</a>' +
+            '<a class="pf2-qbtn is-wa" href="https://wa.me/91' + d + '" target="_blank" rel="noopener" title="WhatsApp ' + esc(label) + '" aria-label="WhatsApp">' +
+              '<svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg>' +
+            '</a></span>'
+        : '';
+    return '<div class="pf2-row"><span class="pf2-lbl">' + esc(label) + '</span><span class="pf2-val pf2-phone-v"><span class="tnum">' + esc(num) + '</span>' + acts + '</span></div>';
+}
+
 async function openProfile(id) {
     const raw = (await dbGetAll('children')).find(x => x.id === id);
     if (!raw) return;
@@ -8844,36 +10017,107 @@ async function openProfile(id) {
     const age = getAge(c.dob), mass = attendance.filter(a => a.cid === id && a.type === 'mass'), meet = attendance.filter(a => a.cid === id && a.type === 'meeting');
     const massPresent = mass.filter(a => a.status === 'present').length, meetPresent = meet.filter(a => a.status === 'present').length;
     const bars = monthlyMassPercentages(attendance, id, 6).map(s => {
-        const h = Math.max(2, s.pct / 100 * 28), col = s.pct >= 75 ? 'var(--present)' : s.pct >= 50 ? 'var(--late)' : 'var(--absent)';
-        return '<div class="spark-col"><div class="sbar" style="height:' + h + 'px;background:' + col + '"></div><span>' + s.label + '</span></div>';
+        const h = Math.max(3, Math.round(s.pct / 100 * 28)), col = s.pct >= 75 ? 'var(--present-mid)' : s.pct >= 50 ? 'var(--late-mid)' : 'var(--absent-mid)';
+        return '<div class="pf2-spark-col"><div class="pf2-spark-bar" style="height:' + h + 'px;background:' + col + '"></div><span>' + s.label + '</span></div>';
     }).join('');
     const size = sizeFromHeight(c.heightCm), birthday = nextBirthday(c.dob, new Date());
-    const phone = esc(c.phone1);
-    const phoneRowHtml = (lbl, num) => {
-        if (!num) return '';
-        const d = String(num).replace(/\D/g, '').slice(-10);
-        const actions = d.length >= 10
-            ? '<span class="phone-quick-links"><a href="tel:+91' + d + '" title="Call">📞</a><a href="https://wa.me/91' + d + '" target="_blank" rel="noopener" title="WhatsApp">💬</a></span>'
-            : '';
-        return '<div class="profile-row"><span class="pr-l">' + esc(lbl) + '</span><span class="pr-v">' + esc(num) + actions + '</span></div>';
-    };
+    const lvlTag = c.level === 'senior' ? 'Senior' : (c.level === 'experienced' ? 'Senior · Exp' : 'Junior');
+    const lvlCls = c.level === 'beginner' ? 'is-jr' : 'is-sr';
+    const metaBits = [c.serverId || '', c.class ? 'Class ' + c.class : '', age !== null ? age + 'y' : ''].filter(Boolean).join(' · ');
+
+    const cfg = getChildSchemaSync();
+    const customRowsFor = secId => getFieldsForSection(secId, cfg, false)
+        .filter(f => f.custom && c.custom && c.custom[f.key])
+        .map(f => pf2Row(f.label, f.type === 'date' ? formatDate(c.custom[f.key]) : c.custom[f.key]))
+        .join('');
+
+    const phonesHtml = pf2PhoneRow('Phone 1', c.phone1) + (!isFieldHidden('phone2', cfg) ? pf2PhoneRow('Phone 2', c.phone2) : '');
+    const ovInfoHtml = [
+        birthday ? pf2Row('Birthday', formatDate(c.dob) + ' · ' + daysLabel(birthday.days)) : pf2Row('Date of birth', formatDate(c.dob)),
+        !isFieldHidden('school', cfg) ? pf2Row('School', c.school) : '',
+        !isFieldHidden('heightCm', cfg) ? pf2Row('Uniform', [c.heightCm ? c.heightCm + ' cm' : '', size ? 'Size ' + size : ''].filter(Boolean).join(' · ')) : '',
+        customRowsFor('child'),
+        customRowsFor('serving')
+    ].join('');
+
+    const famInfoHtml = [
+        pf2PhoneRow('Parent phone', c.phone1),
+        !isFieldHidden('phone2', cfg) ? pf2PhoneRow('Second phone', c.phone2) : '',
+        !isFieldHidden('fatherName', cfg) ? pf2Row('Father', c.fatherName) : '',
+        !isFieldHidden('fatherJob', cfg) ? pf2Row('Father\'s job', c.fatherJob) : '',
+        !isFieldHidden('motherName', cfg) ? pf2Row('Mother', c.motherName) : '',
+        !isFieldHidden('motherJob', cfg) ? pf2Row('Mother\'s job', c.motherJob) : '',
+        customRowsFor('family')
+    ].join('');
+
+    const parInfoHtml = [
+        pf2Row('Prayer unit', c.unit),
+        !isFieldHidden('nearUnits', cfg) ? pf2Row('Nearby units', (c.nearUnits || []).join(', ')) : '',
+        !isFieldHidden('joinedUnder', cfg) ? pf2Row('Joined during', c.joinedUnder) : '',
+        !isFieldHidden('joinedOn', cfg) ? pf2Row('Joined on', formatDate(c.joinedOn)) : '',
+        pf2Row('Level', (LEVELS.find(l => l[0] === c.level) || ['', ''])[1]),
+        !isFieldHidden('notes', cfg) ? pf2Row('Notes', c.notes) : '',
+        customRowsFor('parish')
+    ].join('');
+
+    const customSecTabs = getVisibleSections(cfg).filter(s => !s.builtIn).map(s => ({
+        sec: s,
+        html: customRowsFor(s.id)
+    })).filter(x => x.html);
+
+    const hideBtnHtml = '<button type="button" class="btn btn-secondary btn-block mt-12" style="color:' + (c.status === 'archived' ? 'var(--present)' : 'var(--absent)') + '" onclick="toggleHideChild(\'' + id + '\')">' +
+        (c.status === 'archived' ? 'Restore Server to Active' : 'Hide Server (Keep Data Safe)') + '</button>';
+
     const body =
-        '<div class="profile-hero"><div class="avatar avatar-lg">' + esc(childInitials(c.name)) + '</div><div class="profile-hero-info"><div class="profile-hero-name">' + esc(c.name) + '</div>' +
-        '<div class="profile-hero-chips"><span class="chip chip-id">' + esc(c.serverId || '—') + '</span>' + (age !== null ? '<span class="chip ' + ageChipClass(age) + '">' + age + 'y</span>' : '') +
-        (c.class ? '<span class="chip chip-gray">Class ' + esc(c.class) + '</span>' : '') + '<span class="chip ' + statusChipClass(c.status) + '">' + CHILD_STATUS_LABEL[c.status] + '</span></div></div></div>' +
-        '<div class="profile-stat-row"><div class="psb"><div class="psb-val">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="psb-label">Mass att.</div></div>' +
-        '<div class="psb"><div class="psb-val">' + presentStreak(attendance, id) + '</div><div class="psb-label">In a row</div></div>' +
-        '<div class="psb"><div class="psb-val">' + (meet.length ? Math.round(meetPresent / meet.length * 100) + '%' : '—') + '</div><div class="psb-label">Meetings</div></div></div>' +
-        '<div class="sparkline">' + bars + '</div>' +
-        '<div class="profile-actions">' + (phone ? '<a class="btn btn-sm btn-secondary" href="tel:' + phone + '">Call</a><button class="btn btn-sm btn-secondary" onclick="openMessagePicker(\'' + id + '\')">WhatsApp</button>' : '') +
-        '<button class="btn btn-sm btn-secondary" onclick="openLeaveFor(\'' + id + '\')">Leave</button><button class="btn btn-sm btn-primary" onclick="closeModal();openChildModal(\'' + id + '\')">Edit</button></div>' +
-        profileSection('Contact', [phoneRowHtml('Parent phone', c.phone1), phoneRowHtml('Second phone', c.phone2), profileRow('Father', c.fatherName), profileRow('Mother', c.motherName)]) +
-        profileSection('Personal', [profileRow('Date of birth', formatDate(c.dob)), birthday ? profileRow('Next birthday', daysLabel(birthday.days) + ' (turns ' + birthday.turning + ')') : '', profileRow('School', c.school)]) +
-        profileSection('Parish', [profileRow('Unit', c.unit), profileRow('Nearby units', c.nearUnits.join(', ')), profileRow('Joined during', c.joinedUnder), profileRow('Joined on', formatDate(c.joinedOn)), profileRow('Level', (LEVELS.find(l => l[0] === c.level) || [])[1])]) +
-        profileSection('Uniform', [profileRow('Height', c.heightCm ? c.heightCm + ' cm' : ''), profileRow('Size', size)]) +
-        profileSection('Notes', [profileRow('', c.notes)]) +
-        '<div class="divider"></div><button type="button" class="hold-delete-btn" id="holdDelBtn" onpointerdown="startHoldDel(event,\'' + id + '\')" onpointerup="cancelHoldDel()" onpointerleave="cancelHoldDel()" onpointercancel="cancelHoldDel()" oncontextmenu="return false"><span class="hold-prog"></span><span class="hold-label" id="holdDelLbl">Hold 3s to delete</span></button>';
-    openModal('Child profile', body);
+        '<div class="pf2-head">' +
+          '<div class="pf2-avatar">' + esc(childInitials(c.name)) + '</div>' +
+          '<div class="pf2-head-info">' +
+            '<div class="pf2-name">' + esc(c.name) + '</div>' +
+            '<div class="pf2-meta">' +
+              (metaBits ? '<span>' + esc(metaBits) + '</span>' : '') +
+              '<span class="pf2-badge ' + lvlCls + '">' + lvlTag + '</span>' +
+              '<span class="chip ' + statusChipClass(c.status) + '" style="padding:1px 7px;font-size:10.5px">' + CHILD_STATUS_LABEL[c.status] + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="pf2-tabs' + (customSecTabs.length ? ' is-scroll' : '') + '" id="pf2Tabs" role="tablist">' +
+          '<button type="button" class="on" data-tab="overview" onclick="switchProfileTab(\'overview\')">Overview</button>' +
+          '<button type="button" data-tab="family" onclick="switchProfileTab(\'family\')">Family</button>' +
+          '<button type="button" data-tab="parish" onclick="switchProfileTab(\'parish\')">Parish</button>' +
+          customSecTabs.map(x => '<button type="button" data-tab="' + esc(x.sec.id) + '" onclick="switchProfileTab(\'' + esc(x.sec.id) + '\')">' + esc(x.sec.label) + '</button>').join('') +
+        '</div>' +
+
+        '<div id="pf2Tab-overview" data-tab="overview" class="pf2-pane">' +
+          '<div class="pf2-card">' +
+            '<div class="pf2-stats">' +
+              '<div class="pf2-st"><div class="pf2-st-v is-green">' + (mass.length ? Math.round(massPresent / mass.length * 100) + '%' : '—') + '</div><div class="pf2-st-l">Mass</div></div>' +
+              '<div class="pf2-st"><div class="pf2-st-v">' + presentStreak(attendance, id) + '</div><div class="pf2-st-l">In a row</div></div>' +
+              '<div class="pf2-st"><div class="pf2-st-v">' + (meet.length ? Math.round(meetPresent / meet.length * 100) + '%' : '—') + '</div><div class="pf2-st-l">Meetings</div></div>' +
+            '</div>' +
+            '<div class="pf2-spark">' + bars + '</div>' +
+          '</div>' +
+          (phonesHtml ? '<div class="pf2-card pf2-list">' + phonesHtml + '</div>' : '') +
+          (ovInfoHtml ? '<div class="pf2-card pf2-list">' + ovInfoHtml + '</div>' : '') +
+        '</div>' +
+
+        '<div id="pf2Tab-family" data-tab="family" class="pf2-pane" style="display:none">' +
+          (famInfoHtml ? '<div class="pf2-card pf2-list">' + famInfoHtml + '</div>' : '<div class="text-sm text-muted" style="text-align:center;padding:16px 0">No family details added yet. Tap Edit to add them.</div>') +
+        '</div>' +
+
+        '<div id="pf2Tab-parish" data-tab="parish" class="pf2-pane" style="display:none">' +
+          (parInfoHtml ? '<div class="pf2-card pf2-list">' + parInfoHtml + '</div>' : '<div class="text-sm text-muted" style="text-align:center;padding:16px 0">No parish details added yet.</div>') +
+          hideBtnHtml +
+        '</div>' +
+        customSecTabs.map(x => '<div id="pf2Tab-' + esc(x.sec.id) + '" data-tab="' + esc(x.sec.id) + '" class="pf2-pane" style="display:none"><div class="pf2-card pf2-list">' + x.html + '</div></div>').join('');
+
+    _activeProfileTab = 'overview';
+    const footer =
+        '<button type="button" class="btn btn-secondary" onclick="openLeaveFor(\'' + id + '\')">Leave</button>' +
+        (c.phone1 ? '<button type="button" class="btn btn-secondary" onclick="openMessagePicker(\'' + id + '\')">Message</button>' : '') +
+        '<button type="button" class="btn btn-primary" onclick="editChildFromProfile(\'' + id + '\')">Edit</button>';
+
+    openModal('Server Profile', body, footer);
 }
 
 /** Open the dedicated Leave screen with this child already selected. */
@@ -9155,9 +10399,9 @@ function renderDynamicRulesLists() {
         mcBox.innerHTML = mKeys.length
             ? mKeys.map(k => {
                 const p = k.split('|');
-                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">⛪ ' + esc((p[0] || '').slice(0, 3)) + ' ' + esc(p[1] || '') + ' — <b>Min ' + _editRules.massCapacities[k] + '</b> servers</span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveMassCap(\'' + esc(k) + '\')">✕</button></div>';
+                return '<div class="ar-rule-row"><span class="ar-rule-txt">' + esc((p[0] || '').slice(0, 3)) + ' ' + esc(p[1] || '') + ' · <b>Min ' + _editRules.massCapacities[k] + '</b></span><button type="button" class="ar-rule-del" aria-label="Remove" onclick="arRemoveMassCap(\'' + esc(k) + '\')">✕</button></div>';
             }).join('')
-            : '<div class="text-sm text-muted">All Masses use the default minimum above.</div>';
+            : '<div class="ar-rule-empty">All Masses use the default minimum.</div>';
     }
     /* 2. Dynamic Class Weekly & Morning/Night Timing Rules */
     const cqBox = document.getElementById('ar_classList');
@@ -9167,11 +10411,11 @@ function renderDynamicRulesLists() {
             ? keys.map(k => {
                 const cr = normalizeClassRule(_editRules.classQuotas[k], _editRules.defaultQuota);
                 const sub = (cr.minMorning || cr.minNight)
-                    ? ' <span class="text-muted">(' + [cr.minMorning ? '☀≥' + cr.minMorning : '', cr.minNight ? '🌙≥' + cr.minNight : ''].filter(Boolean).join(' · ') + ')</span>'
+                    ? ' <span class="text-muted">(' + [cr.minMorning ? 'AM ≥ ' + cr.minMorning : '', cr.minNight ? 'PM ≥ ' + cr.minNight : ''].filter(Boolean).join(' · ') + ')</span>'
                     : '';
-                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">Class ' + esc(k) + ' · Max ' + cr.max + '/wk' + sub + '</span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveClassRule(\'' + esc(k) + '\')">✕</button></div>';
+                return '<div class="ar-rule-row"><span class="ar-rule-txt"><b>Class ' + esc(k) + '</b> · Max ' + cr.max + '/wk' + sub + '</span><button type="button" class="ar-rule-del" aria-label="Remove" onclick="arRemoveClassRule(\'' + esc(k) + '\')">✕</button></div>';
             }).join('')
-            : '<div class="text-sm text-muted">No custom class rules yet. Add any class above.</div>';
+            : '<div class="ar-rule-empty">No custom class rules added yet.</div>';
     }
     /* 3. Dynamic Mandatory Mass Rules List */
     const mrBox = document.getElementById('ar_mandList');
@@ -9180,9 +10424,9 @@ function renderDynamicRulesLists() {
             ? _editRules.mandatoryRules.map((m, i) => {
                 const ch = _editRuleChildren.find(c => c.id === m.cid);
                 const cname = ch ? ch.name : '(removed child)';
-                return '<div class="checklist-item" style="padding:7px 10px;margin-bottom:5px"><span class="checklist-name">' + esc(m.day.slice(0, 3)) + ' ' + esc(m.mt) + ' · <b>' + esc(cname) + '</b></span><button type="button" class="btn btn-ghost btn-sm" style="min-height:28px;padding:2px 8px;color:var(--absent)" onclick="arRemoveMandRule(' + i + ')">✕</button></div>';
+                return '<div class="ar-rule-row"><span class="ar-rule-txt">' + esc(m.day.slice(0, 3)) + ' ' + esc(m.mt) + ' · <b>' + esc(cname) + '</b></span><button type="button" class="ar-rule-del" aria-label="Remove" onclick="arRemoveMandRule(' + i + ')">✕</button></div>';
             }).join('')
-            : '<div class="text-sm text-muted">No mandatory server rules yet.</div>';
+            : '<div class="ar-rule-empty">No mandatory server rules added yet.</div>';
     }
 }
 
@@ -9249,39 +10493,52 @@ async function openAssignRulesModal() {
     massDays(masses).forEach(d => (masses[d] || []).forEach(t => massOpts.push('<option value="' + esc(d + '|' + t) + '">' + esc(d.slice(0, 3) + ' ' + t) + '</option>')));
     const childOpts = _editRuleChildren.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.class ? ' (Cl ' + esc(c.class) + ')' : '') + '</option>').join('');
 
-    let body = '<div class="text-sm text-muted mb-10">Set default minimum servers, custom minimums per Mass, dynamic class Morning/Night goals, and mandatory servers.</div>';
-    body += '<div class="form-row">' +
-        formGroup('ar_defCap', 'Default Min / Mass', '<input class="form-input" id="ar_defCap" type="number" min="1" max="12" value="' + _editRules.defaultCapacity + '">') +
-        formGroup('ar_defQ', 'Default Max / Week', '<input class="form-input" id="ar_defQ" type="number" min="1" max="14" value="' + _editRules.defaultQuota + '">') +
-        '</div>';
+    let body = '<div class="ar-card">' +
+        '<div class="ar-card-hdr">Default Limits</div>' +
+        '<div class="ar-grid-2">' +
+          '<div class="ar-field"><label for="ar_defCap">Min Servers / Mass</label><input class="form-input" id="ar_defCap" type="number" min="1" max="12" value="' + _editRules.defaultCapacity + '"></div>' +
+          '<div class="ar-field"><label for="ar_defQ">Max Masses / Week</label><input class="form-input" id="ar_defQ" type="number" min="1" max="14" value="' + _editRules.defaultQuota + '"></div>' +
+        '</div></div>';
 
-    body += '<div class="form-section">Mass-Specific Minimum Servers</div>' +
-        '<div class="flex gap-6 mb-8" style="align-items:center">' +
-        '<select class="form-select" id="ar_capSlot" style="flex:1"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
-        '<input class="form-input" id="ar_capMin" type="number" min="1" max="12" value="4" style="width:66px" title="Min servers">' +
-        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMassCap()">+ Add</button></div>' +
-        '<div id="ar_massCapList" class="mb-10"></div>';
+    body += '<div class="ar-card">' +
+        '<div class="ar-card-hdr">Mass-Specific Minimums</div>' +
+        '<div class="ar-add-row">' +
+          '<select class="form-select" id="ar_capSlot" style="flex:1;min-width:0"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
+          '<input class="form-input" id="ar_capMin" type="number" min="1" max="12" value="4" style="width:64px;text-align:center" aria-label="Min servers">' +
+          '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMassCap()">+ Add</button>' +
+        '</div>' +
+        '<div id="ar_massCapList" class="ar-list"></div></div>';
 
-    body += '<div class="form-section">Class Weekly &amp; Timing Rules (AM / PM)</div>' +
-        '<div class="flex gap-6 mb-6" style="align-items:center;flex-wrap:wrap">' +
-        '<select class="form-select" id="ar_newClass" style="flex:1;min-width:100px"><option value="">Class…</option>' + allClasses.map(c => '<option value="' + esc(c) + '">Class ' + esc(c) + '</option>').join('') + '</select>' +
-        '<input class="form-input" id="ar_newClassMax" type="number" min="0" max="14" value="3" style="width:62px" title="Max Masses/week" placeholder="Max">' +
-        '<input class="form-input" id="ar_newClassAM" type="number" min="0" max="7" value="1" style="width:62px" title="Min Morning (AM)" placeholder="☀AM">' +
-        '<input class="form-input" id="ar_newClassPM" type="number" min="0" max="7" value="1" style="width:62px" title="Min Night (PM)" placeholder="🌙PM">' +
-        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddClassRule()">+ Add</button></div>' +
-        '<div class="text-sm text-muted mb-6" style="font-size:11px">Fields: Class · Max/wk · ☀ Min Morning · 🌙 Min Night</div>' +
-        '<div id="ar_classList" class="mb-10"></div>';
+    body += '<div class="ar-card">' +
+        '<div class="ar-card-hdr">Class Weekly &amp; Timing Rules</div>' +
+        '<div class="ar-add-row mb-8">' +
+          '<select class="form-select" id="ar_newClass" style="flex:1;min-width:0"><option value="">Select Class…</option>' + allClasses.map(c => '<option value="' + esc(c) + '">Class ' + esc(c) + '</option>').join('') + '</select>' +
+          '<button type="button" class="btn btn-sm btn-primary" onclick="arAddClassRule()">+ Add</button>' +
+        '</div>' +
+        '<div class="ar-grid-3">' +
+          '<div class="ar-field"><label for="ar_newClassMax">Max / wk</label><input class="form-input" id="ar_newClassMax" type="number" min="0" max="14" value="3"></div>' +
+          '<div class="ar-field"><label for="ar_newClassAM">Min AM</label><input class="form-input" id="ar_newClassAM" type="number" min="0" max="7" value="1"></div>' +
+          '<div class="ar-field"><label for="ar_newClassPM">Min PM</label><input class="form-input" id="ar_newClassPM" type="number" min="0" max="7" value="1"></div>' +
+        '</div>' +
+        '<div id="ar_classList" class="ar-list"></div></div>';
 
-    body += '<div class="form-section">Mandatory Servers for Specific Masses</div>' +
-        '<div class="flex gap-6 mb-8" style="align-items:center;flex-wrap:wrap">' +
-        '<select class="form-select" id="ar_mandSlot" style="flex:1;min-width:120px"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
-        '<select class="form-select" id="ar_mandChild" style="flex:1.2;min-width:130px"><option value="">Select Child…</option>' + childOpts + '</select>' +
-        '<button type="button" class="btn btn-sm btn-primary" onclick="arAddMandRule()">+ Add</button></div>' +
-        '<div id="ar_mandList" class="mb-10"></div>';
+    body += '<div class="ar-card">' +
+        '<div class="ar-card-hdr">Mandatory Servers</div>' +
+        '<div class="ar-grid-2 mb-8">' +
+          '<select class="form-select" id="ar_mandSlot"><option value="">Select Mass…</option>' + massOpts.join('') + '</select>' +
+          '<select class="form-select" id="ar_mandChild"><option value="">Select Server…</option>' + childOpts + '</select>' +
+        '</div>' +
+        '<button type="button" class="btn btn-sm btn-secondary btn-block" onclick="arAddMandRule()">+ Add Mandatory Server</button>' +
+        '<div id="ar_mandList" class="ar-list"></div></div>';
 
-    body += formGroup('ar_rot', 'Rotation Frequency', '<select class="form-select" id="ar_rot"><option value="weekly"' + (_editRules.rotationMode === 'weekly' ? ' selected' : '') + '>Weekly Rotation</option><option value="monthly"' + (_editRules.rotationMode === 'monthly' ? ' selected' : '') + '>Monthly Rotation</option></select>');
+    body += '<div class="ar-card" style="margin-bottom:0">' +
+        '<div class="ar-card-hdr">Rotation Frequency</div>' +
+        '<select class="form-select" id="ar_rot">' +
+          '<option value="weekly"' + (_editRules.rotationMode === 'weekly' ? ' selected' : '') + '>Weekly Rotation</option>' +
+          '<option value="monthly"' + (_editRules.rotationMode === 'monthly' ? ' selected' : '') + '>Monthly Rotation</option>' +
+        '</select></div>';
 
-    openModal('Smart Assignment Rules', body, '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveAssignRules()">Save Rules</button>');
+    openModal('Assignment Rules', body, '<button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="button" class="btn btn-primary" onclick="saveAssignRules()">Save Rules</button>');
     renderDynamicRulesLists();
 }
 
@@ -9375,9 +10632,57 @@ async function renderAssignments() {
         h += '<div class="warn-note">This Mass needs ' + SERVERS_PER_MASS + ' servers (Prayer, Lekhanam, Dhoopam). ' + (SERVERS_PER_MASS - assigned.length) + ' more to add.</div>';
     if (assigned.length && !hasExperiencedServer(assigned, children))
         h += '<div class="warn-note">No Experienced or Senior server is assigned to this Mass yet.</div>';
-    h += '<button class="btn btn-primary btn-block mt-12" onclick="openBulkAssign()">+ Add Servers</button>';
+    h += '<div class="data-grid-2 mt-12">' +
+        '<button type="button" class="btn btn-primary" onclick="openBulkAssign()">+ Add Servers</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="openSubstituteFinder()">Find Substitute</button>' +
+        '</div>';
     h += '</div>';
     document.getElementById('assignmentContent').innerHTML = h + renderNextDuties(children, assignments) + sundayLeaveHTML + conflictsHTML + await renderCoverage(assignments);
+}
+
+/** Quick Substitute Finder: ranks active servers free on assignDay, not on leave, lowest weekly duty first. */
+async function openSubstituteFinder() {
+    if (!assignDay || !assignTime) { toast('Select a weekday and Mass time first', 'warning'); return; }
+    const [childrenRaw, assignments, attendance] = await Promise.all([
+        dbGetAll('children'), dbGetAll('assignments'), dbGetAll('attendance')
+    ]);
+    const children = childrenRaw.map(normalizeChild).filter(c => c.status === 'active');
+    const counts = dutyCountMap(assignments);
+    const sameDayTaken = new Set(assignments.filter(a => a.day === assignDay).map(a => a.cid));
+    const nextIso = typeof nextDateISOForWeekday === 'function' ? nextDateISOForWeekday(assignDay, new Date()) : '';
+    const onLeave = new Set(attendance.filter(a => a.type === 'mass' && a.status === 'leave' && a.date === nextIso).map(a => a.cid));
+
+    const candidates = children
+        .filter(c => !sameDayTaken.has(c.id) && !onLeave.has(c.id))
+        .sort((a, b) => (counts[a.id] || 0) - (counts[b.id] || 0) || (['senior', 'experienced'].includes(b.level) ? 1 : 0) - (['senior', 'experienced'].includes(a.level) ? 1 : 0) || a.name.localeCompare(b.name))
+        .slice(0, 8);
+
+    let body = '<div class="text-sm text-muted mb-10">Best available substitutes for <b>' + esc(assignDay) + ' · ' + esc(assignTime) + '</b> (free all day, not on leave, lowest weekly duties):</div>';
+    if (!candidates.length) {
+        body += '<div class="empty-state">No unassigned servers are free on ' + esc(assignDay) + '.</div>';
+    } else {
+        body += candidates.map(c =>
+            '<div class="ar-rule-row" style="margin-bottom:6px">' +
+              '<div style="min-width:0;flex:1"><div style="font-size:13px;font-weight:700;color:var(--t1)">' + esc(c.name) + dutyChip(counts, c.id) + '</div>' +
+              '<div style="font-size:11px;color:var(--t3)">' + [c.class ? 'Class ' + esc(c.class) : '', esc(c.unit || ''), esc(c.level || '')].filter(Boolean).join(' · ') + '</div></div>' +
+              '<button type="button" class="btn btn-sm btn-primary" onclick="quickAssignSub(\'' + c.id + '\')">Assign</button>' +
+            '</div>'
+        ).join('');
+    }
+    openModal('Quick Substitute Finder', body, '<button type="button" class="btn btn-secondary" onclick="closeModal()">Close</button>');
+}
+
+async function quickAssignSub(cid) {
+    const assignments = await dbGetAll('assignments');
+    if (assignments.some(a => a.day === assignDay && a.mt === assignTime && a.cid === cid)) {
+        toast('Already assigned to this Mass', 'info');
+        return;
+    }
+    await dbPut('assignments', { id: uuid(), day: assignDay, mt: assignTime, cid: cid, isHeadBoy: false });
+    await auditLog('ASSIGN', 'Assigned substitute to ' + assignDay + ' ' + assignTime);
+    toast('Substitute assigned', 'success');
+    closeModal();
+    renderAssignments();
 }
 
 async function openBulkAssign() {
@@ -9835,20 +11140,38 @@ function setAttStatus(key, status) {
     attAfterChange();
 }
 
-/** "All present" / "All absent" for the date on screen only. Leave records from Leave Management are never changed. */
+/** "All present" / "All absent" / "Clear" for the date on screen only. Leave records from Leave Management are never changed. */
 function attMarkAllOnDate(status) {
     if (navigator.vibrate)
         navigator.vibrate(20);
     const iso = attFocusDateISO();
-    pushAttUndo(status === 'present' ? 'All Present (this date)' : 'All Absent (this date)');
+    const labelMap = { present: 'All Present (this date)', absent: 'All Absent (this date)', clear: 'Cleared (this date)' };
+    pushAttUndo(labelMap[status] || 'Bulk mark');
     let skipped = 0;
     regState.children.forEach(c => {
         const key = c.id + '_' + iso;
         if (regState.attMap[key] === 'leave') { skipped++; return; }
-        regState.attMap[key] = status;
+        regState.attMap[key] = (status === 'clear') ? '' : status;
     });
     attAfterChange();
-    toast((status === 'present' ? 'All marked Present ✅' : 'All marked Absent ✗') + (skipped ? ' — ' + skipped + ' on leave skipped' : ''), status === 'present' ? 'success' : 'warning');
+    const msg = status === 'present' ? 'All marked Present' : status === 'absent' ? 'All marked Absent' : 'Cleared this date';
+    toast(msg + (skipped ? ' — ' + skipped + ' on leave kept' : ''), status === 'present' ? 'success' : status === 'absent' ? 'warning' : 'info');
+}
+
+function shareDateAbsenteesWA() {
+    if (!regState || !regState.children) return;
+    const iso = attFocusDateISO();
+    const rows = [];
+    regState.children.forEach(c => {
+        const st = regState.attMap[c.id + '_' + iso] || '';
+        if (st === 'absent' || st === 'leave') {
+            rows.push({ cid: c.id, date: iso, mt: regState.mt, status: st });
+        }
+    });
+    const lbl = (typeof niceDate === 'function' ? niceDate(iso) : iso) + ' · ' + regState.mt;
+    if (typeof showAbsenceModal === 'function') {
+        showAbsenceModal(regState.children, rows, lbl);
+    }
 }
 
 function renderDateView() {
@@ -9864,20 +11187,24 @@ function renderDateView() {
     let p = 0, a = 0, l = 0, n = 0;
     children.forEach(c => { const s = attMap[c.id + '_' + iso] || ''; if (s === 'present') p++; else if (s === 'absent') a++; else if (s === 'leave') l++; else n++; });
     h += '<div class="att-sum" aria-live="polite">' +
-        '<span class="s-present" title="Present">P ' + p + '</span>' +
-        '<span class="s-absent" title="Absent">A ' + a + '</span>' +
-        '<span class="s-leave" title="Leave">L ' + l + '</span>' +
-        '<span class="s-none" title="Unmarked">U ' + n + '</span></div>';
+        '<span class="s-present" title="Present"><i class="att-dot-i"></i>P ' + p + '</span>' +
+        '<span class="s-absent" title="Absent"><i class="att-dot-i"></i>A ' + a + '</span>' +
+        '<span class="s-leave" title="Leave"><i class="att-dot-i"></i>L ' + l + '</span>' +
+        '<span class="s-none" title="Unmarked"><i class="att-dot-i"></i>U ' + n + '</span></div>';
     h += '<div class="bulk-mark-bar">' +
         '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">All P</button>' +
-        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">All A</button></div>';
+        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">All A</button>' +
+        '<button type="button" class="bulk-mark-btn bulk-clear" onclick="attMarkAllOnDate(\'clear\')">Clear</button></div>';
     children.forEach((c, ci) => {
         const key = c.id + '_' + iso, st = attMap[key] || '', duty = getDutyForCell(ci, children.length, focus, day);
         const btn = (status, label, text) => '<button type="button" class="att-btn s-' + status + (st === status ? ' on' : '') + '" aria-pressed="' + (st === status) + '" aria-label="' + esc(c.name) + ': ' + label + '" onclick="setAttStatus(\'' + key + '\',\'' + status + '\')">' + text + '</button>';
         h += '<div class="att-card"><div class="att-card-name">' + esc(c.name) + (duty ? '<span class="duty-letter duty-' + duty + '" title="' + dutyName[duty] + '">' + duty + '</span>' : '') + '</div>' +
             '<div class="att-btns">' + btn('present', 'Present', 'P') + btn('absent', 'Absent', 'A') + btn('leave', 'Leave', 'L') + '</div></div>';
     });
-    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">Save Register</button></div>';
+    h += '<div class="data-grid-2 mt-12">' +
+        '<button type="button" class="btn btn-primary" onclick="saveMassAtt()">Save Register</button>' +
+        '<button type="button" class="btn btn-secondary" onclick="shareDateAbsenteesWA()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg> Absentees</button>' +
+        '</div></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 
@@ -9920,10 +11247,10 @@ function renderRegister() {
         return { p, a, l };
     });
     h += '<div class="att-sum" aria-live="polite">' +
-        '<span class="s-present" title="Present">P ' + totP + '</span>' +
-        '<span class="s-absent" title="Absent">A ' + totA + '</span>' +
-        '<span class="s-leave" title="Leave">L ' + totL + '</span>' +
-        '<span class="s-none" title="Unmarked">U ' + totN + '</span></div>';
+        '<span class="s-present" title="Present"><i class="att-dot-i"></i>P ' + totP + '</span>' +
+        '<span class="s-absent" title="Absent"><i class="att-dot-i"></i>A ' + totA + '</span>' +
+        '<span class="s-leave" title="Leave"><i class="att-dot-i"></i>L ' + totL + '</span>' +
+        '<span class="s-none" title="Unmarked"><i class="att-dot-i"></i>U ' + totN + '</span></div>';
     // Clean borderless bulk action strip
     h += '<div class="bulk-mark-bar">';
     h += '<button type="button" class="bulk-mark-btn bulk-present" onclick="bulkMarkMass(\'present\')">All P</button>';
@@ -10561,7 +11888,7 @@ function syncReportModeUI() {
         perRow.style.display = (reportMode === 'weekly') ? 'none' : '';
     const mWrap = document.getElementById('reportMonthWrap');
     if (mWrap)
-        mWrap.style.display = (reportMode === 'yearly') ? 'none' : '';
+        mWrap.classList.toggle('is-hidden', reportMode === 'yearly');
     const pBtn = document.getElementById('repPrevMonthBtn');
     const nBtn = document.getElementById('repNextMonthBtn');
     if (pBtn) pBtn.style.display = (reportMode === 'weekly') ? 'none' : '';
@@ -11779,6 +13106,8 @@ function lrResolveRequest(item, masses) {
     return { ds, dObj, validDate, day, mt, knownMass };
 }
 
+let lrLastChecked = null;
+
 async function lrCheckNow() {
     if (lrChecking) return;
     if (!navigator.onLine) {
@@ -11789,7 +13118,7 @@ async function lrCheckNow() {
     const card = document.getElementById('lrCard'), listEl = document.getElementById('lrList'), btn = document.getElementById('lrCheckBtn');
     if (!card) return;
     if (!url) {
-        if (listEl) listEl.innerHTML = '<div class="text-sm text-muted">Not set up. Go to ⚙ Settings → Online Leave Requests.</div>';
+        if (listEl) listEl.innerHTML = '<div class="text-sm text-muted">Not set up. Go to Settings → Online Leave Requests.</div>';
         return;
     }
     lrChecking = true;
@@ -11797,6 +13126,7 @@ async function lrCheckNow() {
     try {
         const data = await lrFetchJSON(url + (url.includes('?') ? '&' : '?') + 'action=pending&key=' + encodeURIComponent(key));
         lrItems = Array.isArray(data.items) ? data.items : [];
+        lrLastChecked = Date.now();
         await lrRenderList();
         if (!lrItems.length) toast('No new requests', 'info');
         else toast(lrItems.length + ' pending request' + (lrItems.length === 1 ? '' : 's') + ' loaded', 'success');
@@ -11812,26 +13142,61 @@ async function lrCheckNow() {
 async function lrRenderList() {
     const listEl = document.getElementById('lrList');
     if (!listEl) return;
-    if (!lrItems.length) { listEl.innerHTML = '<div class="text-sm text-muted">No pending requests. Tap "Check now" to fetch from Google Sheet.</div>'; return; }
+    const stamp = lrLastChecked
+        ? '<div class="text-sm text-muted mb-8" style="font-size:11px">Last checked: ' + new Date(lrLastChecked).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + '</div>'
+        : '';
+    if (!lrItems.length) { listEl.innerHTML = stamp + '<div class="text-sm text-muted">No pending requests. Tap "Check now" to fetch from Google Sheet.</div>'; return; }
     const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
     const masses = await getMasses();
     const allAtt = await dbGetAll('attendance');
-    let h = '';
-    lrItems.forEach((item, i) => {
+    let h = stamp, matchedCount = 0;
+    const rowsHtml = lrItems.map((item, i) => {
         const child = lrMatchChild(item, children);
         const phoneOk = lrPhoneMatches(child, item.phone);
         const r = lrResolveRequest(item, masses);
         const dateNice = r.validDate ? niceDate(r.ds) : '(invalid date)';
         const alreadyLeave = !!(child && r.validDate && r.mt && allAtt.some(a => a.cid === child.id && a.date === r.ds && a.mt === r.mt && a.type === 'mass' && a.status === 'leave'));
         const canAccept = !!(child && r.validDate && r.mt);
-        h += '<div class="lr-item"><div class="lr-head"><span>' + esc(item.serverId || item.child || '(no ID)') + '</span>' +
+        if (canAccept) matchedCount++;
+        return '<div class="lr-item"><div class="lr-head"><span>' + esc(item.serverId || item.child || '(no ID)') + '</span>' +
             (child ? (phoneOk ? '<span class="lr-badge ok">Phone matches</span>' : '<span class="lr-badge warn">Phone does not match</span>') : '<span class="lr-badge warn">ID / name not found</span>') +
             (alreadyLeave ? ' <span class="lr-badge ok">Already on leave</span>' : '') + '</div>' +
             '<div class="lr-sub">' + (child ? 'Matched: ' + esc(child.name) + ' (' + esc(child.serverId || '—') + ') · ' : '') + esc(dateNice) + ' · ' + esc(r.day || '—') + ' ' + esc(r.mt || '(no time)') + (r.knownMass ? '' : ' ⚠ not in Mass schedule') + (item.reason ? ' · ' + esc(item.reason) : '') + '</div>' +
             '<div class="lr-actions"><button type="button" class="btn btn-secondary" onclick="lrReject(' + i + ')">Reject</button>' +
             '<button type="button" class="btn btn-primary" onclick="lrAccept(' + i + ')"' + (canAccept ? '' : ' disabled') + '>Accept</button></div></div>';
+    }).join('');
+    if (matchedCount >= 2) {
+        h += '<button type="button" class="btn btn-primary btn-sm btn-block mb-8" onclick="lrApproveAllMatched()">Approve All Matched (' + matchedCount + ')</button>';
+    }
+    listEl.innerHTML = h + rowsHtml;
+}
+
+async function lrApproveAllMatched() {
+    if (!lrItems.length) return;
+    const children = (await dbGetAll('children')).map(normalizeChild).filter(c => c.status === 'active');
+    const masses = await getMasses();
+    const ready = [];
+    lrItems.forEach((item, idx) => {
+        const child = lrMatchChild(item, children);
+        const r = lrResolveRequest(item, masses);
+        if (child && r.validDate && r.mt) ready.push({ idx, item, child, r });
     });
-    listEl.innerHTML = h;
+    if (!ready.length) { toast('No matched requests to approve', 'warning'); return; }
+    if (!(await askConfirm('Approve ' + ready.length + ' matched online leave request(s)?', { danger: false, okLabel: 'Approve All' })))
+        return;
+    const doneRows = new Set();
+    for (const entry of ready) {
+        const { item, child, r } = entry;
+        const auditText = 'Leave accepted online for ' + child.name + ' — ' + r.day + ' ' + r.mt + ' ' + r.ds + (item.reason ? ' (' + item.reason + ')' : '');
+        await lvApplyLeaveChanges(child, [{
+            ds: r.ds, mt: r.mt, day: r.day, month: r.dObj.getMonth() + 1, year: r.dObj.getFullYear(), checked: true
+        }], auditText);
+        await lrMarkOnServer(item.row, 'accepted');
+        doneRows.add(item.row);
+    }
+    lrItems = lrItems.filter(it => !doneRows.has(it.row));
+    await lrRenderList();
+    toast('Approved ' + ready.length + ' leave request(s)', 'success');
 }
 
 async function lrMarkOnServer(row, status) {
@@ -12560,15 +13925,16 @@ async function runRetentionCleanup() {
  */
 
 const IMPORT_SCHEMAS = { children: CHILDREN_IMPORT, events: EVENTS_IMPORT };
+const getImportSchema = kind => (kind === 'children' && typeof getChildrenImportSchema === 'function') ? getChildrenImportSchema() : IMPORT_SCHEMAS[kind];
 const IMPORT_BLURB = {
     children: 'Names, parents\' phones, unit, level, height and the Masses each child serves (they are assigned automatically).',
     events: 'Feasts, meetings, trainings and retreats with their dates. They appear on Home and in Calendar.'
 };
 
-let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
+let importState = { kind: '', table: null, plan: null, fileName: '', onDuplicate: 'merge', mapping: {}, dateOrder: 'auto' };
 
 async function openImportHub(kind) {
-    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'skip', mapping: {}, dateOrder: 'auto' };
+    importState = { kind: kind || '', table: null, plan: null, fileName: '', onDuplicate: 'merge', mapping: {}, dateOrder: 'auto' };
     await renderImportHub();
 }
 
@@ -12592,7 +13958,7 @@ function importPickFile(kind) {
 }
 
 function downloadImportTemplate(kind) {
-    const blob = new Blob(['\uFEFF' + toCsv(templateRows(IMPORT_SCHEMAS[kind]))], { type: 'text/csv;charset=utf-8' });
+    const blob = new Blob(['\uFEFF' + toCsv(templateRows(getImportSchema(kind)))], { type: 'text/csv;charset=utf-8' });
     saveBlobFile(blob, kind === 'events' ? 'year_plan_template.csv' : 'children_template.csv').catch(e => toast('Could not save: ' + e.message, 'error'));
 }
 
@@ -12604,7 +13970,7 @@ async function importFileChosen(event) {
         importState.table = parseCsvText(text);
         importState.fileName = file.name;
         if (!importState.table.length) { toast('The file is empty', 'warning'); return; }
-        const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0];
+        const schema = getImportSchema(importState.kind), header = importState.table[0];
         const saved = await getSetting('importMap_' + importState.kind, null);       /* same layout as last time: reuse it */
         if (saved && saved.sig === importSignature(header)) { importState.mapping = saved.mapping; importState.dateOrder = saved.dateOrder || 'auto'; }
         else { importState.mapping = autoMapColumns(header, schema); importState.dateOrder = 'auto'; }
@@ -12617,8 +13983,8 @@ async function importFileChosen(event) {
 /* ── Match columns: the person decides which column of THEIR file feeds each field ───────── */
 
 const IMPORT_FIELD_TITLES = {
-    name: 'Name', dob: 'Date of birth', phone1: 'Phone (parent / WhatsApp)', phone2: 'Second phone', class: 'Class', school: 'School',
-    unit: 'Prayer unit', fatherName: 'Father\'s name', motherName: 'Mother\'s name', joinedUnder: 'Joined during (parish priest)',
+    name: 'Full Name', serverId: 'Server ID (e.g. AB01)', dob: 'Date of birth', phone1: 'Phone (parent / WhatsApp)', phone2: 'Second phone', class: 'Class', school: 'School',
+    unit: 'Prayer unit', fatherName: 'Father\'s name', fatherJob: 'Father\'s job / profession', motherName: 'Mother\'s name', motherJob: 'Mother\'s job / profession', joinedUnder: 'Joined during (parish priest)',
     joinedOn: 'Joined on (date)', nearUnits: 'Nearby units', heightCm: 'Height (cm)', level: 'Level (beginner / experienced / senior)',
     consent: 'Parent consent (yes / no)', masses: 'Masses served (e.g. Sunday 7:00 AM, Monday 6:30 AM)', status: 'Status', notes: 'Notes',
     date: 'Date', title: 'Title', type: 'Type', time: 'Time'
@@ -12633,7 +13999,7 @@ function importColumnValues(index) {
 
 function resolveImportDateOrder() {
     if (importState.dateOrder === 'dmy' || importState.dateOrder === 'mdy') return importState.dateOrder;
-    const schema = IMPORT_SCHEMAS[importState.kind];
+    const schema = getImportSchema(importState.kind);
     let values = [];
     importDateFields(schema).forEach(f => (importState.mapping[f.key] || []).forEach(i => { values = values.concat(importColumnValues(i)); }));
     return detectDateOrder(values);
@@ -12646,7 +14012,7 @@ function niceDate(iso) {
 function updateMapHint(key) {
     const el = document.getElementById('maphint_' + key);
     if (!el) return;
-    const schema = IMPORT_SCHEMAS[importState.kind], field = schema.fields.find(f => f.key === key);
+    const schema = getImportSchema(importState.kind), field = schema.fields.find(f => f.key === key);
     const cols = importState.mapping[key] || [];
     if (!cols.length) { el.className = 'map-hint'; el.textContent = field.required ? 'Needed — choose the column' : ''; return; }
     const vals = importColumnValues(cols[0]).slice(0, 3);
@@ -12669,11 +14035,11 @@ function setImportMap(key, value) {
 
 function setImportDateOrder(value) {
     importState.dateOrder = value;
-    importDateFields(IMPORT_SCHEMAS[importState.kind]).forEach(f => updateMapHint(f.key));
+    importDateFields(getImportSchema(importState.kind)).forEach(f => updateMapHint(f.key));
 }
 
 function renderImportMapping() {
-    const schema = IMPORT_SCHEMAS[importState.kind], header = importState.table[0], rows = importState.table.slice(1);
+    const schema = getImportSchema(importState.kind), header = importState.table[0], rows = importState.table.slice(1);
     const sample = i => { const r = rows.find(row => String(row[i] === undefined ? '' : row[i]).trim()); return r ? String(r[i]).trim() : ''; };
     const rowsHtml = schema.fields.map(f => {
         const chosen = (importState.mapping[f.key] || [])[0];
@@ -12697,7 +14063,7 @@ function renderImportMapping() {
 }
 
 async function applyImportMapping() {
-    const schema = IMPORT_SCHEMAS[importState.kind];
+    const schema = getImportSchema(importState.kind);
     const missing = schema.fields.filter(f => f.required && !(importState.mapping[f.key] || []).length).map(importFieldTitle);
     if (missing.length) { toast('Choose the column for: ' + missing.join(', '), 'warning'); return; }
     await setSetting('importMap_' + importState.kind, { sig: importSignature(importState.table[0]), mapping: importState.mapping, dateOrder: importState.dateOrder });
@@ -12705,7 +14071,7 @@ async function applyImportMapping() {
 }
 
 async function replanImport() {
-    const schema = IMPORT_SCHEMAS[importState.kind];
+    const schema = getImportSchema(importState.kind);
     importDateOrder = resolveImportDateOrder();
     importState.plan = planImport(schema, importState.table, {
         masses: await getMasses(), children: (await dbGetAll('children')).map(normalizeChild),
@@ -12733,8 +14099,10 @@ function renderImportPlan() {
         (plan.errors.length > 12 ? '<li>… and ' + (plan.errors.length - 12) + ' more</li>' : '');
     const warnings = plan.items.filter(i => i.warnings.length).slice(0, 8).map(i => '<li>Row ' + i.rowNo + ': ' + esc(i.warnings.join('; ')) + '</li>').join('');
     const preview = plan.items.filter(i => i.action !== 'skip').slice(0, 5).map(i => '<li>' + esc(describeItem(i, kind)) + '</li>').join('');
-    const dup = kind === 'children' ? '<div class="form-group"><label class="form-label" for="dupMode">If a child is already in the app (same name and date of birth)</label><select class="form-select" id="dupMode" onchange="importState.onDuplicate=this.value;replanImport()">' +
-        '<option value="skip"' + (importState.onDuplicate === 'skip' ? ' selected' : '') + '>Skip that row</option><option value="update"' + (importState.onDuplicate === 'update' ? ' selected' : '') + '>Fill in missing details</option></select></div>' : '';
+    const dup = kind === 'children' ? '<div class="form-group"><label class="form-label" for="dupMode">When a child matches by Server ID or Full Name</label><select class="form-select" id="dupMode" onchange="importState.onDuplicate=this.value;replanImport()">' +
+        '<option value="merge"' + (importState.onDuplicate === 'merge' ? ' selected' : '') + '>Merge &amp; update existing (fill blanks + update changed)</option>' +
+        '<option value="update"' + (importState.onDuplicate === 'update' ? ' selected' : '') + '>Fill missing details only</option>' +
+        '<option value="skip"' + (importState.onDuplicate === 'skip' ? ' selected' : '') + '>Skip matching rows</option></select></div>' : '';
     const doable = sum.add + sum.update;
     const body = '<div class="text-sm text-muted mb-8">' + esc(importState.fileName) + ' · ' + plan.rowCount + ' rows</div>' +
         '<div class="plan-chips">' + chip(sum.add, 'to add', 'ok') + (kind === 'children' ? chip(sum.update, 'to update', 'ok') : '') + chip(sum.skip, 'already there', 'neutral') + chip(sum.errors, 'errors', sum.errors ? 'bad' : 'neutral') + '</div>' +
@@ -12751,13 +14119,16 @@ function renderImportPlan() {
 
 const clone = x => JSON.parse(JSON.stringify(x));
 
-/** Values from a CSV row -> child fields. Empty cells never overwrite what is already stored. */
+/** Values from a CSV row -> child fields (including dynamic custom:* fields). Empty cells never overwrite what is already stored. */
 function childFieldsFromImport(data) {
     const out = {};
     Object.keys(data).forEach(k => {
         const v = data[k];
         if (v === '' || (Array.isArray(v) && !v.length) || v === undefined) return;
-        if (k === 'consent') out.consent = { given: v === 'yes', date: v === 'yes' ? fmtDateISO(new Date()) : '' };
+        if (k.startsWith('custom:')) {
+            if (!out.custom) out.custom = {};
+            out.custom[k.slice(7)] = v;
+        } else if (k === 'consent') out.consent = { given: v === 'yes', date: v === 'yes' ? fmtDateISO(new Date()) : '' };
         else if (k === 'heightCm') out.heightCm = v;
         else out[k] = v;
     });
@@ -12790,14 +14161,29 @@ async function commitImport() {
                 addSlots(assignments, batch, rec.id, item.slots);
             } else {
                 const index = children.findIndex(c => c.id === item.existingId);
+                if (index < 0) return;
                 batch.updated.push({ id: item.existingId, before: clone(children[index]) });
                 const fields = childFieldsFromImport(item.data);
-                Object.keys(fields).forEach(k => { if (k === 'nearUnits' || !children[index][k] || children[index][k] === '') children[index][k] = fields[k]; });
+                Object.keys(fields).forEach(k => {
+                    if (k === 'custom') {
+                        children[index].custom = Object.assign({}, children[index].custom || {});
+                        Object.keys(fields.custom).forEach(ck => {
+                            if (item.action === 'merge' || !children[index].custom[ck]) children[index].custom[ck] = fields.custom[ck];
+                        });
+                    } else if (item.action === 'merge') {
+                        /* Dynamic merge: update non-empty fields; never blank out existing data */
+                        if (k === 'serverId' && children[index].serverId) return;
+                        children[index][k] = fields[k];
+                    } else if (k === 'nearUnits' || !children[index][k] || children[index][k] === '') {
+                        children[index][k] = fields[k];
+                    }
+                });
                 children[index] = normalizeChild(children[index]);
                 addSlots(assignments, batch, item.existingId, item.slots);
             }
         });
         await dbReplaceAll({ children: children, assignments: assignments, events: events, imports: [batch] });
+        if (kind === 'children' && typeof assignServerIds === 'function') await assignServerIds();
         await auditLog('IMPORT', describeBatch(batch));
         showImportResult(batch);
     } catch (e) {
@@ -13304,8 +14690,10 @@ function massesTextFor(childId, assignments) {
 
 async function exportChildrenCSV() {
     const children = (await dbGetAll('children')).map(normalizeChild), assignments = await dbGetAll('assignments');
-    const header = CHILDREN_IMPORT.fields.map(f => f.label);
-    const rows = children.map(c => CHILDREN_IMPORT.fields.map(f => {
+    const fields = (typeof getChildrenImportSchema === 'function' ? getChildrenImportSchema() : CHILDREN_IMPORT).fields;
+    const header = fields.map(f => f.label);
+    const rows = children.map(c => fields.map(f => {
+        if (f.custom) return (c.custom && c.custom[f.customKey] !== undefined) ? c.custom[f.customKey] : '';
         if (f.key === 'masses') return massesTextFor(c.id, assignments);
         if (f.key === 'nearUnits') return c.nearUnits.join('; ');
         if (f.key === 'consent') return c.consent.given ? 'yes' : 'no';
@@ -15361,9 +16749,12 @@ async function startApp() {
         await lockInit();
         await initData();
         await runMigrations();                      /* bring stored data to the current shape (safety copy first) */
+        if (typeof loadChildSchemaConfig === 'function') await loadChildSchemaConfig();
+        if (typeof checkAcademicYearPromotion === 'function') await checkAcademicYearPromotion();
         await loadAppearance();                     /* theme + text size (needs the settings store) */
         var setupDone = await loadSetup();          /* parish name, Mass schedules, palette */
         refreshAppearanceCard();
+        if (typeof refreshPromotionStatusUI === 'function') refreshPromotionStatusUI();
         if (!setupDone) openWizard('first');
         else setTimeout(function () { openTutorial(false); }, 400);
         renderDashboard();
