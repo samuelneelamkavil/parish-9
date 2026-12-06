@@ -214,8 +214,7 @@ function renderFairnessCard(fair, periodLabel) {
     const toggleBtn = (withRec.length && withRec.length < fair.rows.length)
         ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + fair.rows.length + ')') + '</button>'
         : '';
-    const openAttr = repShowAllRows ? ' open' : '';
-    let h = '<details class="card rep-acc"' + openAttr + '>' +
+    let h = '<details class="card rep-acc">' +
         '<summary class="rep-acc-sum"><span class="rep-acc-title">Duty Fairness — ' + esc(periodLabel) + '</span>' +
         '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
         '<div class="rep-acc-body">';
@@ -244,8 +243,7 @@ function renderAttendanceTableCard(rows, periodLabel) {
     const toggleBtn = (withRec.length && withRec.length < rows.length)
         ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + rows.length + ')') + '</button>'
         : '';
-    const openAttr = repShowAllRows ? ' open' : '';
-    let h = '<details class="card rep-acc"' + openAttr + '>' +
+    let h = '<details class="card rep-acc" open>' +
         '<summary class="rep-acc-sum"><span class="rep-acc-title">Attendance — ' + esc(periodLabel) + '</span>' +
         '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
         '<div class="rep-acc-body">';
@@ -321,8 +319,9 @@ async function generateWeeklyReport() {
             '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Priest Summary (PDF)</button>';
     }
 
-    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
-    h += renderAttendanceTableCard(d.rows, d.label);
+    const mSlot = document.getElementById('reportMetricsSlot');
+    if (mSlot) mSlot.innerHTML = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
+    let h = renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
 }
@@ -342,8 +341,9 @@ async function generateReport() {
             '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Priest Summary (PDF)</button>';
     }
 
-    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
-    h += renderAttendanceTableCard(d.rows, d.label);
+    const mSlot = document.getElementById('reportMetricsSlot');
+    if (mSlot) mSlot.innerHTML = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
+    let h = renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
 }
@@ -357,7 +357,9 @@ async function generateYearlyReport() {
     const meetA = att.filter(a => a.type === 'meeting' && a.year === year);
     const d = buildMetricsFromRecords(active, massA, meetA);
 
-    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low, String(year));
+    const mSlot = document.getElementById('reportMetricsSlot');
+    if (mSlot) mSlot.innerHTML = renderReportMetricsStrip(d.mPct, d.mtPct, d.low, String(year));
+    let h = '';
 
     h += '<div class="card"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Trend — ' + year + '</div><div class="rep-trend-grid">';
     for (let m = 1; m <= 12; m++) {

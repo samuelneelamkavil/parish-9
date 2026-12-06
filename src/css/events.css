@@ -140,7 +140,7 @@
 .ev-scroll-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   max-height: 295px;
   overflow-y: auto;
   padding-right: 2px;
@@ -148,42 +148,46 @@
 .ev-slim-box {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  background: var(--surface-2);
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3.5px solid var(--gold-mid);
-  border-radius: 11px;
+  border-left: 3px solid var(--gold-mid);
+  border-radius: 10px;
   cursor: pointer;
   transition: var(--tf);
 }
 .ev-slim-box.ev-feast { border-left-color: #d97706; }
 .ev-slim-box.ev-retreat, .ev-slim-box.ev-camp { border-left-color: var(--present); }
 .ev-slim-box.ev-exam, .ev-slim-box.ev-practice { border-left-color: var(--leave-fg); }
+.ev-slim-box.urg-red, .ev-bday-box.urg-red { border-left-color: #dc2626 !important; }
+.ev-slim-box.urg-orange, .ev-bday-box.urg-orange { border-left-color: #ea580c !important; }
+.ev-slim-box.urg-blue, .ev-bday-box.urg-blue { border-left-color: #2563eb !important; }
+
 .ev-slim-date {
-  width: 42px;
+  width: 36px;
   flex-shrink: 0;
   text-align: center;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px 2px;
-  line-height: 1.1;
+  border-radius: 7px;
+  padding: 3px 2px;
+  line-height: 1.05;
 }
-.ev-slim-date b { display: block; font-size: 14px; font-weight: 800; color: var(--t1); }
-.ev-slim-date span { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--t3); }
+.ev-slim-date b { display: block; font-size: 13px; font-weight: 800; color: var(--t1); }
+.ev-slim-date span { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--t3); }
 .ev-slim-mid { flex: 1; min-width: 0; }
-.ev-slim-title { font-size: 13px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ev-slim-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; color: var(--t3); }
+.ev-slim-title { font-size: 12.5px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.ev-slim-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; font-size: 10.5px; color: var(--t3); }
 .ev-slim-when { font-weight: 700; color: var(--ink-p); }
 .ev-att-badge {
   flex-shrink: 0;
   border: none;
   border-radius: 999px;
-  min-height: 36px;
-  padding: 7px 14px;
+  min-height: 30px;
+  padding: 4px 11px;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -191,6 +195,25 @@
   align-items: center;
   gap: 4px;
 }
+
+/* Dynamic Urgency Badges (3–5d Red, ~7d Orange, ~30d Blue) */
+.urg-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--t2);
+}
+.urg-pill.urg-red { background: #fee2e2; color: #b91c1c; }
+.urg-pill.urg-orange { background: #ffedd5; color: #c2410c; }
+.urg-pill.urg-blue { background: #dbeafe; color: #1d4ed8; }
+[data-theme="dark"] .urg-pill.urg-red { background: rgba(239,68,68,.2); color: #fca5a5; }
+[data-theme="dark"] .urg-pill.urg-orange { background: rgba(249,115,22,.2); color: #fdba74; }
+[data-theme="dark"] .urg-pill.urg-blue { background: rgba(59,130,246,.2); color: #93c5fd; }
 
 /* Redesigned Single-Row Smart-Toggle Event Attendance */
 .ea-row.ea-inline {
@@ -229,12 +252,12 @@
 .ev-bday-box {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  background: var(--surface-2);
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3.5px solid #d97706;
-  border-radius: 11px;
+  border-left: 3px solid #2563eb;
+  border-radius: 10px;
 }
 
 /* Collapsible Upcoming Birthdays Accordion */

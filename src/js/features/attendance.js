@@ -396,7 +396,7 @@ function renderDateView() {
     const { day, mt, month, year, dates, children, attMap } = regState;
     const iso = attFocusDateISO(), focus = dates.find(d => fmtDateISO(d) === iso) || dates[0];
     const dutyName = { P: 'Prayer', L: 'Lekhanam', D: 'Dhoopam' };
-    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
+    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-10"><div class="card-title" style="margin:0;font-size:var(--fs-3)">' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
     h += renderDraftBannerHTML() + attViewToggleHTML();
     h += '<div class="att-date-chips" role="radiogroup" aria-label="Mass date">' + dates.map(d => {
         const v = fmtDateISO(d);
@@ -404,17 +404,21 @@ function renderDateView() {
     }).join('') + '</div>';
     let p = 0, a = 0, l = 0, n = 0;
     children.forEach(c => { const s = attMap[c.id + '_' + iso] || ''; if (s === 'present') p++; else if (s === 'absent') a++; else if (s === 'leave') l++; else n++; });
-    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + p + '</span><span class="s-absent">Absent ' + a + '</span><span class="s-leave">Leave ' + l + '</span><span class="s-none">Not marked ' + n + '</span></div>';
-    h += '<div class="bulk-mark-bar"><span class="bulk-mark-label">⚡ This date</span>' +
-        '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">✅ All Present</button>' +
-        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">✗ All Absent</button></div>';
+    h += '<div class="att-sum" aria-live="polite">' +
+        '<span class="s-present" title="Present">P ' + p + '</span>' +
+        '<span class="s-absent" title="Absent">A ' + a + '</span>' +
+        '<span class="s-leave" title="Leave">L ' + l + '</span>' +
+        '<span class="s-none" title="Unmarked">U ' + n + '</span></div>';
+    h += '<div class="bulk-mark-bar">' +
+        '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">All P</button>' +
+        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">All A</button></div>';
     children.forEach((c, ci) => {
         const key = c.id + '_' + iso, st = attMap[key] || '', duty = getDutyForCell(ci, children.length, focus, day);
         const btn = (status, label, text) => '<button type="button" class="att-btn s-' + status + (st === status ? ' on' : '') + '" aria-pressed="' + (st === status) + '" aria-label="' + esc(c.name) + ': ' + label + '" onclick="setAttStatus(\'' + key + '\',\'' + status + '\')">' + text + '</button>';
         h += '<div class="att-card"><div class="att-card-name">' + esc(c.name) + (duty ? '<span class="duty-letter duty-' + duty + '" title="' + dutyName[duty] + '">' + duty + '</span>' : '') + '</div>' +
-            '<div class="att-btns">' + btn('present', 'Present', '✓') + btn('absent', 'Absent', '✗') + btn('leave', 'Leave', 'L') + '</div></div>';
+            '<div class="att-btns">' + btn('present', 'Present', 'P') + btn('absent', 'Absent', 'A') + btn('leave', 'Leave', 'L') + '</div></div>';
     });
-    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">Save Register</button></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 
@@ -426,7 +430,7 @@ function setAttSelectorCollapsed(collapsed) {
     if (collapsed && regState && regState.day) {
         wrap.style.display = 'none';
         bar.style.display = 'flex';
-        bar.innerHTML = '<span>📅 ' + MONTHS[regState.month - 1] + ' ' + regState.year + ' · ' + esc(regState.day) + '</span>' +
+        bar.innerHTML = '<span>' + MONTHS[regState.month - 1] + ' ' + regState.year + ' · ' + esc(regState.day) + '</span>' +
             '<button type="button" class="btn btn-ghost btn-sm" onclick="setAttSelectorCollapsed(false)" style="min-height:28px;padding:2px 10px">Change</button>';
     } else {
         wrap.style.display = '';
@@ -441,7 +445,7 @@ function renderRegister() {
         return;
     }
     const { day, mt, month, year, dates, children, attMap } = regState;
-    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
+    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-10"><div class="card-title" style="margin:0;font-size:var(--fs-3)">' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
     h += renderDraftBannerHTML() + attViewToggleHTML();
     let totP = 0, totA = 0, totL = 0, totN = 0;
     const perDateCounts = dates.map(d => {
@@ -456,13 +460,16 @@ function renderRegister() {
         });
         return { p, a, l };
     });
-    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + totP + '</span><span class="s-absent">Absent ' + totA + '</span><span class="s-leave">Leave ' + totL + '</span><span class="s-none">Unmarked ' + totN + '</span></div>';
-    // Bulk mark bar
+    h += '<div class="att-sum" aria-live="polite">' +
+        '<span class="s-present" title="Present">P ' + totP + '</span>' +
+        '<span class="s-absent" title="Absent">A ' + totA + '</span>' +
+        '<span class="s-leave" title="Leave">L ' + totL + '</span>' +
+        '<span class="s-none" title="Unmarked">U ' + totN + '</span></div>';
+    // Clean borderless bulk action strip
     h += '<div class="bulk-mark-bar">';
-    h += '<span class="bulk-mark-label">⚡ Bulk Mark</span>';
-    h += '<button type="button" class="bulk-mark-btn bulk-present" onclick="bulkMarkMass(\'present\')">✅ All Present</button>';
-    h += '<button type="button" class="bulk-mark-btn bulk-absent" onclick="bulkMarkMass(\'absent\')">✗ All Absent</button>';
-    h += '<button type="button" class="bulk-mark-btn bulk-clear" onclick="bulkMarkMass(\'clear\')">↺ Clear All</button>';
+    h += '<button type="button" class="bulk-mark-btn bulk-present" onclick="bulkMarkMass(\'present\')">All P</button>';
+    h += '<button type="button" class="bulk-mark-btn bulk-absent" onclick="bulkMarkMass(\'absent\')">All A</button>';
+    h += '<button type="button" class="bulk-mark-btn bulk-clear" onclick="bulkMarkMass(\'clear\')">Clear</button>';
     h += '</div>';
     h += '<div class="register-wrap"><table class="register-table"><thead><tr><th class="name-col">Name</th>';
     dates.forEach(d => h += '<th>' + fmtShort(d) + '</th>');
@@ -494,7 +501,7 @@ function renderRegister() {
     perDateCounts.forEach(c => {
         h += '<td style="text-align:center;padding:5px 2px;line-height:1.35"><span style="color:var(--present)">P:' + c.p + '</span><br><span style="color:var(--absent)">A:' + c.a + '</span>' + (c.l ? '<br><span style="color:var(--leave-fg)">L:' + c.l + '</span>' : '') + '</td>';
     });
-    h += '</tr></tfoot></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    h += '</tr></tfoot></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">Save Register</button></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 

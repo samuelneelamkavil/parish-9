@@ -70,31 +70,41 @@ function attendanceChips(stats) {
         '<span class="ev-percent">' + stats.percent + '%</span></div>';
 }
 
+/** Dynamic urgency color tier: 0–5d = red (urgent), 6–14d = orange (~7d), 15–30d = blue (~30d). */
+function eventUrgencyClass(days) {
+    if (days < 0 || days > 30) return '';
+    if (days <= 5) return 'urg-red';
+    if (days <= 14) return 'urg-orange';
+    return 'urg-blue';
+}
+
 function eventCardHTML(g, today) {
     const e = g.event, d = parseIsoDate(e.date), days = daysBetween(today, e.date);
+    const urg = eventUrgencyClass(days);
     const whenTxt = days >= 0 && days <= 30 ? daysLabel(days) : (DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3));
     let statusBtn = '';
     if (e.type === 'holiday') {
-        statusBtn = '<span class="ev-att-badge holiday" title="Holiday">🏖️</span>';
+        statusBtn = '<span class="ev-att-badge holiday" title="Holiday">Holiday</span>';
     } else if (g.stats && g.stats.total > 0) {
-        statusBtn = '<button type="button" class="ev-att-badge done" title="Attendance marked" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">✅ ' + g.stats.percent + '%</button>';
+        statusBtn = '<button type="button" class="ev-att-badge done" title="Attendance marked" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">✓ ' + g.stats.percent + '%</button>';
     } else {
-        statusBtn = '<button type="button" class="ev-att-badge pending" title="Attendance pending — tap to mark" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">⏳ Mark</button>';
+        statusBtn = '<button type="button" class="ev-att-badge pending" title="Attendance pending — tap to mark" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">Mark</button>';
     }
-    return '<div class="ev-slim-box ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
+    return '<div class="ev-slim-box ev-' + esc(e.type || 'other') + (urg ? ' ' + urg : '') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
         '<div class="ev-slim-date"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].slice(0, 3) + '</span></div>' +
         '<div class="ev-slim-mid">' +
           '<div class="ev-slim-title">' + esc(e.title) + '</div>' +
-          '<div class="ev-slim-meta"><span class="chip chip-gray" style="padding:1px 6px;font-size:10px">' + esc(eventTypeLabel(e.type)) + '</span><span class="ev-slim-when">' + esc(whenTxt) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</div>' +
+          '<div class="ev-slim-meta"><span class="chip chip-gray" style="padding:1px 6px;font-size:10px">' + esc(eventTypeLabel(e.type)) + '</span><span class="urg-pill ' + urg + '">' + esc(whenTxt) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</div>' +
         '</div>' + statusBtn + '</div>';
 }
 
-/** "Today" / "In 3 days" within 30 days; clean date ("12 Feb") when further out (avoids awkward "In 434 days"). */
+/** "Today" / "In 3 days" within 30 days with dynamic urgency color; clean date ("12 Feb") when further out. */
 function birthdayWhen(b, today) {
     const days = daysBetween(today, isoDate(b.date));
     if (days < 0) return '';
+    const urg = eventUrgencyClass(days);
     const txt = days <= 30 ? daysLabel(days) : (b.date.getDate() + ' ' + MONTHS[b.date.getMonth()].slice(0, 3));
-    return '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + txt + '</span>';
+    return '<span class="urg-pill ' + urg + '">' + txt + '</span>';
 }
 
 async function renderEvents() {
@@ -116,9 +126,13 @@ async function renderEvents() {
     const bCnt = document.getElementById('eventsBdayCount');
     if (bCnt) bCnt.textContent = birthdays.length + ' ▾';
     document.getElementById('eventsBirthdays').innerHTML = birthdays.length
-        ? birthdays.map(b => '<div class="ev-bday-box"><div class="avatar" style="width:32px;height:32px;font-size:11px">' + esc(childInitials(b.child.name)) + '</div><div class="ev-slim-mid"><div class="ev-slim-title">' + esc(b.child.name) +
-            '</div><div class="ev-slim-meta"><span>Turns ' + b.turning + ' · ' + shortDay(b.date) + '</span></div></div>' + birthdayWhen(b, today) +
-            (b.child.phone1 ? '<button class="icon-btn" aria-label="Send birthday wish" onclick="sendMessage(\'' + b.child.id + '\',\'birthday\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') + '</div>').join('')
+        ? birthdays.map(b => {
+            const bDays = daysBetween(today, isoDate(b.date));
+            const bUrg = eventUrgencyClass(bDays);
+            return '<div class="ev-bday-box' + (bUrg ? ' ' + bUrg : '') + '"><div class="avatar" style="width:28px;height:28px;font-size:10.5px">' + esc(childInitials(b.child.name)) + '</div><div class="ev-slim-mid"><div class="ev-slim-title">' + esc(b.child.name) +
+                '</div><div class="ev-slim-meta"><span>Turns ' + b.turning + ' · ' + shortDay(b.date) + '</span></div></div>' + birthdayWhen(b, today) +
+                (b.child.phone1 ? '<button class="icon-btn" style="width:30px;height:30px" aria-label="Send birthday wish" onclick="sendMessage(\'' + b.child.id + '\',\'birthday\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') + '</div>';
+        }).join('')
         : '<div class="text-muted text-sm" style="text-align:center;padding:8px 0">No birthdays in this ' + eventsView.mode + '.</div>';
 }
 

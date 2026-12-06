@@ -262,6 +262,31 @@ try {
       <button type="button" class="btn btn-ghost btn-sm" id="repExportsToggleBtn" onclick="toggleReportExports()" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> PDFs &amp; Share ▾</button>
     </div>
 
+    <div class="segmented rep-gap" id="reportModeSeg" role="radiogroup" aria-label="Report type">
+      <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
+      <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
+      <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
+    </div>
+
+    <div class="rep-date-box rep-gap" id="reportWeekBar" style="display:none">
+      <button type="button" class="rep-date-arrow" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="rep-date-center" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
+      <button type="button" class="rep-date-arrow" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="rep-date-box rep-gap" id="reportPeriodRow">
+      <button type="button" class="rep-date-arrow" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="rep-date-selects rep-my-center">
+        <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
+        <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
+      </div>
+      <button type="button" class="rep-date-arrow" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block rep-gap" id="repGenerateBtn" onclick="renderCurrentReport()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg> Generate Report</button>
+
+    <div id="reportMetricsSlot" class="rep-gap"></div>
+
     <div class="rep-exports-panel rep-gap" id="reportExportsPanel" style="display:none">
       <div id="reportWeeklyActions" style="display:none">
         <div class="rep-exp-lbl">Duty Roster Form</div>
@@ -285,33 +310,6 @@ try {
         <div class="rep-exp-lbl">Mass, Meeting</div>
         <div id="reportParishActions"></div>
       </div>
-    </div>
-
-    <div class="segmented rep-gap" id="reportModeSeg" role="radiogroup" aria-label="Report type">
-      <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
-      <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
-      <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
-    </div>
-
-    <div class="rep-period-action-row rep-gap" id="reportWeekBar" style="display:none">
-      <div class="range-bar" style="flex:1;min-width:0">
-        <button type="button" class="period-step-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
-        <button type="button" class="period-step-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <button type="button" class="btn btn-primary rep-view-btn" onclick="generateWeeklyReport()">View</button>
-    </div>
-
-    <div class="rep-period-action-row rep-gap" id="reportPeriodRow">
-      <div class="period-step-row" style="flex:1;min-width:0">
-        <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="my-combo rep-my-center">
-          <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
-          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
-        </div>
-        <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <button type="button" class="btn btn-primary rep-view-btn" onclick="renderCurrentReport()">View</button>
     </div>
 
     <div id="reportContent" class="rep-content-stack"></div>

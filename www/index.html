@@ -832,32 +832,33 @@ textarea:focus-visible,
 .cdlg-msg { white-space: pre-line; font-size: var(--fs-2); line-height: 1.5; color: var(--t2); }
 .cdlg-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: flex-end; margin-top: var(--sp-4); }
 
-.att-date-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: var(--sp-3); }
+.att-date-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
 .att-date-chips .selector-pill { flex: 0 0 auto; }
-.att-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: var(--sp-3); font-size: var(--fs-1); font-weight: 700; }
-.att-sum span { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--t2); }
+.att-sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; font-size: 12px; font-weight: 700; }
+.att-sum span { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--t2); font-variant-numeric: tabular-nums; }
 .att-sum .s-present { background: var(--present-bg); color: var(--present); }
 .att-sum .s-absent { background: var(--absent-bg); color: var(--absent); }
 .att-sum .s-leave { background: var(--purple-pale); color: var(--leave-fg); }
-.att-card { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
-.att-card-name { flex: 1; min-width: 0; font-weight: 600; color: var(--t1); overflow-wrap: anywhere; }
-.att-card-name .duty-letter { margin-left: 8px; }
+.att-card { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--divider); }
+.att-card:last-of-type { border-bottom: none; }
+.att-card-name { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--t1); overflow-wrap: anywhere; }
+.att-card-name .duty-letter { margin-left: 6px; }
 .att-btns { display: flex; gap: 6px; flex: 0 0 auto; }
-.att-btn { min-width: 54px; min-height: var(--target-lg); border-radius: 12px; border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--t2); font-size: var(--fs-4); font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.att-btn { min-width: 44px; min-height: 36px; border-radius: var(--r-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--t2); font-size: 13px; font-weight: 800; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; }
 .att-btn.on.s-present { background: var(--present-bg); border-color: var(--present-mid); color: var(--present); }
 .att-btn.on.s-absent { background: var(--absent-bg); border-color: var(--absent-mid); color: var(--absent); }
 .att-btn.on.s-leave { background: var(--purple-pale); border-color: var(--purple-mid); color: var(--leave-fg); }
 .att-btn:focus-visible { outline: 3px solid var(--gold-mid); outline-offset: 2px; }
 
-/* Online leave requests (from the Google Form / Sheet) */
-.lr-item { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; margin-bottom: 8px; }
-.lr-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
-.lr-sub { font-size: var(--fs-1); color: var(--t3); margin: 2px 0 8px; }
-.lr-badge { font-size: var(--fs-0); font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+/* Online leave requests (slim compact cards) */
+.lr-item { border: 1px solid var(--border); border-radius: var(--r-md); padding: 8px 10px; margin-bottom: 6px; }
+.lr-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.lr-sub { font-size: 11.5px; color: var(--t3); margin: 2px 0 6px; }
+.lr-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
 .lr-badge.ok { background: var(--present-bg); color: var(--present); }
 .lr-badge.warn { background: var(--late-bg, var(--surface-2)); color: var(--late); }
-.lr-actions { display: flex; gap: 8px; }
-.lr-actions .btn { flex: 1; min-height: var(--target); }
+.lr-actions { display: flex; gap: 6px; }
+.lr-actions .btn { flex: 1; min-height: 32px; padding: 4px 10px; font-size: 12px; }
 
 .btn {
   min-height: var(--target-lg);
@@ -1863,6 +1864,69 @@ tr {
   text-align-last: center;
   padding-left: 8px;
   padding-right: 8px;
+}
+
+/* Unified Date Navigation Box with Enclosed Arrows (Reports Week / Month / Year) */
+.rep-date-box {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  min-height: 40px;
+  overflow: hidden;
+  box-shadow: var(--sh-xs);
+}
+.rep-date-arrow {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--t2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--tf);
+}
+.rep-date-arrow:hover { background: var(--surface-2); color: var(--ink-p); }
+.rep-date-arrow:active { background: var(--gold-pale); }
+.rep-date-arrow .ic { width: 16px; height: 16px; }
+.rep-date-center {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  border: none;
+  border-left: 1px solid var(--divider);
+  border-right: 1px solid var(--divider);
+  background: transparent;
+  color: var(--t1);
+  font: 700 13.5px var(--sans);
+  text-align: center;
+  cursor: pointer;
+  padding: 0 8px;
+}
+.rep-date-selects {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--divider);
+  border-right: 1px solid var(--divider);
+}
+.rep-date-selects .form-select {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent;
+  min-height: 38px;
+  padding: 6px 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--t1);
+}
+.rep-date-selects #reportMonthWrap {
+  border-right: 1px solid var(--divider);
 }
 .rep-acc {
   padding: 0 !important;
@@ -2936,9 +3000,10 @@ tr {
 
 .register-table th,
 .register-table td {
-  padding: 10px 8px;
+  padding: 9px 7px;
   border: 1px solid rgba(0,0,0,.05);
   text-align: center;
+  vertical-align: middle;
   white-space: nowrap;
 }
 
@@ -2989,8 +3054,10 @@ tr {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  min-width: 50px;
+  justify-content: center;
+  gap: 4px;
+  min-width: 48px;
+  margin: 0 auto;
 }
 
 .att-toggle {
@@ -3099,41 +3166,29 @@ tr {
 
 .bulk-mark-bar {
   display: flex;
-  gap: 4px;
-  margin-bottom: 12px;
-  padding: 6px 6px 6px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   align-items: center;
-  flex-wrap: wrap;
-  box-shadow: var(--sh-xs);
-}
-
-.bulk-mark-label {
-  font-size: var(--fs-1);
-  font-weight: 600;
-  color: var(--t3);
-  text-transform: none;
-  letter-spacing: .1px;
-  flex: 1 1 100%;
-  white-space: nowrap;
-  min-width: 0;
+  box-shadow: none;
 }
 
 .bulk-mark-btn {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 36px;
+  min-height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 0 7px;
+  padding: 0 10px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--r-pill);
   font-family: var(--sans);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: var(--tf);
@@ -3623,7 +3678,7 @@ tr {
 .ev-scroll-list {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   max-height: 295px;
   overflow-y: auto;
   padding-right: 2px;
@@ -3631,42 +3686,46 @@ tr {
 .ev-slim-box {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 10px;
-  background: var(--surface-2);
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3.5px solid var(--gold-mid);
-  border-radius: 11px;
+  border-left: 3px solid var(--gold-mid);
+  border-radius: 10px;
   cursor: pointer;
   transition: var(--tf);
 }
 .ev-slim-box.ev-feast { border-left-color: #d97706; }
 .ev-slim-box.ev-retreat, .ev-slim-box.ev-camp { border-left-color: var(--present); }
 .ev-slim-box.ev-exam, .ev-slim-box.ev-practice { border-left-color: var(--leave-fg); }
+.ev-slim-box.urg-red, .ev-bday-box.urg-red { border-left-color: #dc2626 !important; }
+.ev-slim-box.urg-orange, .ev-bday-box.urg-orange { border-left-color: #ea580c !important; }
+.ev-slim-box.urg-blue, .ev-bday-box.urg-blue { border-left-color: #2563eb !important; }
+
 .ev-slim-date {
-  width: 42px;
+  width: 36px;
   flex-shrink: 0;
   text-align: center;
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px 2px;
-  line-height: 1.1;
+  border-radius: 7px;
+  padding: 3px 2px;
+  line-height: 1.05;
 }
-.ev-slim-date b { display: block; font-size: 14px; font-weight: 800; color: var(--t1); }
-.ev-slim-date span { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--t3); }
+.ev-slim-date b { display: block; font-size: 13px; font-weight: 800; color: var(--t1); }
+.ev-slim-date span { font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--t3); }
 .ev-slim-mid { flex: 1; min-width: 0; }
-.ev-slim-title { font-size: 13px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ev-slim-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; font-size: 11px; color: var(--t3); }
+.ev-slim-title { font-size: 12.5px; font-weight: 700; color: var(--t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.ev-slim-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 2px; font-size: 10.5px; color: var(--t3); }
 .ev-slim-when { font-weight: 700; color: var(--ink-p); }
 .ev-att-badge {
   flex-shrink: 0;
   border: none;
   border-radius: 999px;
-  min-height: 36px;
-  padding: 7px 14px;
+  min-height: 30px;
+  padding: 4px 11px;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -3674,6 +3733,25 @@ tr {
   align-items: center;
   gap: 4px;
 }
+
+/* Dynamic Urgency Badges (3–5d Red, ~7d Orange, ~30d Blue) */
+.urg-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--surface-2);
+  color: var(--t2);
+}
+.urg-pill.urg-red { background: #fee2e2; color: #b91c1c; }
+.urg-pill.urg-orange { background: #ffedd5; color: #c2410c; }
+.urg-pill.urg-blue { background: #dbeafe; color: #1d4ed8; }
+[data-theme="dark"] .urg-pill.urg-red { background: rgba(239,68,68,.2); color: #fca5a5; }
+[data-theme="dark"] .urg-pill.urg-orange { background: rgba(249,115,22,.2); color: #fdba74; }
+[data-theme="dark"] .urg-pill.urg-blue { background: rgba(59,130,246,.2); color: #93c5fd; }
 
 /* Redesigned Single-Row Smart-Toggle Event Attendance */
 .ea-row.ea-inline {
@@ -3712,12 +3790,12 @@ tr {
 .ev-bday-box {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  background: var(--surface-2);
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3.5px solid #d97706;
-  border-radius: 11px;
+  border-left: 3px solid #2563eb;
+  border-radius: 10px;
 }
 
 /* Collapsible Upcoming Birthdays Accordion */
@@ -3976,14 +4054,14 @@ tr {
 .lv-child-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 13px;
+  gap: 8px;
+  padding: 7px 10px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--border);
-  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  background: var(--surface);
   cursor: pointer;
   transition: var(--tf);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -3999,14 +4077,14 @@ tr {
 }
 
 .lv-avatar {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: linear-gradient(135deg,var(--gold-deep),var(--indigo));
+  background: var(--gold-deep);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-2);
+  font-size: 11px;
   font-weight: 700;
   color: var(--on-accent);
   flex-shrink: 0;
@@ -4014,14 +4092,14 @@ tr {
 }
 
 .lv-child-name {
-  font-size: var(--fs-2);
+  font-size: 13px;
   font-weight: 700;
   color: var(--t1);
   line-height: 1.2;
 }
 
 .lv-child-meta {
-  font-size: var(--fs-1);
+  font-size: 11px;
   color: var(--t3);
   margin-top: 1px;
 }
@@ -4059,14 +4137,14 @@ tr {
 .lv-slot {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 13px;
+  gap: 8px;
+  padding: 7px 10px;
   border-radius: var(--r-sm);
-  border: 1.5px solid var(--border);
-  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  background: var(--surface);
   cursor: pointer;
   transition: var(--tf);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -4087,36 +4165,37 @@ tr {
 }
 
 .lv-check {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  border: 2px solid var(--border);
-  background: rgba(0,0,0,.04);
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-2);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: var(--fs-1);
+  font-size: 11px;
   transition: var(--tf);
 }
 
 .lv-slot.lv-is-leave .lv-check {
-  background: rgba(var(--p-rgb),.2);
+  background: rgba(var(--p-rgb),.18);
   border-color: var(--indigo);
   color: var(--ink-t);
   font-weight: 700;
 }
 
 .lv-slot-date {
-  font-size: var(--fs-2);
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--t1);
+  line-height: 1.2;
 }
 
 .lv-slot-time {
-  font-size: var(--fs-1);
+  font-size: 11px;
   color: var(--t3);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 .lv-slot-badge {
@@ -5417,6 +5496,31 @@ try {
       <button type="button" class="btn btn-ghost btn-sm" id="repExportsToggleBtn" onclick="toggleReportExports()" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> PDFs &amp; Share ▾</button>
     </div>
 
+    <div class="segmented rep-gap" id="reportModeSeg" role="radiogroup" aria-label="Report type">
+      <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
+      <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
+      <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
+    </div>
+
+    <div class="rep-date-box rep-gap" id="reportWeekBar" style="display:none">
+      <button type="button" class="rep-date-arrow" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="rep-date-center" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
+      <button type="button" class="rep-date-arrow" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="rep-date-box rep-gap" id="reportPeriodRow">
+      <button type="button" class="rep-date-arrow" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="rep-date-selects rep-my-center">
+        <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
+        <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
+      </div>
+      <button type="button" class="rep-date-arrow" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-block rep-gap" id="repGenerateBtn" onclick="renderCurrentReport()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg> Generate Report</button>
+
+    <div id="reportMetricsSlot" class="rep-gap"></div>
+
     <div class="rep-exports-panel rep-gap" id="reportExportsPanel" style="display:none">
       <div id="reportWeeklyActions" style="display:none">
         <div class="rep-exp-lbl">Duty Roster Form</div>
@@ -5440,33 +5544,6 @@ try {
         <div class="rep-exp-lbl">Mass, Meeting</div>
         <div id="reportParishActions"></div>
       </div>
-    </div>
-
-    <div class="segmented rep-gap" id="reportModeSeg" role="radiogroup" aria-label="Report type">
-      <button type="button" data-mode="weekly" onclick="setReportMode('weekly')">Weekly</button>
-      <button type="button" class="active" data-mode="monthly" onclick="setReportMode('monthly')">Monthly</button>
-      <button type="button" data-mode="yearly" onclick="setReportMode('yearly')">Yearly</button>
-    </div>
-
-    <div class="rep-period-action-row rep-gap" id="reportWeekBar" style="display:none">
-      <div class="range-bar" style="flex:1;min-width:0">
-        <button type="button" class="period-step-btn" aria-label="Previous week" onclick="stepReportWeek(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="range-label" id="reportWeekLabel" onclick="resetReportWeek()" title="Jump to this week"></button>
-        <button type="button" class="period-step-btn" aria-label="Next week" onclick="stepReportWeek(1)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <button type="button" class="btn btn-primary rep-view-btn" onclick="generateWeeklyReport()">View</button>
-    </div>
-
-    <div class="rep-period-action-row rep-gap" id="reportPeriodRow">
-      <div class="period-step-row" style="flex:1;min-width:0">
-        <button type="button" class="period-step-btn" id="repPrevMonthBtn" onclick="stepReportPeriod(-1)" aria-label="Previous period"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="my-combo rep-my-center">
-          <span id="reportMonthWrap" style="flex:1.3;display:flex"><select class="form-select" id="reportMonth" onchange="onReportPeriodChange()" aria-label="Month"></select></span>
-          <select class="form-select" id="reportYear" onchange="onReportPeriodChange()" aria-label="Year"></select>
-        </div>
-        <button type="button" class="period-step-btn" id="repNextMonthBtn" onclick="stepReportPeriod(1)" aria-label="Next period"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <button type="button" class="btn btn-primary rep-view-btn" onclick="renderCurrentReport()">View</button>
     </div>
 
     <div id="reportContent" class="rep-content-stack"></div>
@@ -9778,7 +9855,7 @@ function renderDateView() {
     const { day, mt, month, year, dates, children, attMap } = regState;
     const iso = attFocusDateISO(), focus = dates.find(d => fmtDateISO(d) === iso) || dates[0];
     const dutyName = { P: 'Prayer', L: 'Lekhanam', D: 'Dhoopam' };
-    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
+    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-10"><div class="card-title" style="margin:0;font-size:var(--fs-3)">' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
     h += renderDraftBannerHTML() + attViewToggleHTML();
     h += '<div class="att-date-chips" role="radiogroup" aria-label="Mass date">' + dates.map(d => {
         const v = fmtDateISO(d);
@@ -9786,17 +9863,21 @@ function renderDateView() {
     }).join('') + '</div>';
     let p = 0, a = 0, l = 0, n = 0;
     children.forEach(c => { const s = attMap[c.id + '_' + iso] || ''; if (s === 'present') p++; else if (s === 'absent') a++; else if (s === 'leave') l++; else n++; });
-    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + p + '</span><span class="s-absent">Absent ' + a + '</span><span class="s-leave">Leave ' + l + '</span><span class="s-none">Not marked ' + n + '</span></div>';
-    h += '<div class="bulk-mark-bar"><span class="bulk-mark-label">⚡ This date</span>' +
-        '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">✅ All Present</button>' +
-        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">✗ All Absent</button></div>';
+    h += '<div class="att-sum" aria-live="polite">' +
+        '<span class="s-present" title="Present">P ' + p + '</span>' +
+        '<span class="s-absent" title="Absent">A ' + a + '</span>' +
+        '<span class="s-leave" title="Leave">L ' + l + '</span>' +
+        '<span class="s-none" title="Unmarked">U ' + n + '</span></div>';
+    h += '<div class="bulk-mark-bar">' +
+        '<button type="button" class="bulk-mark-btn bulk-present" onclick="attMarkAllOnDate(\'present\')">All P</button>' +
+        '<button type="button" class="bulk-mark-btn bulk-absent" onclick="attMarkAllOnDate(\'absent\')">All A</button></div>';
     children.forEach((c, ci) => {
         const key = c.id + '_' + iso, st = attMap[key] || '', duty = getDutyForCell(ci, children.length, focus, day);
         const btn = (status, label, text) => '<button type="button" class="att-btn s-' + status + (st === status ? ' on' : '') + '" aria-pressed="' + (st === status) + '" aria-label="' + esc(c.name) + ': ' + label + '" onclick="setAttStatus(\'' + key + '\',\'' + status + '\')">' + text + '</button>';
         h += '<div class="att-card"><div class="att-card-name">' + esc(c.name) + (duty ? '<span class="duty-letter duty-' + duty + '" title="' + dutyName[duty] + '">' + duty + '</span>' : '') + '</div>' +
-            '<div class="att-btns">' + btn('present', 'Present', '✓') + btn('absent', 'Absent', '✗') + btn('leave', 'Leave', 'L') + '</div></div>';
+            '<div class="att-btns">' + btn('present', 'Present', 'P') + btn('absent', 'Absent', 'A') + btn('leave', 'Leave', 'L') + '</div></div>';
     });
-    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    h += '<button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">Save Register</button></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 
@@ -9808,7 +9889,7 @@ function setAttSelectorCollapsed(collapsed) {
     if (collapsed && regState && regState.day) {
         wrap.style.display = 'none';
         bar.style.display = 'flex';
-        bar.innerHTML = '<span>📅 ' + MONTHS[regState.month - 1] + ' ' + regState.year + ' · ' + esc(regState.day) + '</span>' +
+        bar.innerHTML = '<span>' + MONTHS[regState.month - 1] + ' ' + regState.year + ' · ' + esc(regState.day) + '</span>' +
             '<button type="button" class="btn btn-ghost btn-sm" onclick="setAttSelectorCollapsed(false)" style="min-height:28px;padding:2px 10px">Change</button>';
     } else {
         wrap.style.display = '';
@@ -9823,7 +9904,7 @@ function renderRegister() {
         return;
     }
     const { day, mt, month, year, dates, children, attMap } = regState;
-    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-8"><div class="card-title" style="margin:0;font-size:var(--fs-3)"><span>📖</span> ' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
+    let h = '<div class="card-solid" style="padding:14px"><div class="flex-between mb-10"><div class="card-title" style="margin:0;font-size:var(--fs-3)">' + esc(day) + ' ' + esc(mt) + ' — ' + MONTHS[month - 1] + ' ' + year + '</div>' + renderDraftPillHTML() + '</div>';
     h += renderDraftBannerHTML() + attViewToggleHTML();
     let totP = 0, totA = 0, totL = 0, totN = 0;
     const perDateCounts = dates.map(d => {
@@ -9838,13 +9919,16 @@ function renderRegister() {
         });
         return { p, a, l };
     });
-    h += '<div class="att-sum" aria-live="polite"><span class="s-present">Present ' + totP + '</span><span class="s-absent">Absent ' + totA + '</span><span class="s-leave">Leave ' + totL + '</span><span class="s-none">Unmarked ' + totN + '</span></div>';
-    // Bulk mark bar
+    h += '<div class="att-sum" aria-live="polite">' +
+        '<span class="s-present" title="Present">P ' + totP + '</span>' +
+        '<span class="s-absent" title="Absent">A ' + totA + '</span>' +
+        '<span class="s-leave" title="Leave">L ' + totL + '</span>' +
+        '<span class="s-none" title="Unmarked">U ' + totN + '</span></div>';
+    // Clean borderless bulk action strip
     h += '<div class="bulk-mark-bar">';
-    h += '<span class="bulk-mark-label">⚡ Bulk Mark</span>';
-    h += '<button type="button" class="bulk-mark-btn bulk-present" onclick="bulkMarkMass(\'present\')">✅ All Present</button>';
-    h += '<button type="button" class="bulk-mark-btn bulk-absent" onclick="bulkMarkMass(\'absent\')">✗ All Absent</button>';
-    h += '<button type="button" class="bulk-mark-btn bulk-clear" onclick="bulkMarkMass(\'clear\')">↺ Clear All</button>';
+    h += '<button type="button" class="bulk-mark-btn bulk-present" onclick="bulkMarkMass(\'present\')">All P</button>';
+    h += '<button type="button" class="bulk-mark-btn bulk-absent" onclick="bulkMarkMass(\'absent\')">All A</button>';
+    h += '<button type="button" class="bulk-mark-btn bulk-clear" onclick="bulkMarkMass(\'clear\')">Clear</button>';
     h += '</div>';
     h += '<div class="register-wrap"><table class="register-table"><thead><tr><th class="name-col">Name</th>';
     dates.forEach(d => h += '<th>' + fmtShort(d) + '</th>');
@@ -9876,7 +9960,7 @@ function renderRegister() {
     perDateCounts.forEach(c => {
         h += '<td style="text-align:center;padding:5px 2px;line-height:1.35"><span style="color:var(--present)">P:' + c.p + '</span><br><span style="color:var(--absent)">A:' + c.a + '</span>' + (c.l ? '<br><span style="color:var(--leave-fg)">L:' + c.l + '</span>' : '') + '</td>';
     });
-    h += '</tr></tfoot></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">💾 Save Register</button></div>';
+    h += '</tr></tfoot></table></div><button type="button" class="btn btn-primary btn-block mt-12" onclick="saveMassAtt()">Save Register</button></div>';
     document.getElementById('massAttContent').innerHTML = h;
 }
 
@@ -10066,31 +10150,41 @@ function attendanceChips(stats) {
         '<span class="ev-percent">' + stats.percent + '%</span></div>';
 }
 
+/** Dynamic urgency color tier: 0–5d = red (urgent), 6–14d = orange (~7d), 15–30d = blue (~30d). */
+function eventUrgencyClass(days) {
+    if (days < 0 || days > 30) return '';
+    if (days <= 5) return 'urg-red';
+    if (days <= 14) return 'urg-orange';
+    return 'urg-blue';
+}
+
 function eventCardHTML(g, today) {
     const e = g.event, d = parseIsoDate(e.date), days = daysBetween(today, e.date);
+    const urg = eventUrgencyClass(days);
     const whenTxt = days >= 0 && days <= 30 ? daysLabel(days) : (DAYS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3));
     let statusBtn = '';
     if (e.type === 'holiday') {
-        statusBtn = '<span class="ev-att-badge holiday" title="Holiday">🏖️</span>';
+        statusBtn = '<span class="ev-att-badge holiday" title="Holiday">Holiday</span>';
     } else if (g.stats && g.stats.total > 0) {
-        statusBtn = '<button type="button" class="ev-att-badge done" title="Attendance marked" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">✅ ' + g.stats.percent + '%</button>';
+        statusBtn = '<button type="button" class="ev-att-badge done" title="Attendance marked" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">✓ ' + g.stats.percent + '%</button>';
     } else {
-        statusBtn = '<button type="button" class="ev-att-badge pending" title="Attendance pending — tap to mark" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">⏳ Mark</button>';
+        statusBtn = '<button type="button" class="ev-att-badge pending" title="Attendance pending — tap to mark" onclick="event.stopPropagation();openEventAttendance(\'' + e.id + '\')">Mark</button>';
     }
-    return '<div class="ev-slim-box ev-' + esc(e.type || 'other') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
+    return '<div class="ev-slim-box ev-' + esc(e.type || 'other') + (urg ? ' ' + urg : '') + '" ' + (e.legacy ? '' : 'onclick="openEventModal(\'' + e.id + '\')"') + '>' +
         '<div class="ev-slim-date"><b>' + d.getDate() + '</b><span>' + MONTHS[d.getMonth()].slice(0, 3) + '</span></div>' +
         '<div class="ev-slim-mid">' +
           '<div class="ev-slim-title">' + esc(e.title) + '</div>' +
-          '<div class="ev-slim-meta"><span class="chip chip-gray" style="padding:1px 6px;font-size:10px">' + esc(eventTypeLabel(e.type)) + '</span><span class="ev-slim-when">' + esc(whenTxt) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</div>' +
+          '<div class="ev-slim-meta"><span class="chip chip-gray" style="padding:1px 6px;font-size:10px">' + esc(eventTypeLabel(e.type)) + '</span><span class="urg-pill ' + urg + '">' + esc(whenTxt) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</div>' +
         '</div>' + statusBtn + '</div>';
 }
 
-/** "Today" / "In 3 days" within 30 days; clean date ("12 Feb") when further out (avoids awkward "In 434 days"). */
+/** "Today" / "In 3 days" within 30 days with dynamic urgency color; clean date ("12 Feb") when further out. */
 function birthdayWhen(b, today) {
     const days = daysBetween(today, isoDate(b.date));
     if (days < 0) return '';
+    const urg = eventUrgencyClass(days);
     const txt = days <= 30 ? daysLabel(days) : (b.date.getDate() + ' ' + MONTHS[b.date.getMonth()].slice(0, 3));
-    return '<span class="cal-when ' + (days <= 7 ? 'soon' : '') + '">' + txt + '</span>';
+    return '<span class="urg-pill ' + urg + '">' + txt + '</span>';
 }
 
 async function renderEvents() {
@@ -10112,9 +10206,13 @@ async function renderEvents() {
     const bCnt = document.getElementById('eventsBdayCount');
     if (bCnt) bCnt.textContent = birthdays.length + ' ▾';
     document.getElementById('eventsBirthdays').innerHTML = birthdays.length
-        ? birthdays.map(b => '<div class="ev-bday-box"><div class="avatar" style="width:32px;height:32px;font-size:11px">' + esc(childInitials(b.child.name)) + '</div><div class="ev-slim-mid"><div class="ev-slim-title">' + esc(b.child.name) +
-            '</div><div class="ev-slim-meta"><span>Turns ' + b.turning + ' · ' + shortDay(b.date) + '</span></div></div>' + birthdayWhen(b, today) +
-            (b.child.phone1 ? '<button class="icon-btn" aria-label="Send birthday wish" onclick="sendMessage(\'' + b.child.id + '\',\'birthday\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') + '</div>').join('')
+        ? birthdays.map(b => {
+            const bDays = daysBetween(today, isoDate(b.date));
+            const bUrg = eventUrgencyClass(bDays);
+            return '<div class="ev-bday-box' + (bUrg ? ' ' + bUrg : '') + '"><div class="avatar" style="width:28px;height:28px;font-size:10.5px">' + esc(childInitials(b.child.name)) + '</div><div class="ev-slim-mid"><div class="ev-slim-title">' + esc(b.child.name) +
+                '</div><div class="ev-slim-meta"><span>Turns ' + b.turning + ' · ' + shortDay(b.date) + '</span></div></div>' + birthdayWhen(b, today) +
+                (b.child.phone1 ? '<button class="icon-btn" style="width:30px;height:30px" aria-label="Send birthday wish" onclick="sendMessage(\'' + b.child.id + '\',\'birthday\')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-message"/></svg></button>' : '') + '</div>';
+        }).join('')
         : '<div class="text-muted text-sm" style="text-align:center;padding:8px 0">No birthdays in this ' + eventsView.mode + '.</div>';
 }
 
@@ -10569,8 +10667,7 @@ function renderFairnessCard(fair, periodLabel) {
     const toggleBtn = (withRec.length && withRec.length < fair.rows.length)
         ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + fair.rows.length + ')') + '</button>'
         : '';
-    const openAttr = repShowAllRows ? ' open' : '';
-    let h = '<details class="card rep-acc"' + openAttr + '>' +
+    let h = '<details class="card rep-acc">' +
         '<summary class="rep-acc-sum"><span class="rep-acc-title">Duty Fairness — ' + esc(periodLabel) + '</span>' +
         '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
         '<div class="rep-acc-body">';
@@ -10599,8 +10696,7 @@ function renderAttendanceTableCard(rows, periodLabel) {
     const toggleBtn = (withRec.length && withRec.length < rows.length)
         ? '<button type="button" class="btn btn-ghost btn-xs" onclick="toggleReportAllRows()">' + (repShowAllRows ? 'Active only (' + withRec.length + ')' : 'Show all (' + rows.length + ')') + '</button>'
         : '';
-    const openAttr = repShowAllRows ? ' open' : '';
-    let h = '<details class="card rep-acc"' + openAttr + '>' +
+    let h = '<details class="card rep-acc" open>' +
         '<summary class="rep-acc-sum"><span class="rep-acc-title">Attendance — ' + esc(periodLabel) + '</span>' +
         '<span class="rep-acc-meta"><span class="rep-acc-count">' + withRec.length + '</span><span class="rep-acc-chev">▾</span></span></summary>' +
         '<div class="rep-acc-body">';
@@ -10676,8 +10772,9 @@ async function generateWeeklyReport() {
             '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestWeeklySummaryPdf(\'' + d.startISO + '\')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Priest Summary (PDF)</button>';
     }
 
-    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
-    h += renderAttendanceTableCard(d.rows, d.label);
+    const mSlot = document.getElementById('reportMetricsSlot');
+    if (mSlot) mSlot.innerHTML = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
+    let h = renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
 }
@@ -10697,8 +10794,9 @@ async function generateReport() {
             '<button type="button" class="btn btn-primary btn-block" onclick="downloadPriestSummaryPdf(' + month + ',' + year + ')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg> Priest Summary (PDF)</button>';
     }
 
-    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
-    h += renderAttendanceTableCard(d.rows, d.label);
+    const mSlot = document.getElementById('reportMetricsSlot');
+    if (mSlot) mSlot.innerHTML = renderReportMetricsStrip(d.mPct, d.mtPct, d.low);
+    let h = renderAttendanceTableCard(d.rows, d.label);
     h += renderFairnessCard(d.fair, d.label);
     document.getElementById('reportContent').innerHTML = h;
 }
@@ -10712,7 +10810,9 @@ async function generateYearlyReport() {
     const meetA = att.filter(a => a.type === 'meeting' && a.year === year);
     const d = buildMetricsFromRecords(active, massA, meetA);
 
-    let h = renderReportMetricsStrip(d.mPct, d.mtPct, d.low, String(year));
+    const mSlot = document.getElementById('reportMetricsSlot');
+    if (mSlot) mSlot.innerHTML = renderReportMetricsStrip(d.mPct, d.mtPct, d.low, String(year));
+    let h = '';
 
     h += '<div class="card"><div class="card-title"><span class="ci"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg></span> Monthly Mass Trend — ' + year + '</div><div class="rep-trend-grid">';
     for (let m = 1; m <= 12; m++) {
